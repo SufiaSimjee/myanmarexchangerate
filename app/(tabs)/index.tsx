@@ -1,75 +1,101 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import React from "react";
+import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
+import {Center} from "@/components/ui/center";
+import { VStack } from '@/components/ui/vstack';
+import { Heading } from '@/components/ui/heading';
+import {Input, InputField, InputIcon, InputSlot } from '@/components/ui/input';
+import {Text} from '@/components/ui/text';
+import * as Notifications from 'expo-notifications';
+import {CurrencyRateApi} from "@/api/CurrencyRateApi";
+import {CurrencyRateResponseDTO, CurrencyRateResponseMessage} from "@/api/dto/CurrencyRateResponseDTO";
+import {ErrorMessageDTO} from "@/api/dto/ErrorMessageDTO";
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
-}
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+export default function  HomeScreen ()  {
+    const [showPassword, setShowPassword] = React.useState(false);
+    const [currencyRates, setCurrencyRates] = React.useState<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]> | ErrorMessageDTO>();
+    const [error, setError] = React.useState<string | null>(null);
+
+    // @ts-ignore
+
+    /*Notifications.setNotificationHandler({
+        handleNotification: async () => ({
+            shouldShowBanner: true,
+            shouldShowList: true,
+            shouldPlaySound: false,
+            shouldSetBadge: false,
+        }),
+    });
+
+// Second, call scheduleNotificationAsync()
+    Promise.any([Notifications.scheduleNotificationAsync({
+        content: {
+            title: 'Look at that notification',
+            body: "I'm so proud of myself!",
+        },
+        trigger: null,
+    })]);*/
+
+    React.useEffect(() => {
+        const fetchRates = async () => {
+            const currencyRateApi = new CurrencyRateApi()
+
+            console.log("getHighestCurrencyRateForSelectedDate",await currencyRateApi.getLowestCurrencyRateForSelectedDate("USD", "2025-08-29"));
+            const result = await currencyRateApi.getLatestCurrencyRates();
+            setCurrencyRates(result);
+        };
+
+        fetchRates();
+    }, []);
+
+
+    return (
+        <GluestackUIProvider>
+            <Center className="flex-1 p-6">
+                <VStack className="rounded-xl border border-outline-200 bg-background-0 p-6 w-full max-w-[336px]">
+                    <Heading>Log in</Heading>
+                    <Text className="mt-2">Login to start using gluestack</Text>
+
+                    <Text className="mt-4">Email</Text>
+                    <Input>
+                        <InputField type="text" placeholder="Enter your email" />
+                    </Input>
+
+                    <Text className="mt-6">Password</Text>
+                    <Input>
+                        <InputField
+                            type={showPassword ? "text" : "password"}
+                            placeholder="Enter your password"
+                        />
+                        <InputSlot
+                            onPress={() => setShowPassword(!showPassword)}
+                            className="mr-3"
+                        >
+
+                        </InputSlot>
+                    </Input>
+
+                    {/* Display currency rates */}
+                    <Text className="mt-6 font-bold">Latest Currency Rates:</Text>
+                    {error && <Text className="text-red-500 mt-2">{error}</Text>}
+                    {currencyRates && "data" in currencyRates && currencyRates.data ? (
+                        Array.isArray(currencyRates.data) ? (
+                            currencyRates.data.map((rate) => (
+                                <Text key={rate.currencyCode + rate.uploadedDate} className="mt-2">
+                                    {rate.currencyCode}: Buy {rate.buyRate} | Sell {rate.sellRate} | Uploaded: {rate.uploadedDate as string}
+                                </Text>
+                            ))
+                        ) : (
+                            <Text className="mt-2">
+                            </Text>
+                        )
+                    ) : (
+                        <Text className="mt-2">Loading rates...</Text>
+                    )}
+
+                </VStack>
+            </Center>
+        </GluestackUIProvider>
+    );
+};
