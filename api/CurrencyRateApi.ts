@@ -8,13 +8,26 @@ import {
 } from "./dto/CurrencyRateResponseDTO";
 import {ErrorMessageDTO} from "./dto/ErrorMessageDTO";
 import axios, {AxiosError, AxiosInstance} from "axios";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
+
+
 
 
 export class CurrencyRateApi {
     private baseUrl = "https://myanmarexchangerateapi.onrender.com/currency";
     private source: string = 'Myanmar Market Price';
     private uploader: string = 'admin123';
-    private currencyRateApiClient: AxiosInstance;
+    private currencyRateApiClient: AxiosInstance = axios.create({
+        baseURL: this.baseUrl,
+        timeout: 60000,
+        responseType: "json",
+        params: {
+            source: this.source,
+            uploader: this.uploader,
+        }
+    });
 
     constructor(baseUrl?: string, source?: string, uploader?:string) {
         if (source) {
@@ -29,18 +42,10 @@ export class CurrencyRateApi {
             this.baseUrl = baseUrl;
         }
 
-        this.currencyRateApiClient = axios.create({
-            baseURL: this.baseUrl,
-            timeout: 60000,
-            responseType: "json",
-            params: {
-                source: this.source,
-                uploader: this.uploader,
-            }
-        })
+        this.createApiClient();
     }
 
-    private recreateApiClient(){
+    private createApiClient(){
         try{
             this.currencyRateApiClient = axios.create({
                 baseURL: this.baseUrl,
@@ -51,6 +56,8 @@ export class CurrencyRateApi {
                     uploader: this.uploader,
                 }
             })
+
+
         } catch(e){
             console.log('Failed To Create Axios Instance: ' + e);
         }
@@ -70,42 +77,92 @@ export class CurrencyRateApi {
 
     public setBaseUrl(baseUrl: string): string {
         this.baseUrl = baseUrl;
-        this.recreateApiClient();
+        this.createApiClient();
         return this.baseUrl;
     }
 
     public setSource(source: string): string {
         this.source = source;
-        this.recreateApiClient();
+        this.createApiClient();
         return this.source;
     }
 
     public setUploader(uploader: string): string {
         this.uploader = uploader;
-        this.recreateApiClient();
+        this.createApiClient();
         return this.uploader;
     }
 
-    private generateErrorMessageDto(error:any): ErrorMessageDTO{
-        try{
-            const axiosError = error instanceof AxiosError ? error : undefined;
-            if (axiosError) {
-                if (error.response.data && "message" in error.response.data) {
-                    console.error("Failed to fetch latest currency rates:", error.response.data);
-                    return error.response.data;
-                }
+    private async retrieveCache<T>(requestURL: string): Promise<T | null> {
+        try {
+            const cached = await AsyncStorage.getItem(requestURL);
+            if (cached) {
+                const cache = JSON.parse(cached) as T & { fromCached?: boolean };
+                cache.fromCached = true;
+                console.log("Cached data found");
+                return cache as T;
+            } else {
+                console.log("No cached data available");
+                return null;
             }
-            return {
-                message: error instanceof Error ? error.message : "Unknown error",
-                details: error ? error.response: undefined,
-            } as ErrorMessageDTO;
-        } catch(error) {
-            console.error("Failed to generate ErrorMessageDto:", error);
-            return {message: "Unknown Error"} as ErrorMessageDTO;
+        } catch (error) {
+            console.log("Failed to retrieve or parse cache:", error);
+            return null;
         }
     }
 
+
+    private async handleError<T>(error: any, requestURL?: string): Promise<ErrorMessageDTO | Awaited<T>> {
+        try {
+            const axiosError = error instanceof AxiosError ? error : undefined;
+            const isNetworkError = error.message === "Network Error";
+
+            if (isNetworkError && requestURL) {
+                const cached = await this.retrieveCache<T>(requestURL);
+                if (cached) {
+                    return cached;
+                }
+            }
+
+            if (axiosError) {
+                const responseData = axiosError.response?.data;
+                const status = axiosError.response?.status;
+
+                if (status === 429) {
+                    console.error("Rate limit exceeded:", responseData);
+
+                    if (requestURL) {
+                        const cached = await this.retrieveCache<T>(requestURL);
+                        if (cached) {
+                            return cached;
+                        }
+                    }
+
+                    return {
+                        message: "Too many requests. Please try again later.",
+                        details: undefined,
+                    } as ErrorMessageDTO;
+                }
+
+                if (responseData && typeof responseData === "object" && "message" in responseData) {
+                    console.error("Failed to fetch latest currency rates:", responseData);
+                    return responseData;
+                }
+            }
+
+            return {
+                message: error instanceof Error ? error.message : "Unknown error",
+                details: axiosError?.response,
+            } as ErrorMessageDTO;
+        } catch (err) {
+            console.error("Failed to generate ErrorMessageDto:", err);
+            return { message: "Unknown Error" } as ErrorMessageDTO;
+        }
+    }
+
+
     async getUploaderList(skip:number = 0, limit:number = 3):Promise<CurrencyRateResponseMessage<UploaderListDTO[]> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
@@ -117,14 +174,22 @@ export class CurrencyRateApi {
 
             };
 
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<UploaderListDTO[]>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error);
+            return await this.handleError<CurrencyRateResponseMessage<UploaderListDTO[]>>(error, requestURL);
         }
     }
 
     async getSourceList(skip:number = 0, limit:number = 3):Promise<CurrencyRateResponseMessage<SourceListDTO[]> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
@@ -135,14 +200,23 @@ export class CurrencyRateApi {
                 }
             };
 
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<SourceListDTO[]>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error);
+            return await this.handleError<CurrencyRateResponseMessage<SourceListDTO[]>>(error, requestURL);
+
         }
     }
 
     async getCurrencyList(skip:number = 0, limit:number = 3):Promise<CurrencyRateResponseMessage<CurrencyListDTO[]> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
@@ -153,14 +227,23 @@ export class CurrencyRateApi {
                 }
             };
 
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyListDTO[]>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error);
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyListDTO[]>>(error, requestURL);
+
         }
     }
 
     async getAvailableUploaderAndSource(currencyCode:string, skip:number = 0, limit:number = 3):Promise<CurrencyRateResponseMessage<CurrencyRateUploaderAndSourceListDTO[]> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
@@ -170,43 +253,69 @@ export class CurrencyRateApi {
                     limit: limit,
                 }
             };
+
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateUploaderAndSourceListDTO[]>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error);
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyRateUploaderAndSourceListDTO[]>>(error, requestURL);
         }
     }
 
 
-    async getLatestCurrencyRates():Promise<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]> | ErrorMessageDTO>{
+    async getLatestCurrencyRates(): Promise<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]> | ErrorMessageDTO> {
+        let requestURL: string | undefined;
+
         try {
             const axiosConfig = {
                 method: 'get',
-                url: `/all/latest`
+                url: `/all/latest`,
             };
 
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error);
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(error, requestURL);
         }
     }
 
     async getLatestCurrencyRate(currencyCode: string):Promise<CurrencyRateResponseMessage<CurrencyRateResponseDTO> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
                 url: `/${currencyCode}/latest`
             };
 
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error);
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(error, requestURL);
         }
     }
 
     async getCurrencyRate(currencyCode: string, date: string, skip:number = 0, limit: number = 3):Promise<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
@@ -216,14 +325,23 @@ export class CurrencyRateApi {
                     limit: limit,
                 }
             };
+
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error)
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(error, requestURL);
         }
     }
 
     async getCurrencyRateBetweenSpecifiedDate(currencyCode: string, fromDate: string, toDate:string, skip:number = 0, limit: number = 0):Promise<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
@@ -233,36 +351,62 @@ export class CurrencyRateApi {
                     limit: limit,
                 }
             };
+
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error)
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(error, requestURL);
         }
     }
 
     async getHighestCurrencyRateForSelectedDate(currencyCode: string, date: string):Promise<CurrencyRateResponseMessage<CurrencyRateResponseDTO> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
                 url: `/${currencyCode}/${date}/highest`,
             };
+
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error)
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(error, requestURL);
         }
     }
 
     async getLowestCurrencyRateForSelectedDate(currencyCode: string, date: string):Promise<CurrencyRateResponseMessage<CurrencyRateResponseDTO> | ErrorMessageDTO>{
+        let requestURL: string | undefined;
         try {
             const axiosConfig = {
                 method: 'get',
                 url: `/${currencyCode}/${date}/lowest`,
             };
+
+            requestURL = this.currencyRateApiClient.getUri(axiosConfig);
+
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(axiosConfig);
-            return response.data;
+
+            let result = response.data;
+            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            result.fromCached = false;
+            return result;
+
         } catch (error: any) {
-            return this.generateErrorMessageDto(error)
+            return await this.handleError<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(error, requestURL);
         }
     }
 

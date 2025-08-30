@@ -35,6 +35,7 @@ export interface CurrencyRateUploaderAndSourceListDTO {
 
 export interface CurrencyRateResponseMessage<T> {
     message: string,
+    fromCached: boolean | undefined | null,
     uploader?: string,
     source?: string,
     totalCount: number,

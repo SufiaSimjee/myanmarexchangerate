@@ -9,6 +9,9 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import '@/global.css';
 
+import { Provider } from 'react-redux';
+import { store } from './store';
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
@@ -21,16 +24,17 @@ export default function RootLayout() {
   }
 
   return (
-    
-    <GluestackUIProvider mode="light">
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-    </GluestackUIProvider>
+      <Provider store={store}>
+          <GluestackUIProvider mode="light">
+              <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+                  <Stack>
+                      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                      <Stack.Screen name="+not-found" />
+                  </Stack>
+                  <StatusBar style="auto" />
+              </ThemeProvider>
+          </GluestackUIProvider>
+      </Provider>
   
   );
-}
+};
