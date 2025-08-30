@@ -4,16 +4,26 @@ import { Temporal } from '@js-temporal/polyfill';
 import { CurrencyRateApi } from "@/api/CurrencyRateApi";
 
 
-const currencyRateApi = new CurrencyRateApi();
+
 
 
 export const fetchCurrencyRates = createAsyncThunk("currencyWatchListSlice/fetchCurrencyRates", async (currencyCodes: string[], thunkAPI)=>{
     try{
+        const currencyRateApi = new CurrencyRateApi();
+
         let result = {};
 
         for (const currencyCode of currencyCodes) {
-            const currentDate = Temporal.Now.zonedDateTimeISO("Asia/Yangon").toPlainDate().toString();
+
             const todayRate = await currencyRateApi.getLatestCurrencyRate(currencyCode);
+            let currentDate = "";
+            if ("data" in todayRate) {
+                if ("uploadedDate" in todayRate.data) {
+                    // @ts-ignore
+                    currentDate = Temporal.PlainDate.from(todayRate.data.uploadedDate).toString();
+                    console.log("Current date:", currentDate);
+                }
+            }
             const highestRate = await currencyRateApi.getHighestCurrencyRateForSelectedDate(currencyCode, currentDate);
             const lowestRate = await currencyRateApi.getLowestCurrencyRateForSelectedDate(currencyCode, currentDate);
 

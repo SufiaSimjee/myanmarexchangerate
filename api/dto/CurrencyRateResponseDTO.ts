@@ -41,5 +41,5 @@ export interface CurrencyRateResponseMessage<T> {
     totalCount: number,
     skip: number | undefined,
     limit: number | undefined,
-    data?: CurrencyRateResponseDTO | UploaderListDTO | SourceListDTO | CurrencyListDTO| CurrencyRateUploaderAndSourceListDTO |T
+    data: CurrencyRateResponseDTO | UploaderListDTO | SourceListDTO | CurrencyListDTO| CurrencyRateUploaderAndSourceListDTO |T
 }

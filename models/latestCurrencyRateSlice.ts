@@ -1,15 +1,14 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { CurrencyRateApi } from "@/api/CurrencyRateApi";
 
-const currencyRateApi = new CurrencyRateApi();
 
 
 export const fetchLatestCurrencyRates = createAsyncThunk(
     "latestCurrencyRate/fetchLatestCurrencyRates",
     async (_, thunkAPI) => {
         try {
+            const currencyRateApi = new CurrencyRateApi();
             const result = await currencyRateApi.getLatestCurrencyRates();
-            console.log(result);
             return result;
         } catch (error: any) {
             return thunkAPI.rejectWithValue(error.message || "Failed to fetch latest currency rates");
