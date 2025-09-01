@@ -74,25 +74,41 @@ export class CurrencyRateApi {
         return this.uploader;
     }
 
-    public setBaseUrl(baseUrl: string): string {
-        this.baseUrl = baseUrl;
-        localStorage.set("baseUrl", this.baseUrl);
-        this.createApiClient();
-        return this.baseUrl;
+    public setBaseUrl(baseUrl: string): string | null {
+        try{
+            this.baseUrl = baseUrl;
+            localStorage.set("baseUrl", this.baseUrl);
+            this.createApiClient();
+            return this.baseUrl;
+        } catch (error: any){
+            console.log("Failed to set base url: ", error.message);
+            return null;
+        }
     }
 
-    public setSource(source: string): string {
-        this.source = source;
-        localStorage.set("defaultSource", source);
-        this.createApiClient();
-        return this.source;
+    public setSource(source: string): string | null {
+        try{
+            this.source = source;
+            localStorage.set("defaultSource", source);
+            this.createApiClient();
+            return this.source;
+        } catch (error: any){
+            console.log("Failed to set source: ", error.message);
+            return null;
+        }
     }
 
-    public setUploader(uploader: string): string {
-        this.uploader = uploader;
-        localStorage.set("defaultUploader", uploader);
-        this.createApiClient();
-        return this.uploader;
+    public setUploader(uploader: string): string | null {
+        try{
+            this.uploader = uploader;
+            localStorage.set("defaultUploader", uploader);
+            this.createApiClient();
+            return this.uploader;
+        } catch (error: any){
+            console.log("Failed to set uploader: ", error.message);
+            return null;
+        }
+
     }
 
     private async retrieveCache<T>(requestURL: string): Promise<T | null> {
