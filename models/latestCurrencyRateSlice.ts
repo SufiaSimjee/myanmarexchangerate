@@ -7,8 +7,12 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
     "latestCurrencyRate/fetchLatestCurrencyRates",
     async (_, thunkAPI) => {
         try {
+            let result;
             const currencyRateApi = new CurrencyRateApi();
-            const result = await currencyRateApi.getLatestCurrencyRates();
+            const response = await currencyRateApi.getLatestCurrencyRates();
+            if ("data" in response) {
+                result = response.data;
+            }
             return result;
         } catch (error: any) {
             return thunkAPI.rejectWithValue(error.message || "Failed to fetch latest currency rates");
@@ -24,7 +28,7 @@ export const latestCurrencyRateSlice = createSlice({
         error: null as string | null,
     },
     reducers: {
-        reset: (state) => {
+        resetCurrencyRateRecord: (state) => {
             state.value = {};
             state.status = "idle";
             state.error = null;
@@ -47,6 +51,6 @@ export const latestCurrencyRateSlice = createSlice({
     },
 });
 
-export const { reset } = latestCurrencyRateSlice.actions;
+export const { resetCurrencyRateRecord } = latestCurrencyRateSlice.actions;
 
 export default latestCurrencyRateSlice.reducer;

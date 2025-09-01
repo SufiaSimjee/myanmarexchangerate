@@ -54,6 +54,7 @@ export const currencyWatchListSlice = createSlice({
     reducers: {
         addCurrencyToWatchList: (state, action)=> {
             const currency = action.payload as string;
+
             // @ts-ignore
             if (!state.watchList.includes(currency)) {
                 // @ts-ignore
@@ -62,11 +63,17 @@ export const currencyWatchListSlice = createSlice({
         },
         removeCurrencyFromWatchList: (state, action)=> {
             const currency = action.payload as string;
+
             // @ts-ignore
             if (state.watchList.includes(currency)) {
                 const newWatchList = state.watchList.filter(currencyCode => currencyCode !== currency);
                 state.watchList = newWatchList;
+
+                if (state.value[currency]){
+                    state.value[currency] = undefined;
+                }
             }
+
         },
 
         resetWatchList: (state) => {
