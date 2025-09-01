@@ -1,6 +1,7 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import {CurrencyRateApi} from "@/api/CurrencyRateApi";
 
+import {localStorage} from "@/helpers/localStorage";
 
 export interface Uploader {
     username: string;
@@ -38,8 +39,8 @@ const initialState: UploaderListState = {
         uploaderList: [],
         sourceList: [],
         currencyList: [],
-        defaultUploader: 'Myanmar Market Price',
-        defaultSource: "admin123",
+        defaultUploader: 'admin123',
+        defaultSource: "Myanmar Market Price",
     },
 };
 
@@ -114,16 +115,19 @@ export const uploaderListSlice = createSlice({
     reducers: {
         selectDefaultUploader: (state, action) => {
             state.value.defaultUploader = action.payload as string;
+            localStorage.set("defaultUploader", action.payload as string);
         },
         selectDefaultSource: (state, action) => {
             state.value.defaultSource = action.payload as string;
+            localStorage.set("defaultSource", action.payload as string);
         },
-
 
         resetUploaderListSlice: (state) => {
             state.status = initialState.status;
             state.error = null;
             state.value = initialState.value;
+            localStorage.set("defaultSource", initialState.value.defaultSource);
+            localStorage.set("defaultUploader", initialState.value.defaultUploader);
         },
     },
 

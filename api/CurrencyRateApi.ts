@@ -8,17 +8,17 @@ import {
 } from "./dto/CurrencyRateResponseDTO";
 import {ErrorMessageDTO} from "./dto/ErrorMessageDTO";
 import axios, {AxiosError, AxiosInstance} from "axios";
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
+import {localStorage} from '@/helpers/localStorage'
 
 
 
 
 export class CurrencyRateApi {
-    private baseUrl = "https://myanmarexchangerateapi.onrender.com/currency";
-    private source: string = 'Myanmar Market Price';
-    private uploader: string = 'admin123';
+    private baseUrl = localStorage.getString("baseUrl") || "https://myanmarexchangerateapi.onrender.com/currency";
+    private source: string = localStorage.getString("defaultSource") || 'Myanmar Market Price';
+    private uploader: string = localStorage.getString("defaultUploader") || 'admin123';
     private currencyRateApiClient: AxiosInstance = axios.create({
         baseURL: this.baseUrl,
         timeout: 60000,
@@ -31,15 +31,15 @@ export class CurrencyRateApi {
 
     constructor(baseUrl?: string, source?: string, uploader?:string) {
         if (source) {
-            this.source = source;
+            this.setSource(source);
         }
 
         if (uploader) {
-            this.uploader = uploader;
+            this.setUploader(uploader);
         }
 
         if (baseUrl) {
-            this.baseUrl = baseUrl;
+            this.setBaseUrl(baseUrl);
         }
 
         this.createApiClient();
@@ -56,7 +56,6 @@ export class CurrencyRateApi {
                     uploader: this.uploader,
                 }
             })
-
 
         } catch(e){
             console.log('Failed To Create Axios Instance: ' + e);
@@ -77,25 +76,28 @@ export class CurrencyRateApi {
 
     public setBaseUrl(baseUrl: string): string {
         this.baseUrl = baseUrl;
+        localStorage.set("baseUrl", this.baseUrl);
         this.createApiClient();
         return this.baseUrl;
     }
 
     public setSource(source: string): string {
         this.source = source;
+        localStorage.set("defaultSource", source);
         this.createApiClient();
         return this.source;
     }
 
     public setUploader(uploader: string): string {
         this.uploader = uploader;
+        localStorage.set("defaultUploader", uploader);
         this.createApiClient();
         return this.uploader;
     }
 
     private async retrieveCache<T>(requestURL: string): Promise<T | null> {
         try {
-            const cached = await AsyncStorage.getItem(requestURL);
+            const cached = localStorage.getString(requestURL);
             if (cached) {
                 const cache = JSON.parse(cached) as T & { fromCached?: boolean };
                 cache.fromCached = true;
@@ -137,7 +139,6 @@ export class CurrencyRateApi {
                             return cached;
                         }
                     }
-
                     return {
                         message: "Too many requests. Please try again later.",
                         details: undefined,
@@ -179,7 +180,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<UploaderListDTO[]>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -205,7 +206,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<SourceListDTO[]>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -232,7 +233,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyListDTO[]>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -259,7 +260,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateUploaderAndSourceListDTO[]>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -283,7 +284,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -305,7 +306,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -331,7 +332,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -357,7 +358,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO[]>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -379,7 +380,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
@@ -401,7 +402,7 @@ export class CurrencyRateApi {
             const response = await this.currencyRateApiClient<CurrencyRateResponseMessage<CurrencyRateResponseDTO>>(axiosConfig);
 
             let result = response.data;
-            await AsyncStorage.setItem(requestURL, JSON.stringify(result));
+            localStorage.set(requestURL, JSON.stringify(result));
             result.fromCached = false;
             return result;
 
