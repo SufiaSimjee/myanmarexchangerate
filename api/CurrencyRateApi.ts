@@ -46,7 +46,7 @@ export class CurrencyRateApi {
     }
 
     private createApiClient(){
-        try{
+        try {
             this.currencyRateApiClient = axios.create({
                 baseURL: this.baseUrl,
                 timeout: 60000,
@@ -57,8 +57,8 @@ export class CurrencyRateApi {
                 }
             })
 
-        } catch(e){
-            console.log('Failed To Create Axios Instance: ' + e);
+        } catch(error: any){
+            console.log('Failed To Create Axios Instance: ', error.message);
         }
     }
 

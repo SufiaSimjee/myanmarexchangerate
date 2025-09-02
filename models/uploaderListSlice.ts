@@ -39,8 +39,8 @@ const initialState: UploaderListState = {
         uploaderList: [],
         sourceList: [],
         currencyList: [],
-        defaultUploader: 'admin123',
-        defaultSource: "Myanmar Market Price",
+        defaultUploader: localStorage.getString("defaultUploader") || 'admin123',
+        defaultSource: localStorage.getString("defaultSource") || "Myanmar Market Price",
     },
 };
 

@@ -20,7 +20,7 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
     }
 );
 
-export const latestCurrencyRateSlice = createSlice({
+export const latestCurrencyRatesSlice = createSlice({
     name: "latestCurrencyRate",
     initialState: {
         status: "idle" as "idle" | "loading" | "failed",
@@ -28,7 +28,7 @@ export const latestCurrencyRateSlice = createSlice({
         error: null as string | null,
     },
     reducers: {
-        resetCurrencyRateRecord: (state) => {
+        resetCurrencyRateRecords: (state) => {
             state.value = {};
             state.status = "idle";
             state.error = null;
@@ -51,6 +51,6 @@ export const latestCurrencyRateSlice = createSlice({
     },
 });
 
-export const { resetCurrencyRateRecord } = latestCurrencyRateSlice.actions;
+export const { resetCurrencyRateRecords } = latestCurrencyRatesSlice.actions;
 
-export default latestCurrencyRateSlice.reducer;
+export default latestCurrencyRatesSlice.reducer;

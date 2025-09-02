@@ -23,6 +23,8 @@
     "@react-navigation/elements": "^2.3.8",
     "@react-navigation/native": "^7.1.6",
     "@reduxjs/toolkit": "^2.8.2",
+    "@tamagui/babel-plugin": "^1.132.23",
+    "@tamagui/config": "^1.132.23",
     "axios": "^1.11.0",
     "babel-plugin-module-resolver": "^5.0.2",
     "expo": "~53.0.22",
@@ -57,7 +59,8 @@
     "react-stately": "^3.41.0",
     "socket.io-client": "^4.8.1",
     "tailwind-variants": "^0.1.20",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "tamagui": "^1.132.23"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

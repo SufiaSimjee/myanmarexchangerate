@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import latestCurrencyRateReducer from '@/models/latestCurrencyRateSlice'
+import latestCurrencyRateReducer from '@/models/latestCurrencyRatesSlice'
 import currencyWatchListReducer from '@/models/currencyWatchListSlice'
 import uploaderListReducer from "@/models/uploaderListSlice";
 

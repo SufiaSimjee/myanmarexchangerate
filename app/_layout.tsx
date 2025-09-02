@@ -1,21 +1,25 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
 
-import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
-import '@/global.css';
+import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native'
+import { Stack } from 'expo-router'
+import { useColorScheme } from 'react-native'
+import { TamaguiProvider } from 'tamagui'
+
+import { tamaguiConfig } from '../tamagui.config'
+
 
 import { Provider } from 'react-redux';
 import { store } from './store';
+import {useFonts} from "expo-font";
+
+
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+      SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+      Inter: require('@tamagui/font-inter/otf/Inter-Medium.otf'),
+      InterBold: require('@tamagui/font-inter/otf/Inter-Bold.otf'),
   });
 
   if (!loaded) {
@@ -25,16 +29,15 @@ export default function RootLayout() {
 
   return (
       <Provider store={store}>
-          <GluestackUIProvider mode="light">
+          <TamaguiProvider config={tamaguiConfig} defaultTheme={colorScheme!}>
               <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
                   <Stack>
                       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                      <Stack.Screen name="+not-found" />
+                      <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
                   </Stack>
-                  <StatusBar style="auto" />
               </ThemeProvider>
-          </GluestackUIProvider>
+          </TamaguiProvider>
       </Provider>
-  
+
   );
 };
