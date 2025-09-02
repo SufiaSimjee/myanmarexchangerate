@@ -1,3 +1,10 @@
+export interface PercentageChange{
+    buyRateChangeInPercentage: string | number,
+    buyRateChange: string | number,
+    sellRateChangeInPercentage: string | number,
+    sellRateChange: string | number,
+}
+
 export interface CurrencyRateResponseDTO {
     _id?: string,
     currencyName?: string,
@@ -9,6 +16,7 @@ export interface CurrencyRateResponseDTO {
     source: string,
     uploadedDate: string | Date,
     uploadedBy: string,
+    percentageChange?: PercentageChange | object | undefined
     createdAt?: string | Date,
     updatedAt?: string | Date
 }

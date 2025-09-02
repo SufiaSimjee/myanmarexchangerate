@@ -38,6 +38,7 @@ export const useLatestCurrencyRatesViewModel = () =>{
         sliceStatus,
         sliceError,
         latestCurrencyRateRecords,
+        latestCurrencyRateDispatch,
         refreshCurrencyRateRecords,
         resetLatestCurrencyRateViewModel
     }

@@ -1,110 +1,96 @@
-import React, { useEffect, useState } from "react";
-import { Text, XStack, YStack, Heading, H1, H2, H3, H4, H5, H6, Input, Image, Button, Label, Card, } from 'tamagui'
+// @ts-nocheck
 
+import React from "react";
+import { Text, XStack, YStack, Card } from "tamagui";
+import { CurrencyRateResponseDTO } from "../api/dto/CurrencyRateResponseDTO";
+import { fmtDate, fmtMMK, fmtTime } from "../helpers/formatData";
 
-export interface CurrencyRateResponseDTO {
-    _id?: string,
-    currencyName?: string,
-    currencyCode: string,
-    currencyIcon?: string,
-    unit: number,
-    buyRate: number,
-    sellRate: number,
-    source: string,
-    uploadedDate: string | Date,
-    uploadedBy: string,
-    createdAt?: string | Date,
-    updatedAt?: string | Date
+export const mockCurrencyRates: CurrencyRateResponseDTO = {
+    _id: "4",
+    currencyName: "Thai Baht",
+    currencyCode: "THB",
+    currencyIcon: "🇹🇭",
+    unit: 100,
+    buyRate: 115,
+    sellRate: 120,
+    source: "Myanmar Market Price",
+    uploadedDate: new Date(),
+    uploadedBy: "admin123",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    percentageChange: {
+        buyRateChange: 0,
+        buyRateChangeInPercentage: "0",
+        sellRateChange: 0,
+        sellRateChangeInPercentage: "0",
+    },
+};
+
+function renderRateChange(change?: string | number) {
+    if (!change || change.toString() === "0" || change.toString() === "0.00") {
+        return <Text fontSize={16} color="gray">(No Change)</Text>;
+    }
+
+    const isNegative = change.toString().includes("-");
+    return (
+        <Text fontSize={16} color={isNegative ? "red" : "green"}>
+            ({change})
+        </Text>
+    );
 }
 
-export const mockCurrencyRates: CurrencyRateResponseDTO[] = [
-    {
-        _id: "1",
-        currencyName: "United States Dollar",
-        currencyCode: "USD",
-        currencyIcon: "🇺🇸",
-        unit: 1,
-        buyRate: 4245,
-        sellRate: 4330,
-        source: "Myanmar Market Price",
-        uploadedDate: new Date(),
-        uploadedBy: "admin123",
-        createdAt: new Date(),
-        updatedAt: new Date(),
-    },
-    {
-        _id: "2",
-        currencyName: "Euro",
-        currencyCode: "EUR",
-        currencyIcon: "🇪🇺",
-        unit: 1,
-        buyRate: 4965,
-        sellRate: 5065,
-        source: "Myanmar Market Price",
-        uploadedDate: new Date(),
-        uploadedBy: "admin123",
-        createdAt: new Date(),
-        updatedAt: new Date(),
-    },
-    {
-        _id: "3",
-        currencyName: "British Pound",
-        currencyCode: "GBP",
-        currencyIcon: "🇬🇧",
-        unit: 1,
-        buyRate: 5745,
-        sellRate: 5850,
-        source: "Myanmar Market Price",
-        uploadedDate: new Date(),
-        uploadedBy: "admin123",
-        createdAt: new Date(),
-        updatedAt: new Date(),
-    },
-    {
-        _id: "4",
-        currencyName: "Thai Baht",
-        currencyCode: "THB",
-        currencyIcon: "🇹🇭",
-        unit: 100,
-        buyRate: 115,
-        sellRate: 120,
-        source: "Myanmar Market Price",
-        uploadedDate: new Date(),
-        uploadedBy: "admin123",
-        createdAt: new Date(),
-        updatedAt: new Date(),
-    },
-    {
-        _id: "5",
-        currencyName: "Singapore Dollar",
-        currencyCode: "SGD",
-        currencyIcon: "🇸🇬",
-        unit: 1,
-        buyRate: 3100,
-        sellRate: 3180,
-        source: "Myanmar Market Price",
-        uploadedDate: new Date(),
-        uploadedBy: "admin123",
-        createdAt: new Date(),
-        updatedAt: new Date(),
-    },
-];
+export default function CurrencyRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
+    const data = currencyRate || mockCurrencyRates;
 
-// @ts-ignore
-export default function CurrencyRateCard(props: CardProps  ){
-    // @ts-ignore
     return (
-        <>
-            <Card elevate size="$4">
-                <Card.Header padded>
-                    <H5>{mockCurrencyRates[0].uploadedDate.toString()}</H5>
-                </Card.Header>
+        <Card elevate bordered borderRadius={20} padding="$4" backgroundColor="#fff" width="100%">
+            {/* Header */}
+            <XStack justifyContent="space-between" alignItems="center" marginBottom="$3">
+                <XStack alignItems="center" space="$2">
+                    <Text fontSize={18}>{data.currencyIcon}</Text>
+                    <Text fontSize={18}>{data.currencyName}</Text>
+                </XStack>
 
-                <Card.Footer padded>
-                    <XStack flex={1} />
-                    <Button borderRadius="$10">Purchase</Button>
-                </Card.Footer>
-            </Card>
-        </>
-    )
+                <Text
+                    fontSize={16}
+                    backgroundColor="#f0f0f0"
+                    borderRadius={12}
+                    paddingHorizontal="$2"
+                    paddingVertical="$1"
+                >
+                    {fmtTime(data.uploadedDate)}
+                </Text>
+            </XStack>
+
+            {/* Buy Rate */}
+            <XStack alignItems="center" justifyContent="space-between" marginBottom="$2">
+                <Text fontSize={16} fontWeight="600" color="$black1">Buy</Text>
+                <YStack alignItems="center" space="$1">
+                    <Text fontSize={20} fontWeight="700">{fmtMMK(data.buyRate)}</Text>
+                    {renderRateChange(data?.percentageChange?.buyRateChangeInPercentage)}
+                </YStack>
+            </XStack>
+
+            {/* Sell Rate */}
+            <XStack alignItems="center" justifyContent="space-between" marginBottom="$3">
+                <Text fontSize={16} fontWeight="600" color="$black1">Sell</Text>
+                <YStack alignItems="center" space="$1">
+                    <Text fontSize={20} fontWeight="700">{fmtMMK(data.sellRate)}</Text>
+                    {renderRateChange(data?.percentageChange?.sellRateChangeInPercentage)}
+                </YStack>
+            </XStack>
+
+            {/* Footer */}
+            <XStack
+                justifyContent="space-between"
+                alignItems="center"
+                borderTopWidth={1}
+                borderColor="#eee"
+                paddingTop="$2"
+            >
+                <Text color="#666" fontSize={16}>{data.source}</Text>
+                <Text color="#666" fontSize={16}>{fmtDate(data.updatedAt ?? data.uploadedDate)}</Text>
+            </XStack>
+        </Card>
+    );
 }

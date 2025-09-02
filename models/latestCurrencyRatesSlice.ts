@@ -24,12 +24,12 @@ export const latestCurrencyRatesSlice = createSlice({
     name: "latestCurrencyRate",
     initialState: {
         status: "idle" as "idle" | "loading" | "failed",
-        value: {} as any,
+        value: [] as object[],
         error: null as string | null,
     },
     reducers: {
         resetCurrencyRateRecords: (state) => {
-            state.value = {};
+            state.value = [];
             state.status = "idle";
             state.error = null;
         },
@@ -42,7 +42,7 @@ export const latestCurrencyRatesSlice = createSlice({
             })
             .addCase(fetchLatestCurrencyRates.fulfilled, (state, action) => {
                 state.status = "idle";
-                state.value = action.payload;
+                state.value = action.payload as object[];
             })
             .addCase(fetchLatestCurrencyRates.rejected, (state, action) => {
                 state.status = "failed";
