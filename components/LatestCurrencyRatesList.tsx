@@ -42,15 +42,44 @@ export function LatestCurrencyRatesList() {
         resetLatestCurrencyRateViewModel,
     } = useLatestCurrencyRatesViewModel();
 
+    React.useEffect(()=>{
+        try{
+            if(currencySliceStatus === "loading"){
+                ToastAndroid.showWithGravity(
+                    'Fetching latest currency rates...',
+                    ToastAndroid.SHORT,
+                    ToastAndroid.CENTER,
+                );
+            }
+        } catch (error){
+            console.error(error);
+        }
+
+    }, [currencySliceStatus])
+
+    // Toast for errors
+    React.useEffect(() => {
+        try{
+            if (currencySliceError) {
+                ToastAndroid.showWithGravity(
+                    `Failed to fetch currency rates: ${currencySliceError}`,
+                    ToastAndroid.SHORT,
+                    ToastAndroid.CENTER
+                );
+            }
+        } catch (error){
+            console.error(error);
+        }
+    }, [currencySliceError]);
+
     const refreshCurrencyRatesList = React.useCallback(()=>{
-        ToastAndroid.showWithGravity(
-            'Fetching latest currency rates...',
-            ToastAndroid.SHORT,
-            ToastAndroid.CENTER,
-        );
-        resetLatestCurrencyRateViewModel();
-        refreshCurrencyRateRecords();
-        setRefreshing(false);
+        try{
+            resetLatestCurrencyRateViewModel();
+            refreshCurrencyRateRecords();
+            setRefreshing(false);
+        } catch (error){
+            console.error(error);
+        }
     }, [latestCurrencyRateDispatch])
 
     React.useEffect(()=>{
