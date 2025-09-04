@@ -1,6 +1,6 @@
 
 import { useSelector, useDispatch } from 'react-redux';
-import {fetchCurrencyList, fetchSourceList, fetchUploaderList, resetUploaderListSlice, selectDefaultSource, selectDefaultUploader} from "@/models/uploaderListSlice";
+import {fetchCurrencyList, fetchSourceList, fetchUploaderList, resetUploaderListSlice, selectDefaultSource, selectDefaultUploader} from "@/app/models/uploaderListSlice";
 
 
 export const useUploaderListViewModel = () =>{

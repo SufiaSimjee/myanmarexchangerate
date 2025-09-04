@@ -10,7 +10,7 @@ import {ErrorMessageDTO} from "./dto/ErrorMessageDTO";
 import axios, {AxiosError, AxiosInstance} from "axios";
 
 
-import {localStorage} from '@/helpers/localStorage'
+import {localStorage} from '@/app/helpers/localStorage'
 
 
 

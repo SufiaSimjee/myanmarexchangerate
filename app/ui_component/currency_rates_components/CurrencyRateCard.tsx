@@ -2,8 +2,8 @@
 
 import React from "react";
 import { Text, XStack, YStack, Card } from "tamagui";
-import { CurrencyRateResponseDTO } from "../api/dto/CurrencyRateResponseDTO";
-import { fmtDate, fmtMMK, fmtTime } from "../helpers/formatData";
+import { CurrencyRateResponseDTO } from "@/app/api/dto/CurrencyRateResponseDTO";
+import { fmtDate, fmtMMK, fmtTime } from "@/app/helpers/formatData";
 
 export const mockCurrencyRates: CurrencyRateResponseDTO = {
     _id: "4",
@@ -41,6 +41,7 @@ function renderRateChange(change?: string | number) {
 
 export default function CurrencyRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
     const data = currencyRate || mockCurrencyRates;
+
 
     return (
         <Card elevate bordered borderRadius={20} padding="$4" backgroundColor="#fff" width="100%">
@@ -89,7 +90,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
                 paddingTop="$2"
             >
                 <Text color="#666" fontSize={16}>{data.source}</Text>
-                <Text color="#666" fontSize={16}>{fmtDate(data.updatedAt ?? data.uploadedDate)}</Text>
+                <Text color="#666" fontSize={16}>{fmtDate(data.uploadedDate)}</Text>
             </XStack>
         </Card>
     );

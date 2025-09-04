@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux';
 
-import {fetchLatestCurrencyRates, resetCurrencyRateRecords} from "@/models/latestCurrencyRatesSlice";
+import {fetchLatestCurrencyRates, resetCurrencyRateRecords} from "@/app/models/latestCurrencyRatesSlice";
 
 export const useLatestCurrencyRatesViewModel = () =>{
 

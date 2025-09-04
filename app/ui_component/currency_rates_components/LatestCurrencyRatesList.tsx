@@ -1,13 +1,13 @@
 // @ts-nocheck
 
-import React from "react";
+import React, {Suspense} from "react";
 import {RefreshControl, ToastAndroid} from 'react-native';
 import { ScrollView, XStack, YStack, H2 } from "tamagui";
 
-
-import {useLatestCurrencyRatesViewModel} from "@/viewmodels/latestCurrencyRatesViewModel";
-import CurrencyRateCard from "@/components/CurrencyRateCard";
+import CurrencyRateCard from "@/app/ui_component/currency_rates_components/CurrencyRateCard";
 import {FlashList} from "@shopify/flash-list";
+
+
 
 
 
@@ -24,14 +24,8 @@ function RenderCurrencyRateCard({item}){
     )
 }
 
-export function LatestCurrencyRatesList() {
+export function LatestCurrencyRatesList({latestCurrencyRatesViewModel}) {
     const [refreshing, setRefreshing] = React.useState(false);
-
-
-    const onRefresh = () => {
-        setRefreshing(true);
-        refreshCurrencyRatesList();
-    };
 
     const {
         sliceStatus: currencySliceStatus,
@@ -40,7 +34,13 @@ export function LatestCurrencyRatesList() {
         latestCurrencyRateDispatch,
         refreshCurrencyRateRecords,
         resetLatestCurrencyRateViewModel,
-    } = useLatestCurrencyRatesViewModel();
+    } = latestCurrencyRatesViewModel;
+
+    const onRefresh = () => {
+        setRefreshing(true);
+        refreshCurrencyRatesList();
+    };
+
 
     React.useEffect(()=>{
         try{
@@ -87,27 +87,30 @@ export function LatestCurrencyRatesList() {
     }, [])
 
 
-
-
     // @ts-ignore
 
     return(
         <>
-            <ScrollView backgroundColor="$background"
+            <ScrollView backgroundColor={"#fff"}
                         refreshControl={
                             <RefreshControl refreshing={refreshing}
                                             onRefresh={onRefresh} />
                         }
             >
-                <YStack alignSelf="flex-start" width={"100%"} padding={0} margin={0}>
-                    <H2 marginBottom="$3"> Latest Rates</H2>
-                    <FlashList
-                        keyExtractor={(item) => item._id}
-                        data={latestCurrencyRateRecords}
-                        estimatedItemSize={80}
-                        renderItem={RenderCurrencyRateCard}
-                    />
-                </YStack>
+
+
+                <XStack alignSelf="flex-start" width={"100%"} padding={0} margin={0}>
+                    <YStack  width={"100%"}>
+                        <H2 marginBottom="$3"> Latest Rates</H2>
+                        <FlashList
+                            keyExtractor={(item) => item._id}
+                            data={latestCurrencyRateRecords}
+                            estimatedItemSize={80}
+                            renderItem={RenderCurrencyRateCard}
+                        />
+                    </YStack>
+                </XStack>
+
 
             </ScrollView>
 

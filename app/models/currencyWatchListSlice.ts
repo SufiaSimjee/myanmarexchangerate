@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { Temporal } from '@js-temporal/polyfill';
 
-import { CurrencyRateApi } from "@/api/CurrencyRateApi";
+import { CurrencyRateApi } from "@/app/api/CurrencyRateApi";
 
 
 

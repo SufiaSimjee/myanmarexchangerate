@@ -1,7 +1,7 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
-import {CurrencyRateApi} from "@/api/CurrencyRateApi";
+import {CurrencyRateApi} from "@/app/api/CurrencyRateApi";
 
-import {localStorage} from "@/helpers/localStorage";
+import {localStorage} from "@/app/helpers/localStorage";
 
 export interface Uploader {
     username: string;
