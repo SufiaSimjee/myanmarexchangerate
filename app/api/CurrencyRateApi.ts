@@ -8,6 +8,8 @@ import {
 } from "./dto/CurrencyRateResponseDTO";
 import {ErrorMessageDTO} from "./dto/ErrorMessageDTO";
 import axios, {AxiosError, AxiosInstance} from "axios";
+import NetInfo from '@react-native-community/netinfo'
+
 
 
 import {localStorage} from '@/app/helpers/localStorage'
@@ -16,26 +18,26 @@ import {localStorage} from '@/app/helpers/localStorage'
 
 
 export class CurrencyRateApi {
-    private baseUrl = localStorage.getString("baseUrl") || "https://myanmarexchangerateapi.onrender.com/currency";
-    private source: string = localStorage.getString("defaultSource") || 'Myanmar Market Price';
-    private uploader: string = localStorage.getString("defaultUploader") || 'admin123';
+    private baseUrl: string = localStorage.getString("baseUrl") || "https://myanmarexchangerateapi.onrender.com/currency";
+    private defaultSource: string = localStorage.getString("defaultSource") || 'Myanmar Market Price';
+    private defaultUploader: string = localStorage.getString("defaultUploader") || 'admin123';
     private currencyRateApiClient: AxiosInstance = axios.create({
         baseURL: this.baseUrl,
         timeout: 60000,
         responseType: "json",
         params: {
-            source: this.source,
-            uploader: this.uploader,
+            source: this.defaultSource,
+            uploader: this.defaultUploader,
         }
     });
 
-    constructor(baseUrl?: string, source?: string, uploader?:string) {
-        if (source) {
-            this.setSource(source);
+    constructor(baseUrl?: string, defaultSource?: string, defaultUploader?:string) {
+        if (defaultSource) {
+            this.setDefaultSource(defaultSource);
         }
 
-        if (uploader) {
-            this.setUploader(uploader);
+        if (defaultUploader) {
+            this.setDefaultUploader(defaultUploader);
         }
 
         if (baseUrl) {
@@ -52,10 +54,28 @@ export class CurrencyRateApi {
                 timeout: 60000,
                 responseType: "json",
                 params: {
-                    source: this.source,
-                    uploader: this.uploader,
+                    source: this.defaultSource,
+                    uploader: this.defaultUploader,
                 }
-            })
+            });
+
+            if(this.currencyRateApiClient !== undefined){
+                // @ts-ignore
+                this.currencyRateApiClient.interceptors.request.use(
+                    async (config)=>{
+                    const networkState = await NetInfo.fetch();
+                    console.log(networkState);
+                    if(networkState){
+                        if(networkState.isInternetReachable === false || networkState.isConnected === false){
+                            const networkError: AxiosError = new AxiosError ("Network Error")
+                            networkError.isAxiosError = true;
+                            console.log(networkError);
+                            throw networkError;
+                        }
+                    }
+                    return config;
+                })
+            }
 
         } catch(error: any){
             console.log('Failed To Create Axios Instance: ', error.message);
@@ -67,11 +87,11 @@ export class CurrencyRateApi {
     }
 
     public getSource():string{
-        return this.source;
+        return this.defaultSource;
     }
 
     public getUploader():string {
-        return this.uploader;
+        return this.defaultUploader;
     }
 
     public setBaseUrl(baseUrl: string): string | null {
@@ -86,26 +106,26 @@ export class CurrencyRateApi {
         }
     }
 
-    public setSource(source: string): string | null {
+    public setDefaultSource(source: string): string | null {
         try{
-            this.source = source;
+            this.defaultSource = source;
             localStorage.set("defaultSource", source);
             this.createApiClient();
-            return this.source;
+            return this.defaultSource;
         } catch (error: any){
             console.log("Failed to set source: ", error.message);
             return null;
         }
     }
 
-    public setUploader(uploader: string): string | null {
+    public setDefaultUploader(uploader: string): string | null {
         try{
-            this.uploader = uploader;
+            this.defaultUploader = uploader;
             localStorage.set("defaultUploader", uploader);
             this.createApiClient();
-            return this.uploader;
+            return this.defaultUploader;
         } catch (error: any){
-            console.log("Failed to set uploader: ", error.message);
+            console.log("Failed to set defaultUploader: ", error.message);
             return null;
         }
 
@@ -133,7 +153,7 @@ export class CurrencyRateApi {
     private async handleError<T>(error: any, requestURL?: string): Promise<ErrorMessageDTO | Awaited<T>> {
         try {
             const axiosError = error instanceof AxiosError ? error : undefined;
-            const isNetworkError = error.message === "Network Error";
+            let isNetworkError = error.message.toString().includes("Network Error");
 
             if (isNetworkError && requestURL) {
                 const cached = await this.retrieveCache<T>(requestURL);
@@ -294,6 +314,7 @@ export class CurrencyRateApi {
                 method: 'get',
                 url: `/all/latest`,
             };
+
 
             requestURL = this.currencyRateApiClient.getUri(axiosConfig);
 

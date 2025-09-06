@@ -1,31 +1,24 @@
 // @ts-nocheck
 
-import React, {Suspense} from "react";
-import {RefreshControl, ToastAndroid} from 'react-native';
-import { ScrollView, XStack, YStack, H2 } from "tamagui";
-
-import CurrencyRateCard from "@/app/ui_component/currency_rates_components/CurrencyRateCard";
+import React from "react";
+import {RefreshControl, ToastAndroid, ScrollView, StyleSheet, Dimensions} from 'react-native';
+import {Appbar} from "react-native-paper";
 import {FlashList} from "@shopify/flash-list";
-
-
-
-
-
-
-
-
+import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
+import {RenderLoadingFallBack} from '../status/LoadingView'
+import {RenderErrorFallBack} from '../status/ErrorView'
+import {AppContext} from "@/app/_layout";
 
 // @ts-ignore
 function RenderCurrencyRateCard({item}){
     return (
-        <XStack marginBottom="$3">
-            <CurrencyRateCard currencyRate={item}/>
-        </XStack>
+            <CurrencyRateCard currencyRate={item} />
     )
 }
 
 export function LatestCurrencyRatesList({latestCurrencyRatesViewModel}) {
     const [refreshing, setRefreshing] = React.useState(false);
+    const {netInfo} = React.useContext(AppContext);
 
     const {
         sliceStatus: currencySliceStatus,
@@ -45,8 +38,12 @@ export function LatestCurrencyRatesList({latestCurrencyRatesViewModel}) {
     React.useEffect(()=>{
         try{
             if(currencySliceStatus === "loading"){
+                const toastMessage = netInfo.isInternetReachable
+                    ? `Fetching latest currency rates via ${netInfo.type}...`
+                    : `No internet connection on ${netInfo.type}! Please check your network.`;
+
                 ToastAndroid.showWithGravity(
-                    'Fetching latest currency rates...',
+                    toastMessage,
                     ToastAndroid.SHORT,
                     ToastAndroid.CENTER,
                 );
@@ -91,25 +88,29 @@ export function LatestCurrencyRatesList({latestCurrencyRatesViewModel}) {
 
     return(
         <>
-            <ScrollView backgroundColor={"#fff"}
-                        refreshControl={
-                            <RefreshControl refreshing={refreshing}
-                                            onRefresh={onRefresh} />
-                        }
-            >
+            <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}>
+                <Appbar.Header mode={"small"} style={styles.appBar}>
+                    <Appbar.Content title="Latest Rate(s)" color={"white"}/>
+                    <Appbar.Action icon="refresh" onPress={onRefresh} color="white" size={28} />
+                </Appbar.Header>
 
+                {currencySliceStatus  === "loading" &&
+                    <RenderLoadingFallBack />
+                }
 
-                <XStack alignSelf="flex-start" width={"100%"} padding={0} margin={0}>
-                    <YStack  width={"100%"}>
-                        <H2 marginBottom="$3"> Latest Rates</H2>
-                        <FlashList
-                            keyExtractor={(item) => item._id}
-                            data={latestCurrencyRateRecords}
-                            estimatedItemSize={80}
-                            renderItem={RenderCurrencyRateCard}
-                        />
-                    </YStack>
-                </XStack>
+                {currencySliceError &&
+                    <RenderErrorFallBack ErrorMessage={currencySliceError} />
+                }
+
+                {(currencySliceStatus  === "idle") &&
+                    <FlashList
+                        keyExtractor={(item) => item._id}
+                        data={latestCurrencyRateRecords}
+                        estimatedItemSize={80}
+                        renderItem={RenderCurrencyRateCard}
+                    />
+                }
+
 
 
             </ScrollView>
@@ -118,3 +119,11 @@ export function LatestCurrencyRatesList({latestCurrencyRatesViewModel}) {
 
     )
 }
+
+const styles = StyleSheet.create({
+    appBar: {
+        backgroundColor: '#A4C484'
+    },
+
+});
+

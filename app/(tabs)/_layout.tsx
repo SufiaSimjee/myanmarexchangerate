@@ -1,46 +1,37 @@
-import { Tabs } from 'expo-router';
 import React from 'react';
-import { Platform } from 'react-native';
+import HomeScreen from "@/app/(tabs)/index";
+import {AppRegistry} from "react-native";
+import { BottomNavigation, Text } from 'react-native-paper';
+import {Settings} from "@/app/views/settings_components/settings";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+
+const HomeScreenRoute = ()=> <HomeScreen/>;
+const SettingScreenRoute = ()=> <Settings/>;
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+    const [index, setIndex] = React.useState(0);
+    const [routes] = React.useState([
+        { key: 'home', title: 'Latest Rates', focusedIcon: 'currency-usd', unfocusedIcon: 'currency-usd'},
+        { key: 'historyRate', title: 'Past Rates', focusedIcon: 'history', unfocusedIcon: 'history'},
+        { key: 'watchList', title: 'Watch List', focusedIcon: 'bookmark', unfocusedIcon: 'bookmark'},
+        { key: 'setting', title: 'Setting', focusedIcon: 'cog', unfocusedIcon: 'cog'},
+    ]);
 
+    const renderScene = BottomNavigation.SceneMap({
+        home: HomeScreenRoute,
+        setting: SettingScreenRoute
+    });
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Today Rate',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-        <Tabs.Screen
-            name="setting"
-            options={{
-                title: 'Setting',
-                tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-            }}
-        />
+      <BottomNavigation
+          navigationState={{ index, routes }}
+          onIndexChange={setIndex}
+          renderScene={renderScene}
+          barStyle={{ backgroundColor: '#C48484' }}
+          activeColor="black"
+          inactiveColor="white"
 
-    </Tabs>
+      />
   );
 }
+
+AppRegistry.registerComponent('Appname', () => TabLayout);

@@ -8,7 +8,16 @@ export const fmtMMK = (n: number) => {
 };
 export const fmtDate = (d: string | Date) => {
     try{
-        return new Date(d).toLocaleDateString("en-GB", { day: '2-digit', month: 'short', year: 'numeric',timeZone: 'Asia/Yangon' })
+        return new Date(d).toLocaleDateString("en-GB", { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Yangon' })
+    } catch (error) {
+        console.error("fmtDate error:", error);
+        return "";
+    }
+};
+
+export const fmtDateTime = (d: string | Date) => {
+    try{
+        return new Date(d).toLocaleDateString("en-GB", { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',  hour12: true, timeZone: 'Asia/Yangon' })
     } catch (error) {
         console.error("fmtDate error:", error);
         return "";

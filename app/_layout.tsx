@@ -1,45 +1,60 @@
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { useColorScheme, StyleSheet } from 'react-native';
-import { TamaguiProvider } from 'tamagui';
-import { tamaguiConfig } from '../tamagui.config';
+import {StatusBar} from "expo-status-bar";
 import { Provider } from 'react-redux';
 import { store } from './store';
-import { useFonts } from 'expo-font';
+import { Provider as PaperProvider, MD3LightTheme as DefaultTheme, } from 'react-native-paper';
+import React from "react";
+import {NetInfoState, useNetInfo} from "@react-native-community/netinfo";
+
+
+
+
+
+// @ts-ignore
+export const AppContext = React.createContext();
+
+// @ts-ignore
+const AppProvider = ({ children }) => {
+    const netInfo: NetInfoState = useNetInfo();
+
+    const contextValue = React.useMemo(() => ({
+        netInfo,
+    }), [netInfo]);
+
+    return (
+        <AppContext.Provider value={contextValue}>
+            {children}
+        </AppContext.Provider>
+    );
+};
 
 
 export default function RootLayout() {
-    const styles = StyleSheet.create({
-        container: {
-            flex: 1,
+
+    const theme = {
+        ...DefaultTheme,
+        colors: {
+            ...DefaultTheme.colors,
+            primary: 'white',
+            secondary: 'yellow',
         },
-    });
-
-    const colorScheme = useColorScheme();
-    const [loaded] = useFonts({
-        SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-        Inter: require('@tamagui/font-inter/otf/Inter-Medium.otf'),
-        InterBold: require('@tamagui/font-inter/otf/Inter-Bold.otf'),
-    });
-
-    if (!loaded) return null;
+    };
 
     return (
-        <SafeAreaProvider>
-            <SafeAreaView style={styles.container}>
+        <>
+            <AppProvider>
                 <Provider store={store}>
-                    <TamaguiProvider config={tamaguiConfig} defaultTheme={colorScheme?.toString()}>
-                        <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-                            <Stack>
-                                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                                <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-                            </Stack>
-                        </ThemeProvider>
-                    </TamaguiProvider>
+                    <PaperProvider theme={theme}>
+                        <StatusBar style="dark" />
+                        <Stack>
+                            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                            <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+                        </Stack>
+                    </PaperProvider>
                 </Provider>
-            </SafeAreaView>
-        </SafeAreaProvider>
+            </AppProvider>
+
+        </>
+
     );
 }
-

@@ -1,6 +1,7 @@
 
-import io from 'socket.io-client';
-import {localStorage} from './localStorage'
+import io, {Socket} from 'socket.io-client';
+
+import {localStorage} from './localStorage';
 
 export const setSocketURL= (url:string)=>{
     try{
@@ -14,17 +15,16 @@ export const setSocketURL= (url:string)=>{
 
 export const getSocketURL=()=>{
     try{
-        const url = localStorage.getString("notificationUrl") || "https://myanmarexchangerateapi.onrender.com";
-        return url;
+        return localStorage.getString("notificationUrl") || "https://myanmarexchangerateapi.onrender.com";
     } catch (error) {
         console.error("getSocketURL error:", error);
         return "https://myanmarexchangerateapi.onrender.com";
     }
 }
 
-const socketURL: string = getSocketURL();
 
-export const socket = (): object | null => {
+
+export const socket = (): Socket | null => {
     try {
         const socketURL = getSocketURL();
         return io(socketURL);
@@ -33,4 +33,3 @@ export const socket = (): object | null => {
         return null;
     }
 };
-export default socket;

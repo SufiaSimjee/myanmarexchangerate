@@ -1,19 +1,19 @@
-import {socket, setSocketURL as setURL, getSocketURL as getURL} from '../helpers/socket'
+import React from "react";
+import { socket, setSocketURL as setURL, getSocketURL as getURL } from '../helpers/socket';
 import { useSelector, useDispatch } from 'react-redux';
-
-import { saveEvent, deleteEvent, saveNotification, deleteNotification, resetNotifications } from "@/app/models/notificationSlice";
+import { saveEventName, deleteEventName, resetNotificationSlice } from "@/app/models/notificationSlice";
 
 export const useNotificationViewModel = () => {
-    const notificationSocket = socket();
-
+    const notificationSocket = React.useMemo(() => socket()!, []);
+    const [isConnected, setIsConnected] = React.useState<boolean>(notificationSocket.connected);
     const notificationDispatch = useDispatch();
 
     // @ts-ignore
     const eventNameList = useSelector((state) => state.notification.eventNameList);
-    // @ts-ignore
-    const eventNotifications = useSelector((state) => state.notification.eventNotifications);
 
 
+
+    // ---------------- Socket URL ----------------
     const setSocketURL = (url: string) => {
         try {
             setURL(url);
@@ -31,84 +31,98 @@ export const useNotificationViewModel = () => {
         }
     };
 
-    const addEvent = (eventName: string) => {
+    // ---------------- Connect / Disconnect ----------------
+    const connectToSocket = () => {
         try {
-            notificationDispatch(saveEvent({ eventName }));
+            notificationSocket.connect();
+            console.log("Socket connection initiated");
+
+            notificationSocket.on('connect', () => {
+                setIsConnected(true);
+                console.log("Connected to notification server");
+            });
+
+            notificationSocket.on('disconnect', () => {
+                setIsConnected(false);
+                console.log("Disconnected from notification server");
+            });
+
         } catch (error) {
-            console.error(`addEvent error for ${eventName}:`, error);
+            console.error("Failed to connect to notification server:", error);
+        }
+    };
+
+    const disconnectFromSocket = () => {
+        try {
+            notificationSocket.disconnect();
+            setIsConnected(false);
+            console.log("Disconnected from notification server");
+        } catch (error) {
+            console.error("Failed to disconnect from notification server:", error);
+        }
+    };
+
+    // ---------------- Event Management ----------------
+    const saveEvent = (eventName: string) => {
+        try {
+            notificationDispatch(saveEventName({ eventName }));
+        } catch (error) {
+            console.error(`saveEvent error for ${eventName}:`, error);
         }
     };
 
     const removeEvent = (eventName: string) => {
         try {
-            notificationDispatch(deleteEvent({ eventName }));
+            notificationDispatch(deleteEventName({ eventName }));
         } catch (error) {
             console.error(`removeEvent error for ${eventName}:`, error);
         }
     };
 
-    const addNotification = (eventName: string, notificationData: any) => {
+    const resetEventNameList = () => {
         try {
-            notificationDispatch(saveNotification({ eventName, notificationData }));
+            notificationDispatch(resetNotificationSlice());
         } catch (error) {
-            console.error(`addNotification error for ${eventName}:`, error);
+            console.error("resetEventNameList error:", error);
         }
     };
 
-    const clearNotificationsForEvent = (eventName: string) => {
+    // ---------------- Subscribe / Unsubscribe ----------------
+    const subscribeToEvent = (eventName: string, callback?: (eventName: string, data: any) => void) => {
         try {
-            notificationDispatch(deleteNotification({ eventName }));
-        } catch (error) {
-            console.error(`clearNotificationsForEvent error for ${eventName}:`, error);
-        }
-    };
+            saveEvent(eventName);
 
-    const clearAllNotifications = () => {
-        try {
-            notificationDispatch(resetNotifications(null));
-        } catch (error) {
-            console.error("clearAllNotifications error:", error);
-        }
-    };
-
-
-    const subscribeToEvent = (eventName: string , callback?: (arg0: string, arg1: any) => any) => {
-        try{
-            addEvent(eventName);
-            // @ts-ignore
-            notificationSocket.on(eventName, (notificationData: any) => {
-                if(callback) {
-                    callback(eventName, notificationData);
-                }
-                addNotification(eventName, notificationData);
+            notificationSocket.on(eventName, (data: any) => {
+                console.log(`Received notification for ${eventName}:`, data);
+                if (callback) callback(eventName, data);
             });
-        }  catch (error) {
+        } catch (error) {
             console.error(`subscribeToEvent error for ${eventName}:`, error);
         }
-
     };
 
     const unsubscribeFromEvent = (eventName: string) => {
-        try{
+        try {
             removeEvent(eventName);
-            // @ts-ignore
             notificationSocket.off(eventName);
+
         } catch (error) {
             console.error(`unsubscribeFromEvent error for ${eventName}:`, error);
         }
     };
 
     return {
+        isConnected,
         eventNameList,
-        eventNotifications,
         notificationDispatch,
-        notificationSocket,
 
-        addEvent,
+        notificationSocket,
+        connectToSocket,
+        disconnectFromSocket,
+
+        saveEvent,
         removeEvent,
-        addNotification,
-        clearNotificationsForEvent,
-        clearAllNotifications,
+        resetEventNameList,
 
         subscribeToEvent,
         unsubscribeFromEvent,

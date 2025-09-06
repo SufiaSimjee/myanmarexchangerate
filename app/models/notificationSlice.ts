@@ -1,37 +1,36 @@
-import {createSlice, PayloadAction} from '@reduxjs/toolkit';
-
-import {localStorage} from '../helpers/localStorage'
-
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { localStorage } from '../helpers/localStorage';
 
 export interface NotificationState {
     eventNameList: string[];
-    eventNotifications: {
-        [key: string]: {
-            notificationsData: any[];
-        };
-    };
 }
 
-const initialState: NotificationState = {
-    eventNameList: (() => {
-        try {
-            const stored = localStorage.getString("notificationEventName");
-            return stored ? JSON.parse(stored) : [];
-        } catch (error) {
-            console.error("Failed to parse notificationEventName from localStorage:", error);
-            return [];
-        }
-    })(),
-    eventNotifications: {} as { [key: string]: { notificationsData: any[] } },
-};
+const initialState: NotificationState = (() => {
+    let eventNameList: string[];
+    try {
+        const stored = localStorage.getString("notificationEventName");
+        eventNameList = stored
+            ? JSON.parse(stored)
+            : [
+                "admin123_Myanmar Market Price_USD",
+                "admin123_Myanmar Market Price_CNY",
+                "admin123_Myanmar Market THB",
+                "admin123_Ngwe Zay_SGD"
+            ];
+    } catch (error) {
+        console.error("Failed to parse notificationEventName from localStorage:", error);
+        eventNameList = [];
+    }
+
+    return { eventNameList };
+})();
 
 export const notificationSlice = createSlice({
     name: 'notification',
     initialState,
     reducers: {
-        resetNotifications: (state, _) => {
-            state.eventNameList = [];
-            state.eventNotifications = {};
+        resetNotificationSlice: (state) => {
+            state.eventNameList = initialState.eventNameList;
             try {
                 localStorage.delete("notificationEventName");
             } catch (error) {
@@ -39,9 +38,9 @@ export const notificationSlice = createSlice({
             }
         },
 
-        saveEvent: (state, action: PayloadAction<{ eventName: string;}>)=> {
-            const { eventName} = action.payload;
-            if(!state.eventNameList.includes(eventName)){
+        saveEventName: (state, action: PayloadAction<{ eventName: string }>) => {
+            const { eventName } = action.payload;
+            if (!state.eventNameList.includes(eventName)) {
                 state.eventNameList.push(eventName);
                 try {
                     localStorage.set("notificationEventName", JSON.stringify(state.eventNameList));
@@ -51,9 +50,9 @@ export const notificationSlice = createSlice({
             }
         },
 
-        deleteEvent: (state, action: PayloadAction<{ eventName: string;}>)=> {
-            const { eventName} = action.payload;
-            if(state.eventNameList.includes(eventName)){
+        deleteEventName: (state, action: PayloadAction<{ eventName: string }>) => {
+            const { eventName } = action.payload;
+            if (state.eventNameList.includes(eventName)) {
                 state.eventNameList = state.eventNameList.filter(name => name !== eventName);
                 try {
                     localStorage.set("notificationEventName", JSON.stringify(state.eventNameList));
@@ -61,37 +60,9 @@ export const notificationSlice = createSlice({
                     console.error("Failed to delete notificationEventName in localStorage:", error);
                 }
             }
-        },
-
-        saveNotification: (state, action: PayloadAction<{ eventName: string; notificationData: any }>) => {
-            const { eventName, notificationData } = action.payload;
-
-            // @ts-ignore
-            state.eventNotifications[eventName] = {
-                // @ts-ignore
-                ...state.eventNotifications[eventName],
-                // @ts-ignore
-                notificationData: [...state.eventNotifications[eventName].notificationData, notificationData]
-            };
-        },
-
-        deleteNotification: (state, action: PayloadAction<{ eventName: string}>) => {
-            const { eventName } = action.payload;
-            // @ts-ignore
-            if(state.eventNotifications[eventName] !== undefined) {
-                // @ts-ignore
-                state.eventNotifications[eventName] = {
-                    // @ts-ignore
-                    ...state.eventNotifications[eventName],
-                    // @ts-ignore
-                    notificationData: []
-                };
-            }
         }
     }
-})
+});
 
-
-
-export const { saveEvent, deleteEvent, saveNotification, deleteNotification, resetNotifications } = notificationSlice.actions;
+export const { saveEventName, deleteEventName, resetNotificationSlice } = notificationSlice.actions;
 export default notificationSlice.reducer;
