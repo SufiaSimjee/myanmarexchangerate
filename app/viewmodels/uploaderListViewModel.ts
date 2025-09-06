@@ -35,11 +35,11 @@ export const useUploaderListViewModel = () =>{
     const refreshAll = () => {
         try {
             // @ts-ignore
-            uploaderListDispatch(fetchUploaderList({ skip: 0, limit: 10 }));
+            uploaderListDispatch(fetchUploaderList({ skip: 0, limit: 100 }));
             // @ts-ignore
-            uploaderListDispatch(fetchSourceList({ skip: 0, limit: 10 }));
+            uploaderListDispatch(fetchSourceList({ skip: 0, limit: 100 }));
             // @ts-ignore
-            uploaderListDispatch(fetchCurrencyList({ skip: 0, limit: 10 }));
+            uploaderListDispatch(fetchCurrencyList({ skip: 0, limit: 100 }));
 
             console.log("Refreshing uploader list and related detail...");
         } catch (error) {
@@ -51,7 +51,7 @@ export const useUploaderListViewModel = () =>{
     const refreshUploaderList = () => {
         try {
             // @ts-ignore
-            uploaderListDispatch(fetchUploaderList({ skip: 0, limit: 10 }));
+            uploaderListDispatch(fetchUploaderList({ skip: 0, limit: 100 }));
             console.log("Refreshing uploader list...");
         } catch (error: any) {
             console.error("Failed to refresh uploader list:", error?.message || error);
@@ -62,7 +62,7 @@ export const useUploaderListViewModel = () =>{
     const refreshSourceList = () => {
         try {
             // @ts-ignore
-            uploaderListDispatch(fetchSourceList({ skip: 0, limit: 10 }));
+            uploaderListDispatch(fetchSourceList({ skip: 0, limit: 30 }));
             console.log("Refreshing source list...");
         } catch (error: any) {
             console.error("Failed to refresh source list:", error?.message || error);
@@ -73,7 +73,7 @@ export const useUploaderListViewModel = () =>{
     const refreshCurrencyList = () => {
         try {
             // @ts-ignore
-            uploaderListDispatch(fetchCurrencyList({ skip: 0, limit: 10 }));
+            uploaderListDispatch(fetchCurrencyList({ skip: 0, limit: 100 }));
             console.log("Refreshing currency list...");
         } catch (error: any) {
             console.error("Failed to refresh currency list:", error?.message || error);

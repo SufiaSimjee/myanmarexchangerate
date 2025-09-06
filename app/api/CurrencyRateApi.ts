@@ -64,7 +64,6 @@ export class CurrencyRateApi {
                 this.currencyRateApiClient.interceptors.request.use(
                     async (config)=>{
                     const networkState = await NetInfo.fetch();
-                    console.log(networkState);
                     if(networkState){
                         if(networkState.isInternetReachable === false || networkState.isConnected === false){
                             const networkError: AxiosError = new AxiosError ("Network Error")
@@ -186,6 +185,8 @@ export class CurrencyRateApi {
                     return responseData;
                 }
             }
+
+            console.log(axiosError);
 
             return {
                 message: error instanceof Error ? error.message : "Unknown error",

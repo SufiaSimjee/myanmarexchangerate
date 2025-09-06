@@ -76,6 +76,7 @@ export const fetchSourceList = createAsyncThunk(
                 // @ts-ignore
                 const response = await currencyRateApi.getSourceList(pagination.skip, pagination.limit);
 
+
                 if ("data" in response) {
                     result = response.data;
                 }

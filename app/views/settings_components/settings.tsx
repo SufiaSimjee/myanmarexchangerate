@@ -4,7 +4,7 @@ import React from 'react'
 import {ScrollView,View, StyleSheet, Dimensions} from "react-native";
 
 import {Text, Checkbox, Icon, Divider, Dialog, Portal, Menu, Appbar} from "react-native-paper";
-import { PaperSelect } from 'react-native-paper-select';
+
 
 
 export function Settings(){
@@ -42,38 +42,6 @@ export function Settings(){
             </Appbar.Header>
 
             <View style={{ flex: 1 }}>
-                <PaperSelect
-                    label="Select Gender"
-                    value={gender.value}
-                    onSelection={(value: any) => {
-                        setGender({
-                            ...gender,
-                            value: value.text,
-                            selectedList: value.selectedList,
-                            error: '',
-                        });
-                    }}
-                    arrayList={[...gender.list]}
-                    selectedArrayList={gender.selectedList}
-                    errorText={gender.error}
-                    multiEnable={false}
-                    dialogTitleStyle={{ color: 'red' }}
-                    checkboxColor="yellow"
-                    checkboxLabelStyle={{ color: 'red', fontWeight: '700' }}
-                    textInputBackgroundColor="yellow"
-                    textInputColor="red"
-                    outlineColor="black"
-                    theme={{
-                        colors: {
-                            placeholder: 'black'
-                        }
-                    }}
-                />
-                <Menu.Item leadingIcon="redo" onPress={() => {}} title="Redo" />
-                <Menu.Item leadingIcon="undo" onPress={() => {}} title="Undo" />
-                <Menu.Item leadingIcon="content-cut" onPress={() => {}} title="Cut" disabled />
-                <Menu.Item leadingIcon="content-copy" onPress={() => {}} title="Copy" disabled />
-                <Menu.Item leadingIcon="content-paste" onPress={() => {}} title="Paste" />
             </View>
 
         </ScrollView>
