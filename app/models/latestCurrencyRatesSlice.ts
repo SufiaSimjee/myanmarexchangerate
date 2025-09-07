@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { CurrencyRateApi } from "@/app/api/CurrencyRateApi";
+import {CurrencyRateResponseDTO} from "@/app/api/dto/CurrencyRateResponseDTO";
 
 
 
@@ -11,7 +12,17 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
             const currencyRateApi = new CurrencyRateApi();
             const response = await currencyRateApi.getLatestCurrencyRates();
             if ("data" in response) {
-                result = response.data;}
+                const desiredOrder = ["USD", "THB", "SGD", "CNY", "GBP", "EUR", "MYR", "JPY", "KRW", "INR", "AED"];
+                const data = response.data as CurrencyRateResponseDTO[];
+
+                result = data.sort((a, b) => {
+                    const indexA = desiredOrder.indexOf(a.currencyCode);
+                    const indexB = desiredOrder.indexOf(b.currencyCode);
+
+                    // Place unknown currencies at the end
+                    return (indexA === -1 ? Infinity : indexA) - (indexB === -1 ? Infinity : indexB);
+                });
+            }
             return result;
         } catch (error: any) {
             return thunkAPI.rejectWithValue(error.message || "Failed to fetch latest currency rates");

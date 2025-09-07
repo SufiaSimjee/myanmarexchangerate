@@ -3,14 +3,14 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
-    "start": "react-app-rewired start",
-    "build": "react-app-rewired build",
-    "test": "react-app-rewired test --env=jsdom",
-    "reset-project": "node ./scripts/reset-project.js",
+    "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "build": "expo export",
+    "test": "jest",
+    "lint": "expo lint",
+    "reset-project": "node ./scripts/reset-project.js"
   },
   "dependencies": {
     "@expo/html-elements": "^0.10.1",

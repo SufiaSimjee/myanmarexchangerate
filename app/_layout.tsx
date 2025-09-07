@@ -5,7 +5,8 @@ import { store } from './store';
 import { Provider as PaperProvider, MD3LightTheme as DefaultTheme, } from 'react-native-paper';
 import React from "react";
 import {NetInfoState, useNetInfo} from "@react-native-community/netinfo";
-import {Platform} from "react-native";
+import {AppRegistry, Platform} from "react-native";
+
 
 
 
@@ -51,9 +52,12 @@ export default function RootLayout() {
                                 <style type="text/css">{`@font-face {font-family: 'MaterialDesignIcons'; src: url(${require('@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf')}) format('truetype');}`}</style>
                             ) : null}
                             <StatusBar style="dark" />
-                            <Stack>
+                            <Stack
+                                screenOptions={{
+                                    headerShown: false,
+                                }}
+                            >
                                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                                <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
                             </Stack>
                         </React.Fragment>
                     </PaperProvider>
@@ -64,3 +68,5 @@ export default function RootLayout() {
 
     );
 }
+
+AppRegistry.registerComponent('App', () => RootLayout);

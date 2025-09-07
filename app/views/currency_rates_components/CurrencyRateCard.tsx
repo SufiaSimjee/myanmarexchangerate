@@ -24,6 +24,7 @@ function renderRateChange(change?: string | number) {
 
 export default function CurrencyRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
     const data = currencyRate;
+    const shouldShowViewHistory = false;
 
     const LeftContent = props => <Text variant={"displayLarge"}>{data.currencyIcon} </Text>
 
@@ -32,7 +33,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     return (
         <Card id={data._id} style={styles.card} mode={"elevated"} elevation={5}>
             {/* Header */}
-            <Card.Title title={data.currencyCode} titleVariant={"titleLarge"} subtitle={data.currencyName} subtitleVariant={"labelLarge"} left={LeftContent} />
+            <Card.Title leftStyle={Platform.OS === 'web' ? { marginRight: 35 } : undefined} title={data.currencyCode} titleVariant={"titleLarge"} subtitle={data.currencyName} subtitleVariant={"labelLarge"} left={LeftContent} />
 
             <Card.Content>
 
@@ -63,9 +64,19 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
                 </View>
             </Card.Content>
 
-            <Card.Actions>
-              <Button mode="elevated" buttonColor={styles.viewHistoryButton.buttonColor} style={styles.viewHistoryButton} textColor={styles.viewHistoryButton.textColor}>View History</Button>
-            </Card.Actions>
+
+            {shouldShowViewHistory && (
+                <Card.Actions>
+                    <Button
+                        mode="elevated"
+                        buttonColor={styles.viewHistoryButton.buttonColor}
+                        style={styles.viewHistoryButton}
+                        textColor={styles.viewHistoryButton.textColor}
+                    >
+                        View History
+                    </Button>
+                </Card.Actions>
+            )}
 
 
         </Card>

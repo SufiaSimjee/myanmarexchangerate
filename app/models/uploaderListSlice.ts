@@ -36,8 +36,23 @@ const initialState: UploaderListState = {
     status: "idle",
     error: null,
     value: {
-        uploaderList: [],
-        sourceList: [],
+        uploaderList: [
+            {
+                username: "admin123",
+            }
+        ],
+        sourceList: [
+            {
+                sourceName: "Myanmar Market Price"
+            },
+            {
+                sourceName: "Central Myanmar Official Exchange"
+            },
+            {
+                sourceName: "KBZ Bank"
+            },
+
+        ],
         currencyList: [],
         defaultUploader: localStorage.getString("defaultUploader") || 'admin123',
         defaultSource: localStorage.getString("defaultSource") || "Myanmar Market Price",

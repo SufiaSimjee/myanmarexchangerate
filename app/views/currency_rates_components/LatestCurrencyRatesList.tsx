@@ -7,13 +7,12 @@ import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRate
 import { RenderLoadingFallBack } from '../status/LoadingView';
 import { RenderErrorFallBack } from '../status/ErrorView';
 import { AppContext } from "@/app/_layout";
-import {CurrencyRateApi} from "@/app/api/CurrencyRateApi";
 
 // Render function for FlashList items
 function RenderCurrencyRateCard({ item }) {
     return (
         <>
-            <CurrencyRateCard currencyRate={item} />
+            <CurrencyRateCard key={item?.id} currencyRate={item} />
         </>
     );
 }

@@ -1,12 +1,20 @@
 import React from 'react';
 import HomeScreen from "@/app/(tabs)/index";
-import {AppRegistry} from "react-native";
-import { BottomNavigation, Text } from 'react-native-paper';
+import {Appbar, BottomNavigation, SegmentedButtons} from 'react-native-paper';
 import {Settings} from "@/app/views/settings_components/settings";
+import { Platform} from 'react-native';
+import {LatestCurrencyRatesListWeb} from '../views/currency_rates_components/LatestCurrencyRatesListWeb'
 
 
 const HomeScreenRoute = ()=> <HomeScreen/>;
 const SettingScreenRoute = ()=> <Settings/>;
+
+
+
+
+
+
+
 
 export default function TabLayout() {
     const [index, setIndex] = React.useState(0);
@@ -22,16 +30,21 @@ export default function TabLayout() {
         setting: SettingScreenRoute
     });
   return (
-      <BottomNavigation
-          navigationState={{ index, routes }}
-          onIndexChange={setIndex}
-          renderScene={renderScene}
-          barStyle={{ backgroundColor: '#C48484' }}
-          activeColor="black"
-          inactiveColor="white"
-
-      />
+      <>
+          {Platform.OS === 'web' ? (
+              <HomeScreen />
+          ) : (
+              <BottomNavigation
+                  navigationState={{ index, routes }}
+                  onIndexChange={setIndex}
+                  renderScene={renderScene}
+                  barStyle={{ backgroundColor: '#C48484' }}
+                  activeColor="black"
+                  inactiveColor="white"
+              />
+          )}
+      </>
   );
 }
 
-AppRegistry.registerComponent('Appname', () => TabLayout);
+
