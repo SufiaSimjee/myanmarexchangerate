@@ -16,11 +16,26 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
                 const data = response.data as CurrencyRateResponseDTO[];
 
                 result = data.sort((a, b) => {
-                    const indexA = desiredOrder.indexOf(a.currencyCode);
-                    const indexB = desiredOrder.indexOf(b.currencyCode);
+                    let indexA = desiredOrder.indexOf(a.currencyCode);
+                    let indexB = desiredOrder.indexOf(b.currencyCode);
 
-                    // Place unknown currencies at the end
-                    return (indexA === -1 ? Infinity : indexA) - (indexB === -1 ? Infinity : indexB);
+                    console.log("indexA", Infinity);
+
+                    if(indexB === -1) {
+                        indexB = Infinity;
+                    }
+
+                    if(indexA === -1) {
+                        indexA = Infinity;
+                    }
+
+                    if (indexA > indexB) {
+                        return 1;
+                    } else {
+                        return -1;
+                    }
+
+
                 });
             }
             return result;

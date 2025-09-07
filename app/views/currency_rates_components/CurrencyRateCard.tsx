@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 import React from "react";
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
 
 import {Text, Card, Divider, Button} from "react-native-paper";
 import { CurrencyRateResponseDTO } from "@/app/api/dto/CurrencyRateResponseDTO";
@@ -26,7 +26,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     const data = currencyRate;
     const shouldShowViewHistory = false;
 
-    const LeftContent = props => <Text variant={"displayLarge"}>{data.currencyIcon} </Text>
+    const LeftContent = _ => <Text variant={"displayLarge"}>{data.currencyIcon} </Text>
 
 
 
