@@ -47,7 +47,7 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
             if (currencySliceStatus === "loading") {
                 const toastMessage = netInfo?.isInternetReachable
                     ? `Fetching latest currency rates...`
-                    : `No internet connection! Please check your network.`;
+                    : `Please check your network connection!`;
                 setSnackBarMessage(toastMessage);
                 setSnackBarVisibility(true)
             }
@@ -58,7 +58,7 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
             }
 
             if(currencySliceStatus === "failed"){
-                setSnackBarMessage("Failed to get latest currency rates.");
+                setSnackBarMessage("Failed to get latest currency rates!");
                 setSnackBarVisibility(true)
             }
         } catch (error) {
