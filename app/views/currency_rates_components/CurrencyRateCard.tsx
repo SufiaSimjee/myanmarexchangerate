@@ -77,7 +77,7 @@ function renderRateChange(change?: string | number) {
         <View style={styles.changeContainer}>
             <MaterialCommunityIcons
                 name={iconName}
-                size={12}
+                size={14}
                 color={iconColor}
                 style={styles.icon}
             />
@@ -97,7 +97,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     const shouldShowViewHistory = false;
 
     const LeftContent = _ =>
-        <Text variant={"displayLarge"}>
+        <Text variant={"displayMedium"}>
         {data.currencyIcon === "" ? getFlagEmojiFromCurrencyCode(data.currencyCode) : data.currencyIcon}
         </Text>;
 
@@ -108,7 +108,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     return (
         <Card id={data._id} style={styles.card} mode={"elevated"} elevation={5}>
             {/* Header */}
-            <Card.Title leftStyle={Platform.OS === 'web' ? { marginRight: 35 } : undefined} title={data.currencyCode} titleVariant={"titleLarge"} subtitle={data.currencyName} subtitleVariant={"labelLarge"} left={LeftContent} />
+            <Card.Title leftStyle={Platform.OS === 'web' ? { marginRight: 12 } : undefined} title={data.currencyCode} titleVariant={"titleLarge"} subtitle={data.currencyName} subtitleVariant={"labelLarge"} left={LeftContent} />
 
             <Card.Content>
 
