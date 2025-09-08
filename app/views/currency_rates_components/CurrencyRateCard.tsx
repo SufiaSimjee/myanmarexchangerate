@@ -212,11 +212,15 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         marginBottom: 10,
+        flexWrap: 'wrap',
+        gap: 4
     },
 
 
     centered: {
         alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 4
     },
 
     footer: {
@@ -236,6 +240,8 @@ const styles = StyleSheet.create({
     changeContainer: {
         flexDirection: 'row',
         alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 4
     },
     icon: {
         marginRight: 4,
@@ -243,21 +249,28 @@ const styles = StyleSheet.create({
     dateContainer: {
         flexDirection: 'row',
         alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 4
     },
 
     sourceContainer: {
         flexDirection: 'row',
         alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 4
     },
 
     rateContainer: {
         flexDirection: 'row',
         alignItems: 'flex-end',
         gap: 2,
+        flexWrap: 'wrap'
     },
 
     currencyText: {
         marginLeft: 4,
+        flexWrap: 'wrap',
+        gap: 4
     },
 
 });
