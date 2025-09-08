@@ -77,7 +77,7 @@ function renderRateChange(change?: string | number) {
         <View style={styles.changeContainer}>
             <MaterialCommunityIcons
                 name={iconName}
-                size={16}
+                size={12}
                 color={iconColor}
                 style={styles.icon}
             />
