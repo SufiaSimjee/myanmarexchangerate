@@ -28,6 +28,7 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
         try {
             resetLatestCurrencyRateViewModel();
             refreshCurrencyRateRecords();
+            setSnackBarVisibility(false);
         } catch (error) {
             console.error(error);
         }
@@ -70,18 +71,7 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
         }
     }, [currencySliceError]);
 
-    React.useEffect(()=>{
-        try{
-            console.log(snackBarMessage)
-            if(snackBarMessage === ""){
-                setSnackBarVisibility(false)
-            }
-        } catch (error){
-            console.log(error.message)
-        }
 
-
-    }, [snackBarMessage])
 
     // Initial load
     React.useEffect(() => {
@@ -139,10 +129,11 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
             <Portal>
                 <Snackbar
                     visible={snackBarVisible}
-                    onDismiss={()=>{setSnackBarMessage("")}}
+                    onDismiss={()=>{setSnackBarMessage(""); setSnackBarVisibility(false)}}
                     action={{
                         label: 'Dismiss',
                         onPress: () => {
+                            setSnackBarMessage("");
                             setSnackBarVisibility(false)
                         },
                     }}
