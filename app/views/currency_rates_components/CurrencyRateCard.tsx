@@ -224,6 +224,8 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         marginTop: 10,
+        flexWrap: 'wrap',
+        gap: 4
     },
 
     viewHistoryButton: {
