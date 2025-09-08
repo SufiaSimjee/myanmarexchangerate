@@ -5,7 +5,7 @@ import React from "react";
 export function RenderLoadingFallBack(){
     return (
         <View style={styles.loadingContainer}>
-            <ActivityIndicator size={50} color={"#8D6944"} />
+            <ActivityIndicator size={50} color={"#253D2C"} />
         </View>
 
     );
