@@ -19,8 +19,6 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
                     let indexA = desiredOrder.indexOf(a.currencyCode);
                     let indexB = desiredOrder.indexOf(b.currencyCode);
 
-                    console.log("indexA", Infinity);
-
                     if(indexB === -1) {
                         indexB = Infinity;
                     }

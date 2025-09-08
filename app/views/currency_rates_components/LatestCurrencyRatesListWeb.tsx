@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React from "react";
-import {ScrollView, StyleSheet} from "react-native";
+import {ScrollView, StyleSheet, View, Platform} from "react-native";
 import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
 import {Appbar, SegmentedButtons, Snackbar, Portal} from "react-native-paper";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
@@ -109,16 +109,19 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
                 <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
             </Appbar.Header>
 
-            <SegmentedButtons
-                style={styles.sourceSelection}
-                value={uploaderListViewModel.defaultSource}
-                onValueChange={setSelectedSource}
-                buttons={[
-                    { value: 'Myanmar Market Price', label: 'Market' },
-                    { value: 'KBZ Bank', label: 'Bank' },
-                    { value: 'Central Bank of Myanmar', label: 'CBM' }
-                ]}
-            />
+            <View  style={styles.sourceSelectionView}>
+                <SegmentedButtons
+                    style={styles.sourceSelection}
+                    value={uploaderListViewModel.defaultSource}
+                    onValueChange={setSelectedSource}
+                    buttons={[
+                        { value: 'Myanmar Market Price', label: 'Market' },
+                        { value: 'KBZ Bank', label: 'Bank' },
+                        { value: 'Central Bank of Myanmar', label: 'CBM' }
+                    ]}
+                />
+            </View>
+
 
 
             {currencySliceStatus === "loading" && <RenderLoadingFallBack />}
@@ -137,6 +140,9 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
             <Portal>
                 <Snackbar
                     visible={snackBarVisible}
+                    onDismiss={()=>{
+                        console.log("Snack Bar Dismissed")
+                    }}
                     action={{
                         label: 'Dismiss',
                         onPress: () => {
@@ -158,11 +164,39 @@ const styles = StyleSheet.create({
     appBar: {
         backgroundColor: '#A4C484',
     },
-    sourceSelection:{
-        marginTop: 10,
-        marginRight: 32,
-        marginLeft: 32
-    }
+
+    sourceSelectionView: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'center',
+        ...Platform.select({
+            web: {
+                marginTop: '2vh',
+                minWidth: '20vw',
+                paddingLeft: '2vw',
+                paddingRight: '2vw',
+            },
+            android: {
+                marginTop: 12,
+                minWidth: 100,
+                paddingLeft: 10,
+                paddingRight: 10,
+            },
+        }),
+    },
+
+    sourceSelection: {
+        alignContent: 'center',
+        ...Platform.select({
+            web: {
+                minWidth: '100%',
+            },
+            android: {
+                minWidth: 100,
+            },
+        }),
+    },
 });
 
 export default LatestCurrencyRatesListWeb

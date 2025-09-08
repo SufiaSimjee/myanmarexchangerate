@@ -188,10 +188,10 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
 const styles = StyleSheet.create({
     card:{
         backgroundColor: "#F7F2EE",
-        paddingRight: 5,
-        paddingLeft: 5,
-        paddingTop: 5,
-        paddingBottom: 5,
+        paddingRight: 2,
+        paddingLeft: 2,
+        paddingTop: 3,
+        paddingBottom: 3,
         margin: 10
     },
 
