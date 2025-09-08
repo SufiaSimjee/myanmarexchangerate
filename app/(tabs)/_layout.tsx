@@ -38,8 +38,10 @@ export default function TabLayout() {
                   navigationState={{ index, routes }}
                   onIndexChange={setIndex}
                   renderScene={renderScene}
+
                   barStyle={{ backgroundColor: '#253D2C' }}
-                  activeColor="black"
+                  activeColor="white"
+                  activeIndicatorStyle={{ backgroundColor: '#147D6A' }}
                   inactiveColor="white"
               />
           )}

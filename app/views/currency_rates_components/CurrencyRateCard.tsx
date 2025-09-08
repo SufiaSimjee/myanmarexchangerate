@@ -77,7 +77,7 @@ function renderRateChange(change?: string | number) {
         <View style={styles.changeContainer}>
             <MaterialCommunityIcons
                 name={iconName}
-                size={14}
+                size={16}
                 color={iconColor}
                 style={styles.icon}
             />
@@ -108,7 +108,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     return (
         <Card id={data._id} style={styles.card} mode={"elevated"} elevation={5}>
             {/* Header */}
-            <Card.Title leftStyle={Platform.OS === 'web' ? { marginRight: 12 } : undefined} title={data.currencyCode} titleVariant={"titleLarge"} subtitle={data.currencyName} subtitleVariant={"labelLarge"} left={LeftContent} />
+            <Card.Title leftStyle={Platform.OS === 'web' ? { marginRight: 18 } : undefined} title={data.currencyCode} titleVariant={"titleLarge"} subtitle={data.currencyName} subtitleVariant={"labelLarge"} left={LeftContent} />
 
             <Card.Content>
 

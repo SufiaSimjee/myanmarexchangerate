@@ -130,7 +130,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
 
                 <View  style={styles.sourceSelectionView}>
                     <SegmentedButtons
-                        theme={{ colors: { primary: 'green' } }}
                         style={styles.sourceSelection}
                         value={uploaderListViewModel.defaultSource}
                         onValueChange={setSelectedSource}
@@ -138,17 +137,20 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
                             {
                                 value: 'Myanmar Market Price',
                                 label: 'Market',
+                                checkedColor: "white",
                                 style: uploaderListViewModel.defaultSource === 'Myanmar Market Price' ? styles.selectedButton : {}
                             },
                             {
                                 value: 'KBZ Bank',
                                 label: 'Bank',
+                                checkedColor: "white",
                                 style: uploaderListViewModel.defaultSource === 'KBZ Bank' ? styles.selectedButton : {}
 
                             },
                             {
                                 value: 'Central Bank of Myanmar',
                                 label: 'CBM',
+                                checkedColor: "white",
                                 style: uploaderListViewModel.defaultSource === 'Central Bank of Myanmar' ? styles.selectedButton : {}
 
                             }
@@ -236,7 +238,11 @@ const styles = StyleSheet.create({
     },
 
     selectedButton: {
-        backgroundColor: '#68BA7F',
+        backgroundColor: '#147D6A',
+    },
+
+    unSelectedButton: {
+        color: 'white',
     },
 });
 
