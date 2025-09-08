@@ -4,7 +4,7 @@ import React from "react";
 
 import {useLatestCurrencyRatesViewModel} from "@/app/viewmodels/latestCurrencyRatesViewModel";
 import {useUploaderListViewModel} from "@/app/viewmodels/uploaderListViewModel";
-import LatestCurrencyRatesListWeb from "@/app/views/currency_rates_components/LatestCurrencyRatesListWeb";
+import LatestCurrencyRatesList from "@/app/views/currency_rates_components/LatestCurrencyRatesList";
 
 
 
@@ -18,7 +18,7 @@ export default function HomeScreen() {
 
     return (
       <>
-          <LatestCurrencyRatesListWeb
+          <LatestCurrencyRatesList
               latestCurrencyRatesViewModel={latestCurrencyRatesViewModel}
               uploaderListViewModel={uploaderListViewModel}
           />

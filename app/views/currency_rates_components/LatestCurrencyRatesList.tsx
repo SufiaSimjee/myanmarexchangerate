@@ -8,7 +8,7 @@ import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 import {FlashList} from "@shopify/flash-list";
 import {AppContext} from "@/app/_layout";
 
-export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploaderListViewModel }) {
+export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploaderListViewModel }) {
     // @ts-ignore
     const { netInfo } = React.useContext(AppContext);
 
@@ -199,4 +199,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default LatestCurrencyRatesListWeb
+export default LatestCurrencyRatesList

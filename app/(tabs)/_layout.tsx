@@ -3,7 +3,7 @@ import HomeScreen from "@/app/(tabs)/index";
 import {Appbar, BottomNavigation, SegmentedButtons} from 'react-native-paper';
 import {Settings} from "@/app/views/settings_components/settings";
 import { Platform} from 'react-native';
-import {LatestCurrencyRatesListWeb} from '../views/currency_rates_components/LatestCurrencyRatesListWeb'
+import {LatestCurrencyRatesList} from '../views/currency_rates_components/LatestCurrencyRatesList'
 
 
 const HomeScreenRoute = ()=> <HomeScreen/>;
