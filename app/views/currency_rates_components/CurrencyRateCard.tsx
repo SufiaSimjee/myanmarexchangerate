@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
         gap: 4
     },
     icon: {
-        marginRight: 4,
+        marginRight: 1,
     },
     dateContainer: {
         flexDirection: 'row',
