@@ -6,7 +6,62 @@ import { View, StyleSheet, Platform } from 'react-native';
 import {Text, Card, Divider, Button} from "react-native-paper";
 import { CurrencyRateResponseDTO } from "@/app/api/dto/CurrencyRateResponseDTO";
 import {fmtDateTime} from "@/app/helpers/formatData";
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
+
+function getFlagEmojiFromCurrencyCode(currencyCode: string): string {
+    try{
+        const map: Record<string, string> = {
+            // Regional mappings
+            NOK: 'NO', // Norway
+            KES: 'KE', // Kenya
+            NPR: 'NP', // Nepal
+            LKR: 'LK', // Sri Lanka
+            SAR: 'SA', // Saudi Arabia
+            CAD: 'CA', // Canada
+            PKR: 'PK', // Pakistan
+            KWD: 'KW', // Kuwait
+            KHR: 'KH', // Cambodia
+            HKD: 'HK', // Hong Kong
+            BDT: 'BD', // Bangladesh
+            CZK: 'CZ', // Czech Republic
+            PHP: 'PH', // Philippines
+            IDR: 'ID', // Indonesia
+            NZD: 'NZ', // New Zealand
+            RUB: 'RU', // Russia
+            LAK: 'LA', // Laos
+            MMK: 'MM', // Myanmar
+            USD: 'US',
+            EUR: 'EU',
+            GBP: 'GB',
+            JPY: 'JP',
+            INR: 'IN',
+            CNY: 'CN',
+            AUD: 'AU',
+            SEK: 'SE', // Swedish Krona 🇸🇪
+            RSD: 'RS', // Serbian Dinar 🇷🇸
+            EGP: 'EG', // Egyptian Pound 🇪🇬
+            CHF: 'CH', // Swiss Franc 🇨🇭
+            BRL: 'BR', // Brazilian Real 🇧🇷
+            DKK: 'DK', // Danish Krone 🇩🇰
+            BND: 'BN', // Brunei Dollar 🇧🇳
+            VND: 'VN', // Vietnamese Dong 🇻🇳
+            ZAR: 'ZA', // South African Rand 🇿🇦
+        };
+
+        const countryCode = map[currencyCode.toUpperCase()];
+        if (!countryCode) return '💱'; // Default emoji
+
+        // Convert country code to regional indicator symbols
+        const codePoints = [...countryCode.toUpperCase()]
+            .map(c => 0x1f1e6 + c.charCodeAt(0) - 65);
+        return String.fromCodePoint(...codePoints);
+    } catch (error) {
+        console.error(error);
+        return '💱';
+    }
+
+}
 
 
 function renderRateChange(change?: string | number) {
@@ -15,10 +70,25 @@ function renderRateChange(change?: string | number) {
     }
 
     const isNegative = change.toString().includes("-");
+    const iconName = isNegative ? 'arrow-down' : 'arrow-up';
+    const iconColor = isNegative ? styles.negativeRateChange.color : styles.positiveRateChange.color;
+
     return (
-        <Text variant="bodyLarge"  style={isNegative ? styles.negativeRateChange: styles.positiveRateChange}>
-            ({change})
-        </Text>
+        <View style={styles.changeContainer}>
+            <MaterialCommunityIcons
+                name={iconName}
+                size={16}
+                color={iconColor}
+                style={styles.icon}
+            />
+            <Text
+                variant="bodyLarge"
+                style={isNegative ? styles.negativeRateChange : styles.positiveRateChange}
+            >
+                {change}
+            </Text>
+        </View>
+
     );
 }
 
@@ -26,9 +96,14 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     const data = currencyRate;
     const shouldShowViewHistory = false;
 
-    const LeftContent = _ => <Text variant={"displayLarge"}>{data.currencyIcon} </Text>
+    const LeftContent = _ =>
+        <Text variant={"displayLarge"}>
+        {data.currencyIcon === "" ? getFlagEmojiFromCurrencyCode(data.currencyCode) : data.currencyIcon}
+        </Text>;
 
-
+    const sourceIconName = data.source?.toLowerCase().includes('bank')
+        ? 'bank-outline'
+        : 'chart-line';
 
     return (
         <Card id={data._id} style={styles.card} mode={"elevated"} elevation={5}>
@@ -41,8 +116,12 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
                 <View style={styles.content}>
                     <Text variant="headlineSmall">Buy</Text>
                     <View style={styles.centered}>
-                        <Text variant="headlineMedium">{data.buyRate} <Text variant="labelLarge">MMK</Text> </Text>
-                        {renderRateChange(data?.percentageChange?.buyRateChangeInPercentage)}
+                        <View style={styles.rateContainer}>
+                            <Text variant="headlineMedium">{data.buyRate}</Text>
+                            <Text variant="labelLarge" style={styles.currencyText}>MMK</Text>
+                        </View>
+
+                        {renderRateChange(data?.percentageChange?.buyRateChange)}
                     </View>
                 </View>
 
@@ -50,8 +129,12 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
                 <View style={styles.content}>
                     <Text variant="headlineSmall">Sell</Text>
                     <View style={styles.centered}>
-                        <Text variant="headlineMedium">{data.sellRate} <Text variant="labelLarge">MMK</Text> </Text>
-                        {renderRateChange(data?.percentageChange?.sellRateChangeInPercentage)}
+                        <View style={styles.rateContainer}>
+                            <Text variant="headlineMedium">{data.sellRate}</Text>
+                            <Text variant="labelLarge" style={styles.currencyText}>MMK</Text>
+                        </View>
+
+                        {renderRateChange(data?.percentageChange?.sellRateChange)}
                     </View>
                 </View>
 
@@ -59,8 +142,26 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
 
                 {/* Footer */}
                 <View style={styles.footer}>
-                    <Text variant="labelLarge">{data.source}</Text>
-                    <Text variant="labelLarge">{fmtDateTime(data.uploadedDate)}</Text>
+                    <View style={styles.sourceContainer}>
+                        <MaterialCommunityIcons
+                            name={sourceIconName}
+                            size={16}
+                            color="gray"
+                            style={styles.icon}
+                        />
+                        <Text variant="labelLarge">{data.source}</Text>
+                    </View>
+
+                    <View style={styles.dateContainer}>
+                        <MaterialCommunityIcons
+                            name="clock-outline"
+                            size={16}
+                            color="gray"
+                            style={styles.icon}
+                        />
+                        <Text variant="labelLarge">{fmtDateTime(data.uploadedDate)}</Text>
+                    </View>
+
                 </View>
             </Card.Content>
 
@@ -128,6 +229,33 @@ const styles = StyleSheet.create({
     viewHistoryButton: {
         textColor: "white",
         buttonColor: "#84A4C4"
-    }
+    },
+
+    changeContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    icon: {
+        marginRight: 4,
+    },
+    dateContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+
+    sourceContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+
+    rateContainer: {
+        flexDirection: 'row',
+        alignItems: 'flex-end',
+        gap: 2,
+    },
+
+    currencyText: {
+        marginLeft: 4,
+    },
 
 });

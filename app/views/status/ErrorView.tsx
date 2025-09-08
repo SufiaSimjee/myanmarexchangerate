@@ -17,10 +17,10 @@ export function RenderErrorFallBack({ErrorMessage}){
 
 const styles = StyleSheet.create({
     errorContainer: {
+        flex: 1,
         alignItems: "center",
         justifyContent: "center",
-        flex: 1,
-        width: Dimensions.get('window').width,
-        height: Dimensions.get('window').height - 20,
+        minWidth: Dimensions.get('window').width,
+        minHeight: Dimensions.get('window').height,
     }
 });

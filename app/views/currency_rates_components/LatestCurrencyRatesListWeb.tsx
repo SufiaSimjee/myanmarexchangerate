@@ -2,7 +2,7 @@
 import React from "react";
 import {ScrollView, StyleSheet} from "react-native";
 import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
-import {Appbar, SegmentedButtons} from "react-native-paper";
+import {Appbar, SegmentedButtons, Snackbar, Portal} from "react-native-paper";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 import {FlashList} from "@shopify/flash-list";
@@ -12,6 +12,8 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
     // @ts-ignore
     const { netInfo } = React.useContext(AppContext);
 
+    const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
+    const [snackBarMessage, setSnackBarMessage] = React.useState<string>("")
 
     const {
         sliceStatus: currencySliceStatus,
@@ -46,6 +48,8 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
                 const toastMessage = netInfo?.isInternetReachable
                     ? `Fetching latest currency rates...`
                     : `No internet connection! Please check your network.`;
+                setSnackBarMessage(toastMessage);
+                setSnackBarVisibility(true)
 
             }
         } catch (error) {
@@ -57,12 +61,27 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
     React.useEffect(() => {
         try {
             if (currencySliceError) {
-
+                setSnackBarMessage(currencySliceError)
+                setSnackBarVisibility(true);
+                console.log(currencySliceError)
             }
         } catch (error) {
             console.error(error);
         }
     }, [currencySliceError]);
+
+    React.useEffect(()=>{
+        try{
+            console.log(snackBarMessage)
+            if(snackBarMessage === ""){
+                setSnackBarVisibility(false)
+            }
+        } catch (error){
+            console.log(error.message)
+        }
+
+
+    }, [snackBarMessage])
 
     // Initial load
     React.useEffect(() => {
@@ -78,7 +97,7 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
     function RenderCurrencyRateCard({ item }) {
         return (
             <>
-                <CurrencyRateCard currencyRate={item} />
+                <CurrencyRateCard key={item?._id} currencyRate={item} />
             </>
         );
     }
@@ -88,7 +107,7 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
     return (
         <ScrollView>
             <Appbar.Header mode="small" style={styles.appBar}>
-                <Appbar.Content title="Latest Rate(s)" color="white" />
+                <Appbar.Content title="Latest Rates" color="white" />
                 <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
             </Appbar.Header>
 
@@ -112,10 +131,25 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
                 <FlashList
                     keyExtractor={(item) => item?._id}
                     data={latestCurrencyRateRecords}
-                    estimatedItemSize={80}
+                    estimatedItemSize={100}
                     renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
                 />
             )}
+
+            <Portal>
+                <Snackbar
+                    visible={snackBarVisible}
+                    onDismiss={()=>{setSnackBarMessage("")}}
+                    action={{
+                        label: 'Dismiss',
+                        onPress: () => {
+                            setSnackBarVisibility(false)
+                        },
+                    }}
+                >
+                    {snackBarMessage}
+                </Snackbar>
+            </Portal>
         </ScrollView>);
 
 }

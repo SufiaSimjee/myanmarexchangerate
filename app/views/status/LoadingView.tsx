@@ -6,7 +6,6 @@ export function RenderLoadingFallBack(){
     return (
         <View style={styles.loadingContainer}>
             <ActivityIndicator size={50} color={"#8D6944"} />
-            <Text>Loading...</Text>
         </View>
 
     );
@@ -15,11 +14,11 @@ export function RenderLoadingFallBack(){
 
 const styles = StyleSheet.create({
     loadingContainer: {
+        flex: 1,
         alignItems: "center",
         justifyContent: "center",
-        flex: 1,
-        width: Dimensions.get('window').width,
-        height: Dimensions.get('window').height,
+        minWidth: Dimensions.get('window').width,
+        minHeight: Dimensions.get('window').height,
     },
 
 });

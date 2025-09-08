@@ -12,7 +12,7 @@ yarn.lock
 
 # Metro
 .cache/
-dist/
+
 
 # Android
 /android/.gradle/

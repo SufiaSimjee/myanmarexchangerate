@@ -46,12 +46,11 @@ const initialState: UploaderListState = {
                 sourceName: "Myanmar Market Price"
             },
             {
-                sourceName: "Central Myanmar Official Exchange"
-            },
-            {
                 sourceName: "KBZ Bank"
             },
-
+            {
+                sourceName: "Central Bank of Myanmar"
+            }
         ],
         currencyList: [],
         defaultUploader: localStorage.getString("defaultUploader") || 'admin123',
