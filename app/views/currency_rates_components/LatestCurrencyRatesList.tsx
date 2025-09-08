@@ -1,19 +1,29 @@
 // @ts-nocheck
 import React from "react";
-import {ScrollView, StyleSheet, View, Platform} from "react-native";
+import {ScrollView, StyleSheet, View, Platform, RefreshControl} from "react-native";
 import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
 import {Appbar, SegmentedButtons, Snackbar, Portal} from "react-native-paper";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 import {FlashList} from "@shopify/flash-list";
 import {AppContext} from "@/app/_layout";
-
+import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
 export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploaderListViewModel }) {
     // @ts-ignore
     const { netInfo } = React.useContext(AppContext);
 
+    const [refreshing, setRefreshing] = React.useState<boolean>(false);
+
     const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
-    const [snackBarMessage, setSnackBarMessage] = React.useState<string>("")
+    const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
+
+    const scrollRef = React.useRef<ScrollView>(null);
+    const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
+
+    const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+        const offsetY = e.nativeEvent.contentOffset.y;
+        setScrollToTopVisibility(offsetY > 0);
+    };
 
     const {
         sliceStatus: currencySliceStatus,
@@ -26,12 +36,14 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
     // Refresh function
     const refreshCurrencyRatesList = React.useCallback(() => {
         try {
+            setRefreshing(true);
             resetLatestCurrencyRateViewModel();
             refreshCurrencyRateRecords();
+            setRefreshing(false)
         } catch (error) {
             console.error(error);
         }
-    }, [latestCurrencyRateRecords]);
+    }, []);
 
     const setSelectedSource = (source: string) => {
         try {
@@ -103,58 +115,83 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
 
     // @ts-ignore
     return (
-        <ScrollView>
-            <Appbar.Header mode="small" style={styles.appBar}>
-                <Appbar.Content title="Latest Rates" color="white" />
-                <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
-            </Appbar.Header>
+        <>
+            <ScrollView
+                refreshControl={
+                    <RefreshControl refreshing={refreshing} onRefresh={refreshCurrencyRatesList} />
+                }
+                ref={scrollRef}
+                onScroll={handleScroll}
+            >
+                <Appbar.Header mode="small" style={styles.appBar}>
+                    <Appbar.Content title="Latest Rates" color="white" />
+                    <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
+                </Appbar.Header>
 
-            <View  style={styles.sourceSelectionView}>
-                <SegmentedButtons
-                    style={styles.sourceSelection}
-                    value={uploaderListViewModel.defaultSource}
-                    onValueChange={setSelectedSource}
-                    buttons={[
-                        { value: 'Myanmar Market Price', label: 'Market' },
-                        { value: 'KBZ Bank', label: 'Bank' },
-                        { value: 'Central Bank of Myanmar', label: 'CBM' }
-                    ]}
-                />
-            </View>
+                <View  style={styles.sourceSelectionView}>
+                    <SegmentedButtons
+                        theme={{ colors: { primary: 'green' } }}
+                        style={styles.sourceSelection}
+                        value={uploaderListViewModel.defaultSource}
+                        onValueChange={setSelectedSource}
+                        buttons={[
+                            {
+                                value: 'Myanmar Market Price',
+                                label: 'Market',
+                                style: uploaderListViewModel.defaultSource === 'Myanmar Market Price' ? styles.selectedButton : {}
+                            },
+                            {
+                                value: 'KBZ Bank',
+                                label: 'Bank',
+                                style: uploaderListViewModel.defaultSource === 'KBZ Bank' ? styles.selectedButton : {}
+
+                            },
+                            {
+                                value: 'Central Bank of Myanmar',
+                                label: 'CBM',
+                                style: uploaderListViewModel.defaultSource === 'Central Bank of Myanmar' ? styles.selectedButton : {}
+
+                            }
+                        ]}
+                    />
+                </View>
 
 
 
-            {currencySliceStatus === "loading" && <RenderLoadingFallBack />}
+                {currencySliceStatus === "loading" && <RenderLoadingFallBack />}
 
-            {currencySliceError && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
+                {currencySliceError && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
 
-            {currencySliceStatus === "idle" && (
-                <FlashList
-                    keyExtractor={(item) => item?._id}
-                    data={latestCurrencyRateRecords}
-                    estimatedItemSize={100}
-                    renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
-                />
-            )}
+                {currencySliceStatus === "idle" && (
+                    <FlashList
+                        keyExtractor={(item) => item?._id}
+                        data={latestCurrencyRateRecords}
+                        estimatedItemSize={100}
+                        renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
+                    />
+                )}
 
-            <Portal>
-                <Snackbar
-                    visible={snackBarVisible}
-                    onDismiss={()=>{
-                        console.log("Snack Bar Dismissed")
-                    }}
-                    action={{
-                        label: 'Dismiss',
-                        onPress: () => {
-                            setSnackBarMessage("");
-                            setSnackBarVisibility(false)
-                        },
-                    }}
-                >
-                    {snackBarMessage}
-                </Snackbar>
-            </Portal>
-        </ScrollView>);
+                <Portal>
+                    <Snackbar
+                        visible={snackBarVisible}
+                        onDismiss={()=>{
+                            console.log("Snack Bar Dismissed")
+                        }}
+                        action={{
+                            label: 'Dismiss',
+                            onPress: () => {
+                                setSnackBarMessage("");
+                                setSnackBarVisibility(false)
+                            },
+                        }}
+                    >
+                        {snackBarMessage}
+                    </Snackbar>
+                </Portal>
+            </ScrollView>
+            <ScrollToTopBtn scrollRef={scrollRef} visible={isScrollToTopVisible} />
+        </>
+        );
 
 }
 
@@ -162,7 +199,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
 
 const styles = StyleSheet.create({
     appBar: {
-        backgroundColor: '#A4C484',
+        backgroundColor: '#2E6F40',
     },
 
     sourceSelectionView: {
@@ -196,6 +233,10 @@ const styles = StyleSheet.create({
                 minWidth: 100,
             },
         }),
+    },
+
+    selectedButton: {
+        backgroundColor: '#68BA7F',
     },
 });
 

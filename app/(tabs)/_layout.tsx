@@ -38,7 +38,7 @@ export default function TabLayout() {
                   navigationState={{ index, routes }}
                   onIndexChange={setIndex}
                   renderScene={renderScene}
-                  barStyle={{ backgroundColor: '#C48484' }}
+                  barStyle={{ backgroundColor: '#253D2C' }}
                   activeColor="black"
                   inactiveColor="white"
               />
