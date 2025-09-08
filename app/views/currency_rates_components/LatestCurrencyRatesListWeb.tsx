@@ -28,7 +28,6 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
         try {
             resetLatestCurrencyRateViewModel();
             refreshCurrencyRateRecords();
-            setSnackBarVisibility(false);
         } catch (error) {
             console.error(error);
         }
@@ -51,7 +50,16 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
                     : `No internet connection! Please check your network.`;
                 setSnackBarMessage(toastMessage);
                 setSnackBarVisibility(true)
+            }
 
+            if(currencySliceStatus === "idle"){
+                setSnackBarMessage("");
+                setSnackBarVisibility(false)
+            }
+
+            if(currencySliceStatus === "failed"){
+                setSnackBarMessage("Failed to get latest currency rates.");
+                setSnackBarVisibility(true)
             }
         } catch (error) {
             console.error(error);
@@ -129,7 +137,6 @@ export function LatestCurrencyRatesListWeb({ latestCurrencyRatesViewModel, uploa
             <Portal>
                 <Snackbar
                     visible={snackBarVisible}
-                    onDismiss={()=>{setSnackBarMessage(""); setSnackBarVisibility(false)}}
                     action={{
                         label: 'Dismiss',
                         onPress: () => {
