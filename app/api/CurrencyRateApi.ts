@@ -451,4 +451,8 @@ export class CurrencyRateApi {
 
 }
 
+export const CurrencyRateApiInstance: CurrencyRateApi = new CurrencyRateApi();
+
+export default CurrencyRateApiInstance
+
 

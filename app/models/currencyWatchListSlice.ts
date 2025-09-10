@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { Temporal } from '@js-temporal/polyfill';
 
-import { CurrencyRateApi } from "@/app/api/CurrencyRateApi";
+import { CurrencyRateApiInstance } from "@/app/api/CurrencyRateApi";
 
 
 
@@ -9,7 +9,7 @@ import { CurrencyRateApi } from "@/app/api/CurrencyRateApi";
 
 export const fetchCurrencyRates = createAsyncThunk("currencyWatchListSlice/fetchCurrencyRates", async (currencyCodes: string[], thunkAPI)=>{
     try{
-        const currencyRateApi = new CurrencyRateApi();
+        const currencyRateApi = CurrencyRateApiInstance;
 
         let result = {};
 

@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { CurrencyRateApi } from '@/app/api/CurrencyRateApi';
+import { CurrencyRateApiInstance } from "@/app/api/CurrencyRateApi";
 import { CurrencyRateResponseDTO } from '@/app/api/dto/CurrencyRateResponseDTO';
 
 type HistoricalRateQuery = {
@@ -40,7 +40,7 @@ export const fetchHistoricalCurrencyRates = createAsyncThunk<
     'historicalRates/fetch',
     async (query, thunkAPI) => {
         try {
-            const currencyRateApi = new CurrencyRateApi();
+            const currencyRateApi = CurrencyRateApiInstance;
             // @ts-ignore
             const currencyCode = await thunkAPI.getState().historicalRates.currencyCode;
             // @ts-ignore

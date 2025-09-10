@@ -1,5 +1,5 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
-import {CurrencyRateApi} from "@/app/api/CurrencyRateApi";
+import {CurrencyRateApiInstance} from "@/app/api/CurrencyRateApi";
 
 import {localStorage} from "@/app/helpers/localStorage";
 
@@ -64,7 +64,7 @@ export const fetchUploaderList = createAsyncThunk(
     async (pagination: object, thunkAPI) => {
         try {
             let result = {};
-            const currencyRateApi = new CurrencyRateApi();
+            const currencyRateApi = CurrencyRateApiInstance;
             if("skip" in pagination && "limit" in pagination){
                 // @ts-ignore
                 const response = await currencyRateApi.getUploaderList(pagination.skip, pagination.limit);
@@ -85,7 +85,7 @@ export const fetchSourceList = createAsyncThunk(
     async (pagination: object, thunkAPI) => {
         try {
             let result = {};
-            const currencyRateApi = new CurrencyRateApi();
+            const currencyRateApi = CurrencyRateApiInstance;
             if("skip" in pagination && "limit" in pagination){
                 // @ts-ignore
                 const response = await currencyRateApi.getSourceList(pagination.skip, pagination.limit);
@@ -107,7 +107,7 @@ export const fetchCurrencyList = createAsyncThunk(
     async (pagination: object, thunkAPI) => {
         try {
             let result = {};
-            const currencyRateApi = new CurrencyRateApi();
+            const currencyRateApi = CurrencyRateApiInstance;
             if("skip" in pagination && "limit" in pagination){
                 // @ts-ignore
                 const response = await currencyRateApi.getCurrencyList(pagination.skip, pagination.limit);
