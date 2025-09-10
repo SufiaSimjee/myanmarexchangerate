@@ -15,6 +15,7 @@ type HistoricalRateState = {
     currencyCode: string;
     startDate: string;
     endDate: string;
+    totalCount: number;
     data: CurrencyRateResponseDTO[];
     error: string | null;
 };
@@ -25,13 +26,14 @@ const initialState: HistoricalRateState = {
     currencyCode: '',
     startDate: '',
     endDate: '',
+    totalCount: 0,
     data: [],
     error: null,
 };
 
 // Async thunk to fetch historical currency rates
 export const fetchHistoricalCurrencyRates = createAsyncThunk<
-    CurrencyRateResponseDTO[],
+    { data: CurrencyRateResponseDTO[]; totalCount: number },
     HistoricalRateQuery,
     { rejectValue: string }
 >(
@@ -69,7 +71,10 @@ export const fetchHistoricalCurrencyRates = createAsyncThunk<
 
 
             if ('data' in response!!) {
-                return response.data as CurrencyRateResponseDTO[];
+                return {
+                    data: response.data as CurrencyRateResponseDTO[],
+                    totalCount: response.totalCount as number
+                }
             } else {
                 return thunkAPI.rejectWithValue('No data found in response');
             }
@@ -90,6 +95,7 @@ const historicalRatesSlice = createSlice({
             state.currencyCode = '';
             state.startDate = '';
             state.endDate = '';
+            state.totalCount = 0,
             state.status = 'idle';
             state.error = null;
         },
@@ -97,6 +103,7 @@ const historicalRatesSlice = createSlice({
         setCurrencyCode: (state, action) => {
             state.currencyCode = action.payload;
         },
+
 
         setStartDate: (state, action) => {
             state.startDate = action.payload;
@@ -114,12 +121,19 @@ const historicalRatesSlice = createSlice({
             })
             .addCase(fetchHistoricalCurrencyRates.fulfilled, (state, action) => {
                 state.status = 'idle';
-                state.data = action.payload;
+                if("data" in action.payload){
+                    state.data = action.payload?.data as CurrencyRateResponseDTO[];
+                }
+
+                if("totalCount" in action.payload){
+                    state.totalCount = action.payload?.totalCount as number;
+                }
+
             })
             .addCase(fetchHistoricalCurrencyRates.rejected, (state, action) => {
                 state.status = 'failed';
                 state.data = []
-                state.error = action.payload ?? 'Unknown error occurred';
+                state.error = action.payload as string ?? 'Unknown error occurred';
             });
     },
 });

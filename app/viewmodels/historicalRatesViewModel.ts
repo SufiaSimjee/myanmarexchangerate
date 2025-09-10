@@ -25,6 +25,9 @@ export const useHistoricalRatesViewModel = () => {
     const historicalRateRecords: object[] = useSelector(state => state.historicalRates.data);
 
     // @ts-ignore
+    const historicalRateRecordsCount: number = useSelector(state => state.historicalRates.totalCount);
+
+    // @ts-ignore
     const selectedCurrencyCode: string = useSelector(state => state.historicalRates.currencyCode);
 
     const historicalRatesDispatch = useDispatch();
@@ -93,11 +96,13 @@ export const useHistoricalRatesViewModel = () => {
         selectedCurrencyCode,
         startDateString,
         endDateString,
+        historicalRateRecordsCount,
         selectCurrency,
         setStartDateAsString,
         setEndDateAsString,
         historicalRatesDispatch,
         refreshHistoricalRateRecords,
         resetHistoricalRatesViewModel,
+
     };
 };

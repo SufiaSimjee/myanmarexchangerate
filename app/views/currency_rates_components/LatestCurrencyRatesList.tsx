@@ -170,7 +170,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
                         data={latestCurrencyRateRecords}
                         estimatedItemSize={100}
                         renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
-                        scrollEnabled={false}
+                        scrollEnabled={true}
                     />
                 )}
 

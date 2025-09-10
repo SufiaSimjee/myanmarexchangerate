@@ -81,7 +81,7 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
                         renderItem={RenderPastRate}
                         keyExtractor={(item) => item._id}
                         estimatedItemSize={50}
-                        scrollEnabled={false}
+                        scrollEnabled={true}
                     />
                 )}
 
@@ -97,8 +97,11 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
 const styles = StyleSheet.create({
     tableView: {
         flexDirection: "row",
-        alignItems: "flex-start",
+        flexWrap: "wrap",
         flexGrow: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        alignContent: "center",
         padding: 0,
         margin: 0
     },
