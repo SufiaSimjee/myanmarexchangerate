@@ -8,6 +8,8 @@ import { CurrencyRateResponseDTO } from "@/app/api/dto/CurrencyRateResponseDTO";
 import {fmtDateTime} from "@/app/helpers/formatData";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
+import { router } from 'expo-router';
+
 
 function getFlagEmojiFromCurrencyCode(currencyCode: string): string {
     try{
@@ -94,7 +96,8 @@ function renderRateChange(change?: string | number) {
 
 export default function CurrencyRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
     const data = currencyRate;
-    const shouldShowViewHistory = false;
+
+
 
     const LeftContent = _ =>
         <Text variant={"displayMedium"}>
@@ -166,26 +169,24 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
             </Card.Content>
 
 
-            {shouldShowViewHistory && (
-                <Card.Actions>
-                    <Button
-                        mode="elevated"
-                        buttonColor={styles.viewHistoryButton.buttonColor}
-                        style={styles.viewHistoryButton}
-                        textColor={styles.viewHistoryButton.textColor}
-                    >
-                        View History
-                    </Button>
-                </Card.Actions>
-            )}
-
-
+            <Card.Actions>
+                <Button
+                    mode="elevated"
+                    onPress={()=>router.push(`/(PastRateScreen)?currencyCode=${data.currencyCode}`)}
+                    buttonColor={styles.viewHistoryButton.buttonColor}
+                    style={styles.viewHistoryButton}
+                    textColor={styles.viewHistoryButton.textColor}
+                >
+                    View History
+                </Button>
+            </Card.Actions>
         </Card>
     );
 }
 
 
 const styles = StyleSheet.create({
+
     card:{
         backgroundColor: "#F7F2EE",
         paddingRight: 2,
@@ -232,9 +233,10 @@ const styles = StyleSheet.create({
         gap: 4
     },
 
+
     viewHistoryButton: {
         textColor: "white",
-        buttonColor: "#84A4C4"
+        buttonColor: "green"
     },
 
     changeContainer: {

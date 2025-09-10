@@ -15,8 +15,8 @@ export function ScrollToTopBtn({ scrollRef, visible = true }) {
             iconColor={"white"}
             style={{
                 position: 'absolute',
-                bottom: 30,
-                right: 20,
+                bottom: 25,
+                right: 15,
                 backgroundColor: '#2E6F40',
                 borderRadius: 30,
                 opacity: visible ? 1 : 0,

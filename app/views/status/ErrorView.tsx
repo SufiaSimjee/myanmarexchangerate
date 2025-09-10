@@ -8,8 +8,8 @@ import React from "react";
 export function RenderErrorFallBack({ErrorMessage}){
     return (
         <View style={styles.errorContainer}>
-            <Icon source={"alert"} size={50} color={MD3Colors.error0}/>
-            <Text>Error: {ErrorMessage}</Text>
+            <Icon source={"alert"} size={50} color={"red"}/>
+            <Text>{ErrorMessage}</Text>
         </View>
 
     );
@@ -20,6 +20,7 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: "center",
         justifyContent: "center",
+        alignContent: "center",
         minWidth: Dimensions.get('window').width,
         minHeight: Dimensions.get('window').height,
     }

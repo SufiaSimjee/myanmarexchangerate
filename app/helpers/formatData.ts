@@ -15,6 +15,8 @@ export const fmtDate = (d: string | Date) => {
     }
 };
 
+
+
 export const fmtDateTime = (d: string | Date) => {
     try{
         return new Date(d).toLocaleDateString("en-GB", { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',  hour12: true, timeZone: 'Asia/Yangon' })
@@ -38,3 +40,69 @@ export const fmtTime = (d: string | Date) => {
         return "";
     }
 }
+
+export const reformatDateAsString = (date: string | Date): string | null => {
+    try {
+        const parsedDate = new Date(date);
+
+        if (isNaN(parsedDate.getTime())) {
+            throw new Error("Invalid date input");
+        }
+
+        const sliceDate = parsedDate
+            .toLocaleDateString("en-GB", {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                timeZone: 'Asia/Yangon',
+            })
+            .split("/");
+
+        const reformatDate = `${sliceDate[2]}-${sliceDate[1]}-${sliceDate[0]}`;
+        return reformatDate;
+
+    } catch (error) {
+        console.error("Failed to reformat date:", error);
+        return null;
+    }
+};
+
+
+export const getOneMonthBeforeFromToday = (): Date | null => {
+    try {
+        const today = new Date();
+        const oneMonthAgo = new Date(today);
+        oneMonthAgo.setMonth(today.getMonth() - 1);
+
+        return oneMonthAgo;
+    } catch (error) {
+        console.error("Failed to get date:", error);
+        return null;
+    }
+};
+
+export const getTodayDate = (): Date | null => {
+    try {
+        const today = new Date();
+        return today;
+    } catch (error) {
+        console.error("Failed to get date:", error);
+        return null;
+    }
+};
+
+
+
+export const getOneMonthAfterFromToday = (): Date | null => {
+    try {
+        const today = new Date();
+        const oneMonthAfter = new Date(today);
+        oneMonthAfter.setMonth(today.getMonth() + 1);
+
+        return oneMonthAfter;
+    } catch (error) {
+        console.error("Failed to get date:", error);
+        return null;
+    }
+};
+
