@@ -48,34 +48,34 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
     // @ts-ignore
     return (
         <ScrollView horizontal={true} contentContainerStyle={styles.tableView}>
-            <DataTable style={styles.dataTable}>
 
-                <DataTable.Row style={styles.header}>
-                    <DataTable.Cell textStyle={styles.uploadedDateHeader}>
-                        Uploaded Date
-                    </DataTable.Cell>
-                    <DataTable.Cell textStyle={styles.timeHeader}>
-                        Time
-                    </DataTable.Cell>
-                    <DataTable.Cell textStyle={styles.buySellHeader} numeric>
-                        Buy (MMK)
-                    </DataTable.Cell>
-                    <DataTable.Cell textStyle={styles.buySellHeader} numeric>
-                        Sell (MMK)
-                    </DataTable.Cell>
-                </DataTable.Row>
+            {sliceStatus === 'loading' && (
+                <RenderLoadingFallBack/>
+            )}
+
+            {sliceError && (
+                <RenderErrorFallBack ErrorMessage={sliceError} />
+            )}
+
+            {sliceStatus === 'idle' && (
+                <DataTable style={styles.dataTable}>
+
+                    <DataTable.Header style={styles.header}>
+                        <DataTable.Title textStyle={styles.uploadedDateHeader}>
+                            Uploaded Date
+                        </DataTable.Title>
+                        <DataTable.Title textStyle={styles.timeHeader}>
+                            Time
+                        </DataTable.Title>
+                        <DataTable.Title textStyle={styles.buySellHeader} numeric>
+                            Buy (MMK)
+                        </DataTable.Title>
+                        <DataTable.Title textStyle={styles.buySellHeader} numeric>
+                            Sell (MMK)
+                        </DataTable.Title>
+                    </DataTable.Header>
 
 
-
-                {sliceStatus === 'loading' && (
-                    <RenderLoadingFallBack/>
-                )}
-
-                {sliceError && (
-                    <RenderErrorFallBack ErrorMessage={sliceError} />
-                )}
-
-                {sliceStatus === 'idle' && (
                     <FlashList
                         data={data}
                         renderItem={RenderPastRate}
@@ -83,10 +83,10 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
                         estimatedItemSize={50}
                         scrollEnabled={true}
                     />
-                )}
 
+                </DataTable>
+            )}
 
-            </DataTable>
         </ScrollView>
 
     )
