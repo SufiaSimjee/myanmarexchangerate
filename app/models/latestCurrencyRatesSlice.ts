@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { CurrencyRateApiInstance } from "@/app/api/CurrencyRateApi";
+import { CurrencyRateApi } from "@/app/api/CurrencyRateApi";
 import {CurrencyRateResponseDTO} from "@/app/api/dto/CurrencyRateResponseDTO";
 
 
@@ -9,7 +9,7 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
     async (_, thunkAPI) => {
         try {
             let result;
-            const currencyRateApi = CurrencyRateApiInstance;
+            const currencyRateApi = new CurrencyRateApi();
             const response = await currencyRateApi.getLatestCurrencyRates();
             if ("data" in response) {
                 const desiredOrder = ["USD", "THB", "SGD", "CNY", "GBP", "EUR", "MYR", "JPY", "KRW", "INR", "AED"];
@@ -35,8 +35,6 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
 
 
                 });
-            } else {
-                return thunkAPI.rejectWithValue('No data found in response');
             }
             return result;
         } catch (error: any) {

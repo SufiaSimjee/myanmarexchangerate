@@ -2,7 +2,7 @@
 import React from "react";
 import {ScrollView, StyleSheet, View, Platform, RefreshControl} from "react-native";
 import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
-import {Appbar, SegmentedButtons, Snackbar, Portal} from "react-native-paper";
+import {Appbar, SegmentedButtons, Snackbar, Portal, Searchbar} from "react-native-paper";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 import {FlashList} from "@shopify/flash-list";
@@ -13,6 +13,11 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
     const { netInfo } = React.useContext(AppContext);
 
     const [refreshing, setRefreshing] = React.useState<boolean>(false);
+
+    const [searchQuery, setSearchQuery] = React.useState('');
+    const [searchResult, setSearchResult] = React.useState();
+
+
 
     const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
     const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
@@ -53,6 +58,22 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
             console.error("Failed to set selected source:", error);
         }
     };
+
+    React.useEffect(() => {
+        if (searchQuery === "") {
+            setSearchResult(latestCurrencyRateRecords);
+        } else  {
+            const result = latestCurrencyRateRecords.filter(currency =>
+                currency.currencyCode?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                currency.currencyName?.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+
+            console.log("searh",result);
+
+            setSearchResult(result);
+        }
+    }, [searchQuery, ]);
+
 
     React.useEffect(() => {
         try {
@@ -157,6 +178,15 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
                         ]}
                     />
                 </View>
+
+                {currencySliceStatus === "idle" && (
+                    <Searchbar
+                        placeholder="Search"
+                        onChangeText={setSearchQuery}
+                        value={searchQuery}
+                    />
+                )}
+
 
 
 

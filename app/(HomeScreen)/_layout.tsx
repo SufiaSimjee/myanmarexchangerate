@@ -1,6 +1,6 @@
 import React from 'react';
 import HomeScreen from "@/app/(HomeScreen)/index";
-import {Appbar, BottomNavigation, SegmentedButtons} from 'react-native-paper';
+import {BottomNavigation} from 'react-native-paper';
 import {Settings} from "@/app/views/settings_components/settings";
 
 
