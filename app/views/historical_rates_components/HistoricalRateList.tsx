@@ -48,7 +48,7 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
     // @ts-ignore
     return (
         <ScrollView horizontal={true} contentContainerStyle={styles.tableView}>
-            <DataTable>
+            <DataTable style={styles.dataTable}>
 
                 <DataTable.Header style={styles.header}>
                     <DataTable.Title textStyle={styles.uploadedDateHeader}>
@@ -95,6 +95,9 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
 
 
 const styles = StyleSheet.create({
+    dataTable:{
+        overflowY: "hidden",
+    },
     tableView: {
         flexDirection: "row",
         flexWrap: "wrap",
