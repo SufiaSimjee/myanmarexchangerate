@@ -189,6 +189,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
     return (
         <>
             <ScrollView
+
                 refreshControl={
                     <RefreshControl refreshing={refreshing} onRefresh={retrieveHistoricalRateRecords} />
                 }
@@ -241,16 +242,13 @@ const styles = StyleSheet.create({
     appBar: {
         backgroundColor: "#2E6F40",
     },
-    containerStyle: {
-        backgroundColor: "white",
-        alignItems: "center",
-        justifyContent: "center"
-    },
+
     datePickerContainer: {
         justifyContent: "center",
         alignItems: "center",
         marginLeft: 10,
-        marginTop: 10,
+        marginTop: 6,
+        marginBottom: 6,
     },
     datePickerButton: {
         borderRadius: 4,

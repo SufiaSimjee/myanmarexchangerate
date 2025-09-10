@@ -50,20 +50,20 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
         <ScrollView horizontal={true} contentContainerStyle={styles.tableView}>
             <DataTable style={styles.dataTable}>
 
-                <DataTable.Header style={styles.header}>
-                    <DataTable.Title textStyle={styles.uploadedDateHeader}>
+                <DataTable.Row style={styles.header}>
+                    <DataTable.Cell textStyle={styles.uploadedDateHeader}>
                         Uploaded Date
-                    </DataTable.Title>
-                    <DataTable.Title textStyle={styles.timeHeader}>
+                    </DataTable.Cell>
+                    <DataTable.Cell textStyle={styles.timeHeader}>
                         Time
-                    </DataTable.Title>
-                    <DataTable.Title textStyle={styles.buySellHeader} numeric>
+                    </DataTable.Cell>
+                    <DataTable.Cell textStyle={styles.buySellHeader} numeric>
                         Buy (MMK)
-                    </DataTable.Title>
-                    <DataTable.Title textStyle={styles.buySellHeader} numeric>
+                    </DataTable.Cell>
+                    <DataTable.Cell textStyle={styles.buySellHeader} numeric>
                         Sell (MMK)
-                    </DataTable.Title>
-                </DataTable.Header>
+                    </DataTable.Cell>
+                </DataTable.Row>
 
 
 
@@ -97,7 +97,11 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
 const styles = StyleSheet.create({
     dataTable:{
         overflowY: "hidden",
+        overflow: "hidden",
+        width: "100%",
+        height: "100%",
     },
+
     tableView: {
         flexDirection: "row",
         flexWrap: "wrap",
@@ -116,7 +120,7 @@ const styles = StyleSheet.create({
     uploadedDateHeader: {
         color: "#333",
         fontWeight: "bold",
-        fontSize: 16,
+        fontSize: 15,
         width: 130,
         textAlign: "center",
         justifyContent: "center",
@@ -125,7 +129,7 @@ const styles = StyleSheet.create({
     timeHeader: {
         color: "#333",
         fontWeight: "bold",
-        fontSize: 16,
+        fontSize: 15,
         width: 120,
         textAlign: "center",
         justifyContent: "center",
@@ -134,7 +138,7 @@ const styles = StyleSheet.create({
     buySellHeader: {
         color: "#333",
         fontWeight: "bold",
-        fontSize: 16,
+        fontSize: 15,
         width: 120,
         textAlign: "center",
         justifyContent: "center",

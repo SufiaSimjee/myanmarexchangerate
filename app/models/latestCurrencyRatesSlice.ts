@@ -35,6 +35,8 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
 
 
                 });
+            } else {
+                return thunkAPI.rejectWithValue('No data found in response');
             }
             return result;
         } catch (error: any) {
