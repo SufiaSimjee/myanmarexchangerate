@@ -260,14 +260,14 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap',
         alignItems: 'center',
         justifyContent: 'center',
-        paddingLeft: 10,
-        paddingRight: 10,
+        paddingLeft: 8,
+        paddingRight: 8,
     },
 
     searchBar:{
         width: '100%',
-        marginTop: 10,
-        marginBottom: 10,
+        marginTop: 12,
+        marginBottom: 8,
 
     },
 
