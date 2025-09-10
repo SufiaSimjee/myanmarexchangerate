@@ -189,7 +189,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
                     />
                 </View>
 
-                {currencySliceStatus === "idle" && (
+                {(currencySliceStatus === "idle" && (currencySliceError === undefined || currencySliceError === null)) && (
                     <View style={styles.searchContainer}>
                         <Searchbar
                             iconColor="green"
