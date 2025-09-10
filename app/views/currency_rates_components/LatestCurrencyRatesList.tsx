@@ -36,6 +36,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
         latestCurrencyRateRecords,
         refreshCurrencyRateRecords,
         resetLatestCurrencyRateViewModel,
+        latestCurrencyRateDispatch,
     } = latestCurrencyRatesViewModel;
 
     // Refresh function
@@ -59,20 +60,29 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
         }
     };
 
-    React.useEffect(() => {
-        if (searchQuery === "") {
-            setSearchResult(latestCurrencyRateRecords);
-        } else  {
-            const result = latestCurrencyRateRecords.filter(currency =>
+    const filteredResults = React.useMemo(() => {
+        try {
+            if (searchQuery === "") {
+                return latestCurrencyRateRecords;
+            }
+
+            return latestCurrencyRateRecords.filter(currency =>
                 currency.currencyCode?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 currency.currencyName?.toLowerCase().includes(searchQuery.toLowerCase())
             );
-
-            console.log("searh",result);
-
-            setSearchResult(result);
+        } catch (error) {
+            console.error("Error filtering currency rates:", error);
+            return latestCurrencyRateRecords;
         }
-    }, [searchQuery, ]);
+    }, [searchQuery, latestCurrencyRateRecords]);
+
+    React.useEffect(() => {
+        setSearchResult(filteredResults);
+    }, [filteredResults]);
+
+
+
+
 
 
     React.useEffect(() => {
@@ -149,7 +159,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
                     <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
                 </Appbar.Header>
 
-                <View  style={styles.sourceSelectionView}>
+                <View style={styles.sourceSelectionView}>
                     <SegmentedButtons
                         style={styles.sourceSelection}
                         value={uploaderListViewModel.defaultSource}
@@ -180,11 +190,16 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
                 </View>
 
                 {currencySliceStatus === "idle" && (
-                    <Searchbar
-                        placeholder="Search"
-                        onChangeText={setSearchQuery}
-                        value={searchQuery}
-                    />
+                    <View style={styles.searchContainer}>
+                        <Searchbar
+                            iconColor="green"
+                            style={styles.searchBar}
+                            placeholder="Search"
+                            onChangeText={setSearchQuery}
+                            value={searchQuery}
+
+                        />
+                    </View>
                 )}
 
 
@@ -194,10 +209,14 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
 
                 {currencySliceError && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
 
-                {currencySliceStatus === "idle" && (
+                {(searchResult?.length === 0 && currencySliceStatus === "idle") && (
+                    <RenderErrorFallBack ErrorMessage={"No results found! Please try another currency code or name."} />
+                )}
+
+                {(currencySliceStatus === "idle" && searchResult?.length > 0) && (
                     <FlashList
                         keyExtractor={(item) => item?._id}
-                        data={latestCurrencyRateRecords}
+                        data={searchResult}
                         estimatedItemSize={100}
                         renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
                         scrollEnabled={true}
@@ -224,7 +243,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
             </ScrollView>
             <ScrollToTopBtn scrollRef={scrollRef} visible={isScrollToTopVisible} />
         </>
-        );
+    );
 
 }
 
@@ -233,6 +252,23 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
 const styles = StyleSheet.create({
     appBar: {
         backgroundColor: '#2E6F40',
+    },
+
+    searchContainer:{
+        width: '100%',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingLeft: 10,
+        paddingRight: 10,
+    },
+
+    searchBar:{
+        width: '100%',
+        marginTop: 10,
+        marginBottom: 10,
+
     },
 
     sourceSelectionView: {
