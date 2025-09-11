@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import {reverseArray, reformatDateAsString} from "@/app/helpers/formatData";
-import {Dimensions, ScrollView, StyleSheet, Text, View} from "react-native";
+import {Dimensions, ScrollView, StyleSheet, View} from "react-native";
 import {LineChart} from "react-native-chart-kit";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 
-import { Menu, Button, Provider } from "react-native-paper";
+import { Menu, Button } from "react-native-paper";
 
 
 
@@ -107,7 +107,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
         barPercentage: 0.5,
         useShadowColorFromDataset: false,
         propsForLabels: {
-            fontSize: 20,           // smaller font for Y-axis labels
+            fontSize: 20,
         },
 
 
@@ -128,8 +128,8 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
 
     const segments = React.useMemo(() => {
         try {
-            if (!data || data.length === 0) {
-                return 2;
+            if (!data || data?.length === 0) {
+                return 4;
             }
 
             // Count unique
@@ -146,7 +146,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
             return result;
         } catch (error) {
             console.error("Error calculating segments:", error);
-            return 4; // fallback
+            return 4;
         }
     }, [data, selected]);
 
@@ -176,7 +176,6 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                             xLabelsOffset={5}
                             segments={segments}
                             fromZero={segments < 4}
-
                             formatYLabel={(yValue) => {
                                 try{
                                     if(data){
