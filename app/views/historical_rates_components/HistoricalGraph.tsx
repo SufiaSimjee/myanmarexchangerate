@@ -126,7 +126,29 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
         }
     }, [chartData, screenWidth]);
 
+    const segments = React.useMemo(() => {
+        try {
+            if (!data || data.length === 0 || data.length < 2) {
+                return 2;
+            }
 
+            // Count unique buyRates
+            const uniqueBuyRates = new Set(data.map(item => item?.buyRate ?? 0));
+
+
+            // Calculate segments: divide unique count by 4
+            let result = Math.floor(uniqueBuyRates.size / 2);
+
+            if (result < 1) {
+                return 2;
+            }
+
+            return result;
+        } catch (error) {
+            console.error("Error calculating segments:", error);
+            return 4; // fallback
+        }
+    }, [data]);
 
     return (
         <>
@@ -152,7 +174,8 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                             chartConfig={chartConfig}
                             yLabelsOffset={5}
                             xLabelsOffset={5}
-                            segments={12}
+                            segments={segments}
+                            fromZero={segments === 1}
 
                             formatYLabel={(yValue) => {
                                 try{
@@ -160,7 +183,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                                         const num = Number(yValue);
                                         const currency = data?.[0]?.currencyCode ?? "";
 
-                                        const integerCurrencies = ["USD", "SGD", "EUR"];
+                                        const integerCurrencies = ["USD", "SGD", "EUR", "GBP", "CNY", "MYR", "NZD", "TWD", "MOP", "CAD", "HKD", "AUD", "AED"];
 
                                         if (integerCurrencies.includes(currency)) {
                                             return num.toFixed(0);
