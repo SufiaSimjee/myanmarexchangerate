@@ -90,6 +90,11 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
                 startDate={range.startDate}
                 endDate={range.endDate}
                 onConfirm={onConfirm}
+                validRange={{
+                    startDate: new Date(2025, 7, 1),
+                    endDate: new Date(),
+                    disabledDates: undefined,
+                }}
 
             />
         </View>
