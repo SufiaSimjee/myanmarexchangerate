@@ -148,6 +148,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                             chartConfig={chartConfig}
                             yLabelsOffset={5}
                             xLabelsOffset={5}
+                            segments={12}
 
                             formatYLabel={(yValue) => {
                                 try{
