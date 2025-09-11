@@ -102,7 +102,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
         barPercentage: 0.5,
         useShadowColorFromDataset: false,
         propsForLabels: {
-            fontSize: 15,
+            fontSize: 16,
         },
         style: {
             margin: 0,
