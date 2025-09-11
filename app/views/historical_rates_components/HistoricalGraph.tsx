@@ -151,16 +151,19 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
 
                             formatYLabel={(yValue) => {
                                 try{
-                                    const num = Number(yValue);
-                                    const currency = data?.[0]?.currencyCode ?? "";
+                                    if(data){
+                                        const num = Number(yValue);
+                                        const currency = data?.[0]?.currencyCode ?? "";
 
-                                    const integerCurrencies = ["USD", "SGD", "EUR"];
+                                        const integerCurrencies = ["USD", "SGD", "EUR"];
 
-                                    if (integerCurrencies.includes(currency)) {
-                                        return num.toFixed(0); // always integer
+                                        if (integerCurrencies.includes(currency)) {
+                                            return num.toFixed(0);
+                                        }
+
+                                        return num.toString();
                                     }
-
-                                    return num.toString();
+                                   return yValue;
                                 } catch (error) {
                                     console.error(error);
                                     return yValue;
