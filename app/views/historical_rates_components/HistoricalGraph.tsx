@@ -145,6 +145,18 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
         }
     }, [chartData, screenWidth]);
 
+    const chartHeight = React.useMemo(() => {
+        try{
+            if (chartData) {
+                return Math.max(screenHeight, chartData.labels.length * 60);
+            }
+            return screenHeight;
+        } catch (error) {
+            console.error(error);
+            return screenHeight;
+        }
+    }, [chartData, screenHeight]);
+
     const segments = React.useMemo(() => {
         try {
             if (!data || data?.length === 0) {
@@ -189,7 +201,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                         <LineChart
                             data={chartData}
                             width={chartWidth}
-                            height={screenHeight}
+                            height={chartHeight}
                             chartConfig={chartConfig}
                             yLabelsOffset={5}
                             xLabelsOffset={5}
