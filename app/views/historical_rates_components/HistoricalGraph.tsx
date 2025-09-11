@@ -16,13 +16,32 @@ import { Menu, Button } from "react-native-paper";
 const BuySellMenu = ({selected,setSelected }) => {
     const [visible, setVisible] = useState(false);
 
-    const openMenu = () => setVisible(true);
-    const closeMenu = () => setVisible(false);
+    const openMenu = React.useCallback(() => {
+        try {
+            setVisible(true);
+        } catch (error) {
+            console.error("Error opening menu:", error);
+        }
+    }, []);
+
+    const closeMenu = React.useCallback(() => {
+        try {
+            setVisible(false);
+        } catch (error) {
+            console.error("Error closing menu:", error);
+        }
+    }, []);
 
     const handleSelect = (value: string) => {
-        setSelected(value);
-        closeMenu();
+        try {
+            setSelected(value);
+            closeMenu();
+        } catch (error) {
+            console.error("Error selecting menu value:", error);
+        }
     };
+
+
 
     return (
             <View style={{ flexDirection: "row", justifyContent: "center", margin: 10 }}>
@@ -31,7 +50,7 @@ const BuySellMenu = ({selected,setSelected }) => {
                     onDismiss={closeMenu}
                     anchor={
                         <Button
-                            icon="menu-down"  // Material icon name for down arrow
+                            icon="menu-down"
                             mode="outlined"
                             onPress={openMenu}
                         >
