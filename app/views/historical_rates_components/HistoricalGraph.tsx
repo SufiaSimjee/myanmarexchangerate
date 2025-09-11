@@ -148,7 +148,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
     const chartHeight = React.useMemo(() => {
         try{
             if (chartData) {
-                return Math.max(screenHeight, chartData.labels.length * 60);
+                return Math.max(screenHeight, chartData.labels.length * 48);
             }
             return screenHeight;
         } catch (error) {
