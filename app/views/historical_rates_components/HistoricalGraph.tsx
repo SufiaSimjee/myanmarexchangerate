@@ -30,9 +30,14 @@ const BuySellMenu = ({selected,setSelected }) => {
                     visible={visible}
                     onDismiss={closeMenu}
                     anchor={
-                        <Button mode="text" onPress={openMenu}>
+                        <Button
+                            icon="menu-down"  // Material icon name for down arrow
+                            mode="outlined"
+                            onPress={openMenu}
+                        >
                             {selected}
                         </Button>
+
                     }
                 >
                     <Menu.Item onPress={() => handleSelect("Buy Rate")} title="Buy Rate" />
@@ -136,7 +141,6 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
             {sliceStatus === 'idle' && (
                 <View style={{padding: 0}}>
                     <View style={styles.legendContainer}>
-                        <View style={styles.legendLine} />
                         <BuySellMenu selected={selected} setSelected={setSelected} />
                     </View>
 

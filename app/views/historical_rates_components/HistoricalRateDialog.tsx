@@ -71,7 +71,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
     return (
         <View style={styles.datePickerContainer}>
             <Button
-                mode="elevated"
+                mode="contained-tonal"
                 onPress={() => setOpen(true)}
                 buttonColor="#2E6F40"
                 textColor="white"
@@ -293,7 +293,8 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginLeft: 10,
         marginTop: 6,
-        marginBottom: 6,
+        marginBottom: 0,
+        paddingBottom: 0
     },
     datePickerButton: {
         borderRadius: 4,
