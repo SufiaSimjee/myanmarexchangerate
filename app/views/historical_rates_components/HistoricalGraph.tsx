@@ -136,10 +136,10 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
             const uniqueBuyRates = new Set(data.map(item => item?.buyRate ?? 0));
 
 
-            // Calculate segments: divide unique count by 4
+            // Calculate segments: divide unique count by 2
             let result = Math.floor(uniqueBuyRates.size / 2);
 
-            if (result < 1) {
+            if (result < 3) {
                 return 2;
             }
 
