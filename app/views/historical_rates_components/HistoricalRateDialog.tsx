@@ -1,7 +1,9 @@
-import React, {useState, useCallback, useEffect} from "react";
-import {NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, StyleSheet, View} from "react-native";
+// @ts-nocheck
 
-import {Appbar, Button, Portal, Snackbar} from "react-native-paper";
+import React, {useState, useCallback, useEffect} from "react";
+import {NativeScrollEvent, NativeSyntheticEvent, Platform, RefreshControl, ScrollView, StyleSheet, View} from "react-native";
+
+import {Appbar, Button, Portal, SegmentedButtons, Snackbar} from "react-native-paper";
 import { DatePickerModal } from "react-native-paper-dates";
 
 import { PastRatesTable } from "@/app/views/historical_rates_components/HistoricalRateList";
@@ -15,6 +17,7 @@ import {
 import {router} from "expo-router";
 import {AppContext} from "@/app/_layout";
 import ScrollToTopBtn from "@/app/views/status/ScrollToTopBtn";
+import { HistoricalGraph } from "./HistoricalGraph";
 
 
 interface DatePickerProps {
@@ -26,6 +29,8 @@ interface HistoricalRateDialogProps {
     currency: string;
     historicalRatesViewModel: any;
 }
+
+
 
 export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setEndDateString }) => {
     const [range, setRange] = useState<{ startDate: Date; endDate: Date }>({
@@ -62,6 +67,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
         }
     }, []);
 
+    // @ts-ignore
     return (
         <View style={styles.datePickerContainer}>
             <Button
@@ -125,6 +131,8 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
     }, [currency, startDateString, endDateString]);
 
     const [refreshing, setRefreshing] = React.useState<boolean>(false);
+
+    const [viewType, setViewType] = React.useState<string>("Graph");
 
     const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
     const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
@@ -207,11 +215,48 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                     setEndDateString={setEndDateAsString}
                 />
 
-                <PastRatesTable
-                    sliceError={sliceError}
-                    sliceStatus={sliceStatus}
-                    data={historicalRateRecords}
-                />
+                <View style={styles.viewSelectionContainer}>
+                    <SegmentedButtons
+                        style={styles.viewSelection}
+                        value={viewType}
+                        onValueChange={(value) => setViewType(value)}
+                        buttons={[
+                            {
+                                value: 'Graph',
+                                label: 'Graph',
+                                checkedColor: 'white',
+                                style: viewType === 'Graph' ? styles.selectedButton : {}
+                            },
+                            {
+                                value: 'Table',
+                                label: 'Table',
+                                checkedColor: 'white',
+                                style: viewType === 'Table' ? styles.selectedButton : {}
+
+                            }
+                        ]}
+                    />
+
+                </View>
+
+
+
+                {viewType === "Table" && (
+                    <PastRatesTable
+                        sliceError={sliceError}
+                        sliceStatus={sliceStatus}
+                        data={historicalRateRecords}
+                    />
+                )}
+
+                {viewType === "Graph" && (
+                    <HistoricalGraph
+                        sliceError={sliceError}
+                        sliceStatus={sliceStatus}
+                        data={historicalRateRecords}
+                    />
+                )}
+
 
                 <Portal>
                     <Snackbar
@@ -252,5 +297,49 @@ const styles = StyleSheet.create({
     },
     datePickerButton: {
         borderRadius: 4,
+    },
+
+    // @ts-ignore
+    viewSelectionContainer: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'center',
+        ...Platform.select({
+            web: {
+                marginTop: '2vh',
+                minWidth: '20vw',
+                paddingLeft: '2vw',
+                paddingRight: '2vw',
+            },
+            android: {
+                marginTop: 12,
+                minWidth: 100,
+                paddingLeft: 10,
+                paddingRight: 10,
+            },
+        })
+
+
+    },
+
+    selectedButton: {
+        backgroundColor: '#147D6A',
+    },
+
+    unSelectedButton: {
+        color: 'white',
+    },
+
+    viewSelection: {
+        alignContent: 'center',
+        ...Platform.select({
+            web: {
+                minWidth: '100%',
+            },
+            android: {
+                minWidth: 100,
+            },
+        }),
     },
 });

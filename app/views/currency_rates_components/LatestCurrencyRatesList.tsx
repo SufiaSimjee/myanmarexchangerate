@@ -267,8 +267,7 @@ const styles = StyleSheet.create({
     searchBar:{
         width: '100%',
         marginTop: 12,
-        marginBottom: 8,
-
+        marginBottom: 3,
     },
 
     sourceSelectionView: {

@@ -106,3 +106,31 @@ export const getOneMonthAfterFromToday = (): Date | null => {
     }
 };
 
+
+export const pickSixElement = (arr: any[], reverse = false) => {
+    try{
+        if (!arr || arr.length === 0) {
+            return []
+        };
+
+        const itemList = reverse ? arr.toReversed() : arr;
+
+        if (arr.length <= 6) {
+            return itemList;
+        }
+
+
+        const first = itemList[0];
+        const last = itemList[itemList.length - 1];
+
+        // Pick 4 middle values spread out
+        const step = Math.floor(itemList.length / 6);
+        const mids = [itemList[step], itemList[step * 2], itemList[step * 3], itemList[step * 4], itemList[step * 5]];
+
+        return [first, ...mids, last];
+    } catch (error) {
+        console.error("Failed to get date:", error);
+        return [arr[0], arr[1], arr[2], arr[3],arr[4], arr[5], arr[6]];
+    }
+
+};

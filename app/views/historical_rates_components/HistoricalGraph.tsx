@@ -1,0 +1,188 @@
+// @ts-nocheck
+
+import React, { useState } from "react";
+import {pickSixElement, reformatDateAsString} from "@/app/helpers/formatData";
+import {Dimensions, ScrollView, StyleSheet, Text, View} from "react-native";
+import {LineChart} from "react-native-chart-kit";
+import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
+import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
+
+import { Menu, Button, Provider } from "react-native-paper";
+
+
+
+
+
+const BuySellMenu = ({selected,setSelected }) => {
+    const [visible, setVisible] = useState(false);
+
+    const openMenu = () => setVisible(true);
+    const closeMenu = () => setVisible(false);
+
+    const handleSelect = (value: string) => {
+        setSelected(value);
+        closeMenu();
+    };
+
+    return (
+            <View style={{ flexDirection: "row", justifyContent: "center", margin: 10 }}>
+                <Menu
+                    visible={visible}
+                    onDismiss={closeMenu}
+                    anchor={
+                        <Button mode="text" onPress={openMenu}>
+                            {selected}
+                        </Button>
+                    }
+                >
+                    <Menu.Item onPress={() => handleSelect("Buy Rate")} title="Buy Rate" />
+                    <Menu.Item onPress={() => handleSelect("Sell Rate")} title="Sell Rate" />
+                </Menu>
+            </View>
+    );
+};
+
+// @ts-ignore
+export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
+    const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+
+    const [selected, setSelected] = useState("Buy Rate");
+
+    const tableData = React.useMemo(() => {
+        try{
+            if (sliceStatus === "idle") {
+                return data ? pickSixElement(data, true) : [];
+            } else {
+                return [];
+            }
+        } catch(error){
+            console.error(error.message);
+            return [];
+        }
+    }, [data, sliceStatus, sliceError]);
+
+
+
+
+    const chartData = React.useMemo(() => {
+        try{
+            if (!data || !tableData) {return { labels: [], datasets: [], legend: [] }}
+
+            const labels = tableData.map(item => reformatDateAsString(item?.uploadedDate));
+            const datasetData = selected === "Buy Rate" ? tableData.map(item => item?.buyRate ?? 0) : tableData.map(item => item?.sellRate ?? 0);
+
+            return {
+                labels: labels,
+                datasets: [
+                    {
+                        data: datasetData,
+                        color: (opacity = 1) => `rgba(0, 128, 0, ${opacity})`, // green line
+                        strokeWidth: 2, // optional
+                    }
+                ]
+            };
+        } catch(error){
+            console.error(error);
+            return { labels: [], datasets: [], legend: [] };
+        }
+
+
+
+    }, [tableData, selected]);
+
+
+    const chartConfig = {
+        backgroundGradientFrom: "white",
+        backgroundGradientFromOpacity: 0,
+        backgroundGradientTo: "white",
+        backgroundGradientToOpacity: 0.5,
+        color: (opacity = 1) => `rgba(0, 128, 0, ${opacity})`,
+        labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+        strokeWidth: 2, // line thickness
+        barPercentage: 0.5,
+        useShadowColorFromDataset: false,
+        propsForLabels: {
+            fontSize: 15,
+        },
+        style: {
+            margin: 0,
+            padding: 0,
+        }
+    };
+
+    const chartWidth = React.useMemo(() => {
+        try{
+            if (chartData) {
+                return Math.max(screenWidth, chartData.labels.length * 150);
+            }
+            return screenWidth;
+        } catch (error) {
+            console.error(error);
+            return screenWidth;
+        }
+    }, [chartData, screenWidth]);
+
+
+
+    return (
+        <>
+            {sliceStatus === 'loading' && (
+                <RenderLoadingFallBack/>
+            )}
+
+            {sliceError && (
+                <RenderErrorFallBack ErrorMessage={sliceError} />
+            )}
+
+            {sliceStatus === 'idle' && (
+                <View style={{padding: 0}}>
+                    <View style={styles.legendContainer}>
+                        <View style={styles.legendLine} />
+                        <BuySellMenu selected={selected} setSelected={setSelected} />
+                    </View>
+
+                    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+                        <LineChart
+                            data={chartData}
+                            width={chartWidth}
+                            height={screenHeight}
+                            chartConfig={chartConfig}
+                            withDots={false}
+                            withShadow={true}
+                            withInnerLines={true}
+                            withOuterLines={true}
+                        />
+                    </ScrollView>
+
+
+                </View>
+
+            )}
+        </>
+
+    );
+};
+const styles = StyleSheet.create({
+
+
+    legendContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        margin: 0,
+        padding: 0,
+        backgroundColor: "transparent",
+    },
+    legendText: {
+        fontSize: 14,
+        marginLeft: 6, // space between icon and text
+    },
+    legendLine: {
+        width: 24,       // length of the line
+        height: 3,       // thickness of the line
+        backgroundColor: "green",
+        borderRadius: 1, // slightly rounded edges
+    },
+
+});
+
