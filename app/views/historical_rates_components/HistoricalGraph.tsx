@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 import React, { useState } from "react";
-import {pickSixElement, reformatDateAsString} from "@/app/helpers/formatData";
+import {reverseArray, reformatDateAsString} from "@/app/helpers/formatData";
 import {Dimensions, ScrollView, StyleSheet, Text, View} from "react-native";
 import {LineChart} from "react-native-chart-kit";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
@@ -51,7 +51,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
     const tableData = React.useMemo(() => {
         try{
             if (sliceStatus === "idle") {
-                return data ? pickSixElement(data, true) : [];
+                return data ? reverseArray(data) : [];
             } else {
                 return [];
             }

@@ -134,3 +134,17 @@ export const pickSixElement = (arr: any[], reverse = false) => {
     }
 
 };
+
+
+export const reverseArray = (arr) => {
+    try {
+        if (!Array.isArray(arr)) return [];
+        return [...arr].reverse();
+    } catch (error) {
+        console.error("Error reversing array:", error);
+        if (Array.isArray(arr)){
+            return arr
+        }
+        return [];
+    }
+};
