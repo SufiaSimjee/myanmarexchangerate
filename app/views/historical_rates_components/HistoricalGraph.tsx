@@ -128,16 +128,16 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
 
     const segments = React.useMemo(() => {
         try {
-            if (!data || data.length === 0 || data.length < 2) {
+            if (!data || data.length === 0) {
                 return 2;
             }
 
-            // Count unique buyRates
-            const uniqueBuyRates = new Set(data.map(item => item?.buyRate ?? 0));
+            // Count unique
+            const uniqueRates =  selected === "Buy Rate" ? new Set(data.map(item => item?.buyRate ?? 0)) : new Set(data.map(item => item?.sellRate ?? 0));
 
 
             // Calculate segments: divide unique count by 2
-            let result = Math.floor(uniqueBuyRates.size / 2);
+            let result = Math.ceil(uniqueRates.size / 1.5);
 
             if (result < 3) {
                 return 2;
@@ -148,7 +148,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
             console.error("Error calculating segments:", error);
             return 4; // fallback
         }
-    }, [data]);
+    }, [data, selected]);
 
     return (
         <>
@@ -175,7 +175,7 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                             yLabelsOffset={5}
                             xLabelsOffset={5}
                             segments={segments}
-                            fromZero={segments === 1}
+                            fromZero={segments < 4}
 
                             formatYLabel={(yValue) => {
                                 try{
