@@ -102,13 +102,12 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
         barPercentage: 0.5,
         useShadowColorFromDataset: false,
         propsForLabels: {
-            fontSize: 16,
+            fontSize: 20,           // smaller font for Y-axis labels
         },
-        style: {
-            margin: 0,
-            padding: 0,
-        }
+
+
     };
+
 
     const chartWidth = React.useMemo(() => {
         try{
@@ -141,16 +140,39 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                         <BuySellMenu selected={selected} setSelected={setSelected} />
                     </View>
 
-                    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+                    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} >
                         <LineChart
                             data={chartData}
                             width={chartWidth}
                             height={screenHeight}
                             chartConfig={chartConfig}
-                            withDots={false}
-                            withShadow={true}
-                            withInnerLines={true}
-                            withOuterLines={true}
+                            yLabelsOffset={5}
+                            xLabelsOffset={5}
+
+                            formatYLabel={(yValue) => {
+                                try{
+                                    const num = Number(yValue);
+                                    const currency = data?.[0]?.currencyCode ?? "";
+
+                                    const integerCurrencies = ["USD", "SGD", "EUR"];
+
+                                    if (integerCurrencies.includes(currency)) {
+                                        return num.toFixed(0); // always integer
+                                    }
+
+                                    return num.toString();
+                                } catch (error) {
+                                    console.error(error);
+                                    return yValue;
+                                }
+
+                            }}
+
+
+                            style={{
+                                marginLeft: 10,
+                                marginRight: 10,
+                            }}
                         />
                     </ScrollView>
 
