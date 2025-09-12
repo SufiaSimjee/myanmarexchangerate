@@ -47,8 +47,17 @@
       ],
       "expo-font",
       "expo-background-task",
-      "expo-notifications",
-      "react-native-background-fetch"
+      [
+        "expo-notifications",
+        {
+          "icon": "./local/assets/notification_icon.png",
+          "color": "#ffffff",
+          "defaultChannel": "default",
+          "enableBackgroundRemoteNotifications": true
+        }
+      ],
+      "react-native-background-fetch",
+
     ],
     "extra": {
       "router": {},

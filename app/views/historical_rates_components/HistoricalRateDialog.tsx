@@ -140,7 +140,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 
     const [refreshing, setRefreshing] = React.useState<boolean>(false);
 
-    const [viewType, setViewType] = React.useState<string>("Graph");
+    const [viewType, setViewType] = React.useState<string>("Table");
 
     const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
     const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
@@ -230,17 +230,17 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                         onValueChange={(value) => setViewType(value)}
                         buttons={[
                             {
-                                value: 'Graph',
-                                label: 'Graph',
-                                checkedColor: 'white',
-                                style: viewType === 'Graph' ? styles.selectedButton : {}
-                            },
-                            {
                                 value: 'Table',
                                 label: 'Table',
                                 checkedColor: 'white',
                                 style: viewType === 'Table' ? styles.selectedButton : {}
 
+                            },
+                            {
+                                value: 'Graph',
+                                label: 'Graph',
+                                checkedColor: 'white',
+                                style: viewType === 'Graph' ? styles.selectedButton : {}
                             }
                         ]}
                     />

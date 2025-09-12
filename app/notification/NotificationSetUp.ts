@@ -1,7 +1,9 @@
 import {Platform} from "react-native";
 import * as Notifications from "expo-notifications";
+import {SchedulableTriggerInputTypes} from "expo-notifications";
 import * as Device from "expo-device";
 import {fmtDate, fmtTime} from '../helpers/formatData'
+
 export async function registerForPushNotificationsAsync() {
     let result = false;
 
@@ -60,15 +62,23 @@ export async function sendCurrencyNotifications(currencyData: any[]) {
     try {
         if (!currencyData || !Array.isArray(currencyData)){
             return
-        };
+        }
 
-        for (const item of currencyData) {
+        let item;
+        for (let i = 0; i < currencyData.length; i++)  {
             try {
+                item = currencyData[i];
+
                 const title = `${item.currencyIcon} ${item.currencyName} (${item.currencyCode})`;
-                const body = `Buy: ${item.buyRate}, Sell: ${item.sellRate}
-Uploaded: ${fmtDate(item.uploadedDate)} ${fmtTime(item.uploadedDate)}`;
+                const body = `Buy: ${item.buyRate}
+                Sell: ${item.sellRate}
+                Uploaded: ${fmtDate(item.uploadedDate)} ${fmtTime(item.uploadedDate)}`;
 
-
+                const trigger: Notifications.TimeIntervalTriggerInput = {
+                    type: SchedulableTriggerInputTypes.TIME_INTERVAL,
+                    seconds: 5 + i * 2,
+                    repeats: false,
+                };
 
                 await Notifications.scheduleNotificationAsync({
                     content: {
@@ -76,8 +86,7 @@ Uploaded: ${fmtDate(item.uploadedDate)} ${fmtTime(item.uploadedDate)}`;
                         body: body,
                         sound: 'default',
                     },
-                    // @ts-ignore
-                    trigger: { seconds: 2 },
+                    trigger
                 });
 
                 console.log(`Notification scheduled for ${item.currencyCode}`);

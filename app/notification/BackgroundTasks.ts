@@ -21,12 +21,11 @@ export const performBackgroundSync = async () => {
 
         if("data" in response){
             const latestRateHash = md5(response.data);
-            if(currentHash) {
-                if (currentHash !== latestRateHash) {
-                    localStorage.set("latestRateHash", latestRateHash);
-                    await sendCurrencyNotifications(response.data)
-                }
-            } else {
+            console.log("latestRateHash",latestRateHash)
+            console.log("currentHash", currentHash)
+
+            if (currentHash !== latestRateHash) {
+                console.log("currentHash",currentHash)
                 localStorage.set("latestRateHash", latestRateHash);
                 await sendCurrencyNotifications(response.data)
             }
