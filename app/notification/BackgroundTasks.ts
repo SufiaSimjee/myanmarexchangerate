@@ -27,7 +27,7 @@ export const performBackgroundSync = async () => {
             if (currentHash !== latestRateHash) {
                 console.log("currentHash",currentHash)
                 localStorage.set("latestRateHash", latestRateHash);
-                await sendCurrencyNotifications(response.data)
+                await sendCurrencyNotifications(response.data as any[])
             }
         }
 

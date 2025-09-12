@@ -71,12 +71,12 @@ export async function sendCurrencyNotifications(currencyData: any[]) {
 
                 const title = `${item.currencyIcon} ${item.currencyName} (${item.currencyCode})`;
                 const body = `Buy: ${item.buyRate}
-                Sell: ${item.sellRate}
-                Uploaded: ${fmtDate(item.uploadedDate)} ${fmtTime(item.uploadedDate)}`;
+Sell: ${item.sellRate}
+Uploaded: ${fmtDate(item.uploadedDate)} ${fmtTime(item.uploadedDate)}`;
 
                 const trigger: Notifications.TimeIntervalTriggerInput = {
                     type: SchedulableTriggerInputTypes.TIME_INTERVAL,
-                    seconds: 5 + i * 2,
+                    seconds: 6 + i * 2,
                     repeats: false,
                 };
 
