@@ -2,7 +2,7 @@
   "expo": {
     "name": "poutzay",
     "experiments": {
-      "baseUrl": "/expo-gh-pages"
+      "typedRoutes": true
     },
     "slug": "poutzay",
     "version": "1.0.0",
@@ -47,11 +47,9 @@
       ],
       "expo-font",
       "expo-background-task",
-      "expo-notifications"
+      "expo-notifications",
+      "react-native-background-fetch"
     ],
-    "experiments": {
-      "typedRoutes": true
-    },
     "extra": {
       "router": {},
       "eas": {

@@ -13,8 +13,6 @@ export default function PastRateScreen() {
 
 
     return (
-        <>
             <HistoricalRateDialog currency={code} historicalRatesViewModel={historicalRatesViewModel}/>
-        </>
     )
 }

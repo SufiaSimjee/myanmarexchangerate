@@ -6,12 +6,18 @@ import { Provider as PaperProvider, MD3LightTheme as DefaultTheme, } from 'react
 import React from "react";
 import {NetInfoState, useNetInfo} from "@react-native-community/netinfo";
 import {AppRegistry, Platform} from "react-native";
+import * as Device from 'expo-device';
+
 import Head from "expo-router/head";
 
 
-
 import { enGB, registerTranslation } from 'react-native-paper-dates'
+import {registerForPushNotificationsAsync} from './notification/NotificationSetUp';
+import {configureBackgroundSync} from './notification/BackgroundTasks';
+
 registerTranslation('en-GB', enGB)
+
+
 
 
 
@@ -34,6 +40,8 @@ const AppProvider = ({ children }) => {
 };
 
 
+
+
 export default function RootLayout() {
 
     const theme = {
@@ -44,6 +52,20 @@ export default function RootLayout() {
             secondary: "green",
         },
     };
+
+    React.useEffect(() => {
+        try {
+            if(Platform.OS !== 'web'){
+                configureBackgroundSync();
+                registerForPushNotificationsAsync().catch((error) => {
+                    console.error("Error registering for push notifications:", error);
+                });
+            }
+
+        } catch (error) {
+            console.error("Error in useEffect:", error);
+        }
+    }, []);
 
 
     return (

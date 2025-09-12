@@ -19,6 +19,9 @@ import {AppContext} from "@/app/_layout";
 import ScrollToTopBtn from "@/app/views/status/ScrollToTopBtn";
 import { HistoricalGraph } from "./HistoricalGraph";
 
+import {RenderLoadingFallBack} from '../status/LoadingView';
+import {RenderErrorFallBack} from '../status/ErrorView';
+
 
 interface DatePickerProps {
     setStartDateString: (date: string) => void;
@@ -210,7 +213,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                 onScroll={handleScroll}
             >
                 <Appbar.Header mode="small" style={styles.appBar}>
-                    <Appbar.BackAction color="white" size={28} onPress={()=> router.back()}/>
+                    <Appbar.BackAction color="white" size={28} onPress={()=> router.dismiss()}/>
                     <Appbar.Content title={currency} color="white" />
                     <Appbar.Action icon="refresh" onPress={retrieveHistoricalRateRecords} color="white" size={28} />
                 </Appbar.Header>
@@ -245,8 +248,15 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                 </View>
 
 
+                {sliceStatus === 'loading' && (
+                    <RenderLoadingFallBack/>
+                )}
 
-                {viewType === "Table" && (
+                {sliceError && (
+                    <RenderErrorFallBack ErrorMessage={sliceError} />
+                )}
+
+                {(viewType === "Table" && historicalRateRecords?.length > 0) && (
                     <PastRatesTable
                         sliceError={sliceError}
                         sliceStatus={sliceStatus}
@@ -254,11 +264,11 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                     />
                 )}
 
-                {viewType === "Graph" && (
+                {(viewType === "Graph" && historicalRateRecords?.length > 0) && (
                     <HistoricalGraph
                         sliceError={sliceError}
                         sliceStatus={sliceStatus}
-                        data={historicalRateRecords}
+                        historicalRateRecords={historicalRateRecords}
                     />
                 )}
 

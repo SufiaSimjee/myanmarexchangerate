@@ -67,7 +67,9 @@ const BuySellMenu = ({selected,setSelected }) => {
 };
 
 // @ts-ignore
-export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
+export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError }) => {
+    const data = historicalRateRecords
+
     const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
     const [selected, setSelected] = useState("Buy Rate");
@@ -203,8 +205,8 @@ export const HistoricalGraph = ({ data, sliceStatus, sliceError }) => {
                             width={chartWidth}
                             height={chartHeight}
                             chartConfig={chartConfig}
-                            yLabelsOffset={5}
-                            xLabelsOffset={5}
+                            yLabelsOffset={8}
+                            xLabelsOffset={8}
                             segments={segments}
                             fromZero={segments < 4}
                             formatYLabel={(yValue) => {
