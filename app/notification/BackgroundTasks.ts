@@ -1,5 +1,7 @@
 // BackgroundSyncTask.js
 import BackgroundFetch from "react-native-background-fetch";
+
+// @ts-ignore
 import md5 from 'md5';
 
 import {sendCurrencyNotifications} from './NotificationSetUp'
