@@ -12,7 +12,7 @@ import {
 import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
 
 import {AppContext} from "@/app/_layout";
-export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploaderListViewModel }) {
+export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
     // @ts-ignore
     const { netInfo } = React.useContext(AppContext);
 
@@ -36,7 +36,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
     }, []);
 
 
-
     const {
         sliceStatus: currencySliceStatus,
         sliceError: currencySliceError,
@@ -57,30 +56,9 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
         }
     }, []);
 
-    const setSelectedSource = React.useCallback((source: string) => {
-        try {
-            uploaderListViewModel.setDefaultSource(source);
-            refreshCurrencyRatesList();
-        } catch (error) {
-            console.error("Failed to set selected source:", error);
-        }
-    }, []);
 
-    const handleChangeIndex = (tabIndex: number) => {
-        try {
-            if (tabIndex === 0) {
-                setSelectedSource("Myanmar Market Price");
-            } else if (tabIndex === 1) {
-                setSelectedSource("KBZ Bank");
-            } else if (tabIndex === 2) {
-                setSelectedSource("Central Bank of Myanmar");
-            } else {
-                throw new Error("Invalid tab index");
-            }
-        } catch (error) {
-            console.error("Error in handleChangeIndex:", error);
-        }
-    };
+
+
 
 
     const filteredResults = React.useMemo(() => {
@@ -147,7 +125,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
     // Initial load
     React.useEffect(() => {
         try {
-            uploaderListViewModel.refreshAll();
             refreshCurrencyRatesList();
         } catch (error) {
             console.error(error);
@@ -160,66 +137,19 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
     // @ts-ignore
     return (
         <>
-            <Appbar.Header mode="small" style={styles.appBar}>
-                <Appbar.Content title="Latest Rates" color="white" />
-                <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
-            </Appbar.Header>
-            <TabsProvider
-                defaultIndex={0}
-                onChangeIndex={handleChangeIndex}
-            >
-                <Tabs
-                    disableSwipe={false}
-                >
-                    <TabScreen label="Market">
-                        <CurrencyRateSearch
-                            currencySliceStatus={currencySliceStatus}
-                            currencySliceError={currencySliceError}
-                            searchQuery={searchQuery}
-                            setSearchQuery={setSearchQuery}
-                            searchResult={searchResult}
-                            refreshing ={refreshing}
-                            handleRefresh={refreshCurrencyRatesList}
-                            snackBarVisible={snackBarVisible}
-                            snackBarMessage={snackBarMessage}
-                            onDismissSnackBar={onDismissSnackBar}
-                        />
-                    </TabScreen>
 
-                    <TabScreen label="KBZ Bank">
-                        <CurrencyRateSearch
-                            currencySliceStatus={currencySliceStatus}
-                            currencySliceError={currencySliceError}
-                            searchQuery={searchQuery}
-                            setSearchQuery={setSearchQuery}
-                            searchResult={searchResult}
-                            refreshing ={refreshing}
-                            handleRefresh={refreshCurrencyRatesList}
-                            snackBarVisible={snackBarVisible}
-                            snackBarMessage={snackBarMessage}
-                            onDismissSnackBar={onDismissSnackBar}
-                        />
-                    </TabScreen>
-
-                    <TabScreen label="CBM">
-                        <CurrencyRateSearch
-                            currencySliceStatus={currencySliceStatus}
-                            currencySliceError={currencySliceError}
-                            searchQuery={searchQuery}
-                            setSearchQuery={setSearchQuery}
-                            searchResult={searchResult}
-                            refreshing ={refreshing}
-                            handleRefresh={refreshCurrencyRatesList}
-                            snackBarVisible={snackBarVisible}
-                            snackBarMessage={snackBarMessage}
-                            onDismissSnackBar={onDismissSnackBar}
-                        />
-                    </TabScreen>
-
-
-                </Tabs>
-
-            </TabsProvider>
+            <CurrencyRateSearch
+                currencySliceStatus={currencySliceStatus}
+                currencySliceError={currencySliceError}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                searchResult={searchResult}
+                refreshing ={refreshing}
+                handleRefresh={refreshCurrencyRatesList}
+                snackBarVisible={snackBarVisible}
+                snackBarMessage={snackBarMessage}
+                onDismissSnackBar={onDismissSnackBar}
+            />
         </>
     );
 

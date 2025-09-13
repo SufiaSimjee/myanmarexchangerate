@@ -10,6 +10,8 @@ export const fetchLatestCurrencyRates = createAsyncThunk(
         try {
             let result;
             const currencyRateApi = new CurrencyRateApi();
+            currencyRateApi.setUploader("admin123")
+            currencyRateApi.setSource("Myanmar Market Price")
             const response = await currencyRateApi.getLatestCurrencyRates();
             if ("data" in response) {
                 const desiredOrder = ["USD", "THB", "SGD", "CNY", "GBP", "EUR", "MYR", "JPY", "KRW", "INR", "AED"];

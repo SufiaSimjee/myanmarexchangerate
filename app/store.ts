@@ -1,5 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import latestCurrencyRateReducer from '@/app/models/latestCurrencyRatesSlice'
+import latestBankRateReducer from '@/app/models/lastestBankRateSlice'
+import latestCentralBankRateReducer from '@/app/models/latestCentralBankRateSlice'
 import currencyWatchListReducer from '@/app/models/currencyWatchListSlice'
 import uploaderListReducer from "@/app/models/uploaderListSlice";
 import notificationReducer from "@/app/models/notificationSlice";
@@ -7,6 +9,8 @@ import historicalRatesReducer from "@/app/models/historicalRateSlice";
 export const store = configureStore({
     reducer: {
         latestCurrencyRate: latestCurrencyRateReducer,
+        latestBankRate: latestBankRateReducer,
+        latestCentralBankRate: latestCentralBankRateReducer,
         currencyWatchList: currencyWatchListReducer,
         historicalRates: historicalRatesReducer,
         uploaderList: uploaderListReducer,
