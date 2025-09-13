@@ -40,7 +40,6 @@ export const performBackgroundSync = async () => {
     }
 };
 
-
 export const configureBackgroundSync = () => {
     try {
         return BackgroundFetch.configure(

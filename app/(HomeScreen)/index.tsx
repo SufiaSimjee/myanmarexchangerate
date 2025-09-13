@@ -58,8 +58,6 @@ export default function HomeScreen() {
                       />
                   </TabScreen>
 
-
-
               </Tabs>
 
           </TabsProvider>

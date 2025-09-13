@@ -69,7 +69,6 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
     }, [latestCurrencyRateRecords, searchQuery]);
 
 
-
     // @ts-ignore
     return (
         <>

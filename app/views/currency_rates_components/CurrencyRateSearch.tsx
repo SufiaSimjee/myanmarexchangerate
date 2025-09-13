@@ -7,7 +7,6 @@ import { FlashList } from '@shopify/flash-list';
 
 import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
 
-
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";

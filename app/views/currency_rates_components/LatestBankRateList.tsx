@@ -13,8 +13,6 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel }) {
 
 
 
-
-
     const {
         sliceStatus: currencySliceStatus,
         sliceError: currencySliceError,

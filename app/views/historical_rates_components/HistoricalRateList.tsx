@@ -8,14 +8,11 @@ import {FlashList} from "@shopify/flash-list";
 import { fmtTime, reformatDateAsString} from '@/app/helpers/formatData';
 
 
-
 import {RenderLoadingFallBack} from '../../views/status/LoadingView'
 import {RenderErrorFallBack} from '../../views/status/ErrorView'
 
 
 import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
-
-
 
 export interface PastRatesTableProps {
     data : object;

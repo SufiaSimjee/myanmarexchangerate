@@ -27,7 +27,6 @@ export function getStorage() {
 
     return storage;
 }
-
 // Usage
 export const localStorage = getStorage();
 export default localStorage;

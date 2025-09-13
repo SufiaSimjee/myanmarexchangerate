@@ -134,7 +134,6 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
             )}
         </>
 
-
     );
 };
 

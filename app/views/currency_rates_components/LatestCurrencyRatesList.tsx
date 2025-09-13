@@ -87,6 +87,4 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
 
 
 
-
-
 export default LatestCurrencyRatesList
