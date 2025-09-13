@@ -33,7 +33,7 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel }) {
         } catch (error) {
             console.error(error);
         }
-    }, []);
+    }, [refreshCurrencyRateRecords]);
 
 
 
@@ -54,11 +54,6 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel }) {
         }
     }, [searchQuery, latestCurrencyRateRecords]);
 
-    React.useEffect(() => {
-        setSearchResult(filteredResults);
-    }, [filteredResults]);
-
-
 
     // Initial load
     React.useEffect(() => {
@@ -69,6 +64,9 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel }) {
         }
     }, []);
 
+    React.useEffect(() => {
+        setSearchResult(filteredResults);
+    }, [latestCurrencyRateRecords, searchQuery]);
 
 
 

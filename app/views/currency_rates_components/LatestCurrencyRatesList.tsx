@@ -36,9 +36,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
 
 
 
-
-
-
     const filteredResults = React.useMemo(() => {
         try {
             if (searchQuery === "") {
@@ -57,9 +54,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
 
 
 
-
-
-
     // Initial load
     React.useEffect(() => {
         try {
@@ -69,7 +63,9 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
         }
     }, []);
 
-
+    React.useEffect(() => {
+        setSearchResult(filteredResults);
+    }, [latestCurrencyRateRecords, searchQuery]);
 
 
     // @ts-ignore

@@ -52,28 +52,12 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
         }
     }, [searchQuery, latestCurrencyRateRecords]);
 
+
+
+
     React.useEffect(() => {
         setSearchResult(filteredResults);
-    }, [filteredResults]);
-
-
-
-
-
-
-
-
-    // Initial load
-    React.useEffect(() => {
-        try {
-            refreshCurrencyRatesList();
-        } catch (error) {
-            console.error(error);
-        }
-    }, []);
-
-
-
+    }, [latestCurrencyRateRecords, searchQuery]);
 
     // @ts-ignore
     return (
