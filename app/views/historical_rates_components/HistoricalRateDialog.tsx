@@ -1,10 +1,16 @@
 // @ts-nocheck
 
 import React, {useState, useCallback, useEffect} from "react";
-import {NativeScrollEvent, NativeSyntheticEvent, Platform, RefreshControl, ScrollView, StyleSheet, View} from "react-native";
+import { Platform, StyleSheet, View} from "react-native";
 
-import {Appbar, Button, Portal, SegmentedButtons, Snackbar} from "react-native-paper";
+import {Appbar, Button} from "react-native-paper";
 import { DatePickerModal } from "react-native-paper-dates";
+
+import {
+    TabsProvider,
+    Tabs,
+    TabScreen,
+} from 'react-native-paper-tabs';
 
 import { PastRatesTable } from "@/app/views/historical_rates_components/HistoricalRateList";
 
@@ -15,12 +21,9 @@ import {
 } from "@/app/helpers/formatData";
 
 import {router} from "expo-router";
-import {AppContext} from "@/app/_layout";
-import ScrollToTopBtn from "@/app/views/status/ScrollToTopBtn";
+
 import { HistoricalGraph } from "./HistoricalGraph";
 
-import {RenderLoadingFallBack} from '../status/LoadingView';
-import {RenderErrorFallBack} from '../status/ErrorView';
 
 
 interface DatePickerProps {
@@ -72,6 +75,8 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
 
     // @ts-ignore
     return (
+
+
         <View style={styles.datePickerContainer}>
             <Button
                 mode="contained-tonal"
@@ -120,7 +125,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
     } = historicalRatesViewModel;
 
     // @ts-ignore
-    const { netInfo } = React.useContext(AppContext);
+    const [refreshing, setRefreshing] = React.useState<boolean>(false);
 
 
     const retrieveHistoricalRateRecords= React.useCallback(()=>{
@@ -138,59 +143,11 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
         }
     }, [currency, startDateString, endDateString]);
 
-    const [refreshing, setRefreshing] = React.useState<boolean>(false);
-
-    const [viewType, setViewType] = React.useState<string>("Table");
-
-    const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
-    const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
-
-    const scrollRef = React.useRef<ScrollView>(null);
-    const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
-
-    const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-        const offsetY = e.nativeEvent.contentOffset.y;
-        setScrollToTopVisibility(offsetY > 0);
-    };
 
 
-    React.useEffect(() => {
-        try {
-            if (sliceStatus === "loading") {
-                const toastMessage = netInfo?.isInternetReachable
-                    ? "Fetching historical exchange rates..."
-                    : "Please check your network connection!";
-                setSnackBarMessage(toastMessage);
-                setSnackBarVisibility(true);
-            }
-
-            if (sliceStatus === "idle") {
-                setSnackBarMessage("");
-                setSnackBarVisibility(false);
-            }
-
-            if (sliceStatus === "failed") {
-                setSnackBarMessage("Failed to load historical exchange rates.");
-                setSnackBarVisibility(true);
-            }
-        } catch (error) {
-            console.error("Error handling historicalRates status:", error);
-        }
-    }, [sliceStatus]);
 
 
-    // Toast for errors
-    React.useEffect(() => {
-        try {
-            if (sliceError) {
-                setSnackBarMessage(sliceError)
-                setSnackBarVisibility(true);
-                console.log(sliceError)
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    }, [sliceError]);
+
 
 
     React.useEffect(() => {
@@ -204,94 +161,57 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 
     return (
         <>
-            <ScrollView
-
-                refreshControl={
-                    <RefreshControl refreshing={refreshing} onRefresh={retrieveHistoricalRateRecords} />
-                }
-                ref={scrollRef}
-                onScroll={handleScroll}
-            >
                 <Appbar.Header mode="small" style={styles.appBar}>
                     <Appbar.BackAction color="white" size={28} onPress={()=> router.dismiss()}/>
                     <Appbar.Content title={currency} color="white" />
-                    <Appbar.Action icon="refresh" onPress={retrieveHistoricalRateRecords} color="white" size={28} />
                 </Appbar.Header>
 
-                <DatePicker
-                    setStartDateString={setStartDateAsString}
-                    setEndDateString={setEndDateAsString}
-                />
+            <TabsProvider
+                defaultIndex={0}
+            >
+                <Tabs
+                    disableSwipe={false}
+                >
+                    <TabScreen label="Table">
+                        <>
+                            <DatePicker
+                                setStartDateString={setStartDateAsString}
+                                setEndDateString={setEndDateAsString}
+                            />
+                            <PastRatesTable
+                                sliceError={sliceError}
+                                sliceStatus={sliceStatus}
+                                data={historicalRateRecords}
+                            />
+                        </>
 
-                <View style={styles.viewSelectionContainer}>
-                    <SegmentedButtons
-                        style={styles.viewSelection}
-                        value={viewType}
-                        onValueChange={(value) => setViewType(value)}
-                        buttons={[
-                            {
-                                value: 'Table',
-                                label: 'Table',
-                                checkedColor: 'white',
-                                style: viewType === 'Table' ? styles.selectedButton : {}
+                    </TabScreen>
 
-                            },
-                            {
-                                value: 'Graph',
-                                label: 'Graph',
-                                checkedColor: 'white',
-                                style: viewType === 'Graph' ? styles.selectedButton : {}
-                            }
-                        ]}
-                    />
-
-                </View>
-
-
-                {sliceStatus === 'loading' && (
-                    <RenderLoadingFallBack/>
-                )}
-
-                {sliceError && (
-                    <RenderErrorFallBack ErrorMessage={sliceError} />
-                )}
-
-                {(viewType === "Table" && historicalRateRecords?.length > 0) && (
-                    <PastRatesTable
-                        sliceError={sliceError}
-                        sliceStatus={sliceStatus}
-                        data={historicalRateRecords}
-                    />
-                )}
-
-                {(viewType === "Graph" && historicalRateRecords?.length > 0) && (
-                    <HistoricalGraph
-                        sliceError={sliceError}
-                        sliceStatus={sliceStatus}
-                        historicalRateRecords={historicalRateRecords}
-                    />
-                )}
+                    <TabScreen label="Graph">
+                        <>
+                            <DatePicker
+                                setStartDateString={setStartDateAsString}
+                                setEndDateString={setEndDateAsString}
+                            />
+                            <HistoricalGraph
+                                sliceError={sliceError}
+                                sliceStatus={sliceStatus}
+                                historicalRateRecords={historicalRateRecords}
+                            />
+                        </>
+                    </TabScreen>
+                </Tabs>
+            </TabsProvider>
 
 
-                <Portal>
-                    <Snackbar
-                        visible={snackBarVisible}
-                        onDismiss={()=>{
-                            console.log("Snack Bar Dismissed")
-                        }}
-                        action={{
-                            label: 'Dismiss',
-                            onPress: () => {
-                                setSnackBarMessage("");
-                                setSnackBarVisibility(false)
-                            },
-                        }}
-                    >
-                        {snackBarMessage}
-                    </Snackbar>
-                </Portal>
-            </ScrollView>
-            <ScrollToTopBtn scrollRef={scrollRef} visible={isScrollToTopVisible} />
+
+
+
+
+
+
+
+
         </>
 
 

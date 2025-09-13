@@ -19,9 +19,6 @@ interface CurrencyRateSearchProps {
     searchResult: object[];
     refreshing: boolean;
     handleRefresh : () => void;
-    snackBarVisible: boolean;
-    snackBarMessage: string;
-    onDismissSnackBar:  () => void;
 }
 
 export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
@@ -32,9 +29,6 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
                                                                    searchResult,
                                                                    refreshing,
                                                                    handleRefresh,
-                                                                   snackBarVisible,
-                                                                   snackBarMessage,
-                                                                   onDismissSnackBar
                                                                }) => {
 
 
@@ -116,17 +110,6 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
                             />
                         }
                     />
-                    <Portal>
-                        <Snackbar
-                            visible={snackBarVisible}
-                            action={{
-                                label: 'Dismiss',
-                                onPress: onDismissSnackBar,
-                            }}
-                        >
-                            {snackBarMessage}
-                        </Snackbar>
-                    </Portal>
                     <ScrollToTopBtn scrollRef={flashListRef} visible={isScrollToTopVisible} onPress={scrollToTop} />
                 </>
             )}

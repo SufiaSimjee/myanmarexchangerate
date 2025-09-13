@@ -1,39 +1,17 @@
 // @ts-nocheck
 import React from "react";
-import {ScrollView, StyleSheet} from "react-native";
-import {Appbar} from "react-native-paper";
 
-import {
-    TabsProvider,
-    Tabs,
-    TabScreen,
-} from 'react-native-paper-tabs';
 
 import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
 
-import {AppContext} from "@/app/_layout";
 export function LatestBankRateList({ latestCurrencyRatesViewModel }) {
     // @ts-ignore
-    const { netInfo } = React.useContext(AppContext);
-
     const [refreshing, setRefreshing] = React.useState<boolean>(false);
 
     const [searchQuery, setSearchQuery] = React.useState('');
     const [searchResult, setSearchResult] = React.useState();
 
 
-
-    const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
-    const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
-
-    const onDismissSnackBar = React.useCallback(() => {
-        try {
-            setSnackBarMessage("");
-            setSnackBarVisibility(false);
-        } catch (error) {
-            console.error("Error dismissing Snackbar:", error);
-        }
-    }, []);
 
 
 
@@ -82,45 +60,6 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel }) {
 
 
 
-    React.useEffect(() => {
-        try {
-            if (currencySliceStatus === "loading") {
-                const toastMessage = netInfo?.isInternetReachable
-                    ? `Fetching latest currency rates...`
-                    : `Please check your network connection!`;
-                setSnackBarMessage(toastMessage);
-                setSnackBarVisibility(true)
-            }
-
-            if(currencySliceStatus === "idle"){
-                setSnackBarMessage("");
-                setSnackBarVisibility(false)
-            }
-
-            if(currencySliceStatus === "failed"){
-                setSnackBarMessage("Failed to get latest currency rates!");
-                setSnackBarVisibility(true)
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    }, [currencySliceStatus]);
-
-    // Toast for errors
-    React.useEffect(() => {
-        try {
-            if (currencySliceError) {
-                setSnackBarMessage(currencySliceError)
-                setSnackBarVisibility(true);
-                console.log(currencySliceError)
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    }, [currencySliceError]);
-
-
-
     // Initial load
     React.useEffect(() => {
         try {
@@ -144,9 +83,6 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel }) {
                 searchResult={searchResult}
                 refreshing ={refreshing}
                 handleRefresh={refreshCurrencyRatesList}
-                snackBarVisible={snackBarVisible}
-                snackBarMessage={snackBarMessage}
-                onDismissSnackBar={onDismissSnackBar}
             />
         </>
     );

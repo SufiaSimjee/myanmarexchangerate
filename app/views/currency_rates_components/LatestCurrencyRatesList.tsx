@@ -11,11 +11,8 @@ import {
 
 import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
 
-import {AppContext} from "@/app/_layout";
 export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
     // @ts-ignore
-    const { netInfo } = React.useContext(AppContext);
-
     const [refreshing, setRefreshing] = React.useState<boolean>(false);
 
     const [searchQuery, setSearchQuery] = React.useState('');
@@ -83,43 +80,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
 
 
 
-    React.useEffect(() => {
-        try {
-            if (currencySliceStatus === "loading") {
-                const toastMessage = netInfo?.isInternetReachable
-                    ? `Fetching latest currency rates...`
-                    : `Please check your network connection!`;
-                setSnackBarMessage(toastMessage);
-                setSnackBarVisibility(true)
-            }
-
-            if(currencySliceStatus === "idle"){
-                setSnackBarMessage("");
-                setSnackBarVisibility(false)
-            }
-
-            if(currencySliceStatus === "failed"){
-                setSnackBarMessage("Failed to get latest currency rates!");
-                setSnackBarVisibility(true)
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    }, [currencySliceStatus]);
-
-    // Toast for errors
-    React.useEffect(() => {
-        try {
-            if (currencySliceError) {
-                setSnackBarMessage(currencySliceError)
-                setSnackBarVisibility(true);
-                console.log(currencySliceError)
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    }, [currencySliceError]);
-
 
 
     // Initial load
@@ -137,7 +97,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
     // @ts-ignore
     return (
         <>
-
             <CurrencyRateSearch
                 currencySliceStatus={currencySliceStatus}
                 currencySliceError={currencySliceError}
@@ -146,9 +105,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
                 searchResult={searchResult}
                 refreshing ={refreshing}
                 handleRefresh={refreshCurrencyRatesList}
-                snackBarVisible={snackBarVisible}
-                snackBarMessage={snackBarMessage}
-                onDismissSnackBar={onDismissSnackBar}
             />
         </>
     );
@@ -157,10 +113,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
 
 
 
-const styles = StyleSheet.create({
-    appBar: {
-        backgroundColor: '#2E6F40',
-    }
-});
+
 
 export default LatestCurrencyRatesList
