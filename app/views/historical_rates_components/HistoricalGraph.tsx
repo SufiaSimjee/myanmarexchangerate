@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import {reverseArray, reformatDateAsString} from "@/app/helpers/formatData";
-import {Dimensions, ScrollView, StyleSheet, View} from "react-native";
+import {Dimensions, ScrollView, StyleSheet, View, RefreshControl} from "react-native";
 import {LineChart} from "react-native-chart-kit";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 
 import { Menu, Button } from "react-native-paper";
+import {FlashList} from "@shopify/flash-list";
 
 
 
@@ -67,8 +68,34 @@ const BuySellMenu = ({selected,setSelected }) => {
 };
 
 // @ts-ignore
-export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError }) => {
+export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError, refreshing, handleRefresh }) => {
     const data = historicalRateRecords
+
+    const flashListRef = React.useRef<FlashList>(null);
+    const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
+
+    const handleScroll = React.useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+        try {
+            const offsetY = e.nativeEvent.contentOffset.y;
+            setScrollToTopVisibility(offsetY > 0); // Show the button when scrolled down
+        } catch (error) {
+            console.error("Error in handleScroll:", error);
+        }
+    }, []);
+
+    const scrollToTop = React.useCallback(() => {
+        try {
+            if (flashListRef.current) {
+                flashListRef.current.scrollToOffset({ offset: 0, animated: true });
+            } else {
+                console.error('FlashList ref is not set correctly!');
+            }
+        } catch (error) {
+            console.error('Error in scrollToTop:', error);
+        }
+    }, []);
+
+
 
     const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -194,53 +221,63 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
             )}
 
             {sliceStatus === 'idle' && (
-                <View style={{padding: 0}}>
+                <>
                     <View style={styles.legendContainer}>
                         <BuySellMenu selected={selected} setSelected={setSelected} />
                     </View>
 
-                    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} >
-                        <LineChart
-                            data={chartData}
-                            width={chartWidth}
-                            height={chartHeight}
-                            chartConfig={chartConfig}
-                            yLabelsOffset={8}
-                            xLabelsOffset={8}
-                            segments={segments}
-                            fromZero={segments < 4}
-                            formatYLabel={(yValue) => {
-                                try{
-                                    if(data){
-                                        const num = Number(yValue);
-                                        const currency = data?.[0]?.currencyCode ?? "";
+                    <ScrollView
+                        horizontal={false}
+                        refreshControl={
+                            <RefreshControl
+                                refreshing={refreshing}
+                                onRefresh={handleRefresh}
+                            />
+                        }
+                    >
+                        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} >
+                            <LineChart
+                                data={chartData}
+                                width={chartWidth}
+                                height={chartHeight}
+                                chartConfig={chartConfig}
+                                yLabelsOffset={8}
+                                xLabelsOffset={8}
+                                segments={segments}
+                                fromZero={segments < 4}
+                                formatYLabel={(yValue) => {
+                                    try{
+                                        if(data){
+                                            const num = Number(yValue);
+                                            const currency = data?.[0]?.currencyCode ?? "";
 
-                                        const integerCurrencies = ["USD", "SGD", "EUR", "GBP", "CNY", "MYR", "NZD", "TWD", "MOP", "CAD", "HKD", "AUD", "AED"];
+                                            const integerCurrencies = ["USD", "SGD", "EUR", "GBP", "CNY", "MYR", "NZD", "TWD", "MOP", "CAD", "HKD", "AUD", "AED"];
 
-                                        if (integerCurrencies.includes(currency)) {
-                                            return num.toFixed(0);
+                                            if (integerCurrencies.includes(currency)) {
+                                                return num.toFixed(0);
+                                            }
+
+                                            return num.toString();
                                         }
-
-                                        return num.toString();
+                                        return yValue;
+                                    } catch (error) {
+                                        console.error(error);
+                                        return yValue;
                                     }
-                                   return yValue;
-                                } catch (error) {
-                                    console.error(error);
-                                    return yValue;
-                                }
 
-                            }}
+                                }}
 
 
-                            style={{
-                                marginLeft: 10,
-                                marginRight: 10,
-                            }}
-                        />
+                                style={{
+                                    marginLeft: 10,
+                                    marginRight: 10,
+                                }}
+                            />
+                        </ScrollView>
                     </ScrollView>
 
 
-                </View>
+                </>
 
             )}
         </>
@@ -253,9 +290,10 @@ const styles = StyleSheet.create({
     legendContainer: {
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         margin: 0,
         padding: 0,
+        marginBottom: 10,
         backgroundColor: "transparent",
     },
     legendText: {

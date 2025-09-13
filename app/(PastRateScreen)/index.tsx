@@ -7,12 +7,13 @@ import {useHistoricalRatesViewModel} from "@/app/viewmodels/historicalRatesViewM
 
 export default function PastRateScreen() {
     const historicalRatesViewModel = useHistoricalRatesViewModel();
-    const {currencyCode} = useLocalSearchParams();
-
-    const code = typeof currencyCode === 'string' ? currencyCode : "";
+    const {currencyCode, uploader, source} = useLocalSearchParams();
 
 
     return (
-            <HistoricalRateDialog currency={code} historicalRatesViewModel={historicalRatesViewModel}/>
+            <HistoricalRateDialog currency={currencyCode as string}
+                                  uploader={uploader as string}
+                                  source={source as string}
+                                  historicalRatesViewModel={historicalRatesViewModel}/>
     )
 }

@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 import React from 'react';
-import {ScrollView, StyleSheet} from 'react-native';
+import {RefreshControl, ScrollView, StyleSheet} from 'react-native';
 
 import { DataTable, } from 'react-native-paper';
 import {FlashList} from "@shopify/flash-list";
@@ -11,6 +11,9 @@ import { fmtTime, reformatDateAsString} from '@/app/helpers/formatData';
 
 import {RenderLoadingFallBack} from '../../views/status/LoadingView'
 import {RenderErrorFallBack} from '../../views/status/ErrorView'
+
+
+import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
 
 
 
@@ -42,53 +45,88 @@ function RenderPastRate({ item }) {
 }
 
 
-export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatus, sliceError }) =>{
+export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatus, sliceError, refreshing, handleRefresh }) =>{
+
+    const flashListRef = React.useRef<FlashList>(null);
+    const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
+
+    const handleScroll = React.useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+        try {
+            const offsetY = e.nativeEvent.contentOffset.y;
+            setScrollToTopVisibility(offsetY > 0); // Show the button when scrolled down
+        } catch (error) {
+            console.error("Error in handleScroll:", error);
+        }
+    }, []);
+
+    const scrollToTop = React.useCallback(() => {
+        try {
+            if (flashListRef.current) {
+                flashListRef.current.scrollToOffset({ offset: 0, animated: true });
+            } else {
+                console.error('FlashList ref is not set correctly!');
+            }
+        } catch (error) {
+            console.error('Error in scrollToTop:', error);
+        }
+    }, []);
 
 
     // @ts-ignore
     return (
-        <ScrollView horizontal={true} contentContainerStyle={styles.tableView}>
+        <>
+            <ScrollView horizontal={true} contentContainerStyle={styles.tableView}>
 
-            {sliceStatus === 'loading' && (
-                <RenderLoadingFallBack/>
-            )}
+                {sliceStatus === 'loading' && (
+                    <RenderLoadingFallBack/>
+                )}
 
-            {sliceError && (
-                <RenderErrorFallBack ErrorMessage={sliceError} />
-            )}
+                {sliceError && (
+                    <RenderErrorFallBack ErrorMessage={sliceError} />
+                )}
 
-            {sliceStatus === 'idle' && (
-                <DataTable style={styles.dataTable}>
+                {sliceStatus === 'idle' && (
+                    <DataTable style={styles.dataTable}>
 
-                    <DataTable.Header style={styles.header}>
-                        <DataTable.Title textStyle={styles.uploadedDateHeader}>
-                            Uploaded Date
-                        </DataTable.Title>
-                        <DataTable.Title textStyle={styles.timeHeader}>
-                            Time
-                        </DataTable.Title>
-                        <DataTable.Title textStyle={styles.buySellHeader} numeric>
-                            Buy (MMK)
-                        </DataTable.Title>
-                        <DataTable.Title textStyle={styles.buySellHeader} numeric>
-                            Sell (MMK)
-                        </DataTable.Title>
-                    </DataTable.Header>
+                        <DataTable.Header style={styles.header}>
+                            <DataTable.Title textStyle={styles.uploadedDateHeader}>
+                                Uploaded Date
+                            </DataTable.Title>
+                            <DataTable.Title textStyle={styles.timeHeader}>
+                                Time
+                            </DataTable.Title>
+                            <DataTable.Title textStyle={styles.buySellHeader} numeric>
+                                Buy (MMK)
+                            </DataTable.Title>
+                            <DataTable.Title textStyle={styles.buySellHeader} numeric>
+                                Sell (MMK)
+                            </DataTable.Title>
+                        </DataTable.Header>
 
 
-                    <FlashList
-                        data={data}
-                        renderItem={RenderPastRate}
-                        keyExtractor={(item) => item._id}
-                        estimatedItemSize={50}
-                        scrollEnabled={true}
-                    />
+                        <FlashList
+                            data={data}
+                            renderItem={RenderPastRate}
+                            keyExtractor={(item) => item._id}
+                            estimatedItemSize={50}
+                            scrollEnabled={true}
+                            ref={flashListRef}
+                            onScroll={handleScroll}
+                            refreshControl={
+                                <RefreshControl
+                                    refreshing={refreshing}
+                                    onRefresh={handleRefresh}
+                                />
+                            }
+                        />
 
-                </DataTable>
-            )}
+                    </DataTable>
+                )}
 
-        </ScrollView>
+            </ScrollView>
+            <ScrollToTopBtn scrollRef={flashListRef} visible={isScrollToTopVisible} onPress={scrollToTop} />
 
+        </>
     )
 
 }

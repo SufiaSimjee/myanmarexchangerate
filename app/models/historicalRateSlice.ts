@@ -18,6 +18,9 @@ type HistoricalRateState = {
     totalCount: number;
     data: CurrencyRateResponseDTO[];
     error: string | null;
+    source: string;
+    uploader: string;
+
 };
 
 
@@ -29,6 +32,8 @@ const initialState: HistoricalRateState = {
     totalCount: 0,
     data: [],
     error: null,
+    source: '',
+    uploader: '',
 };
 
 // Async thunk to fetch historical currency rates
@@ -41,12 +46,32 @@ export const fetchHistoricalCurrencyRates = createAsyncThunk<
     async (query, thunkAPI) => {
         try {
             const currencyRateApi = new CurrencyRateApi();
+
+
             // @ts-ignore
             const currencyCode = await thunkAPI.getState().historicalRates.currencyCode;
             // @ts-ignore
             const startDate = await thunkAPI.getState().historicalRates.startDate;
             // @ts-ignore
             const endDate = await thunkAPI.getState().historicalRates.endDate;
+
+            // @ts-ignore
+            const source = await thunkAPI.getState().historicalRates.source;
+
+            // @ts-ignore
+            const uploader = await thunkAPI.getState().historicalRates.uploader;
+
+            if (source){
+                currencyRateApi.setSource(source);
+            } else {
+                return thunkAPI.rejectWithValue('Please Provide Source');
+            }
+
+            if (uploader){
+                currencyRateApi.setUploader(uploader);
+            } else {
+                return thunkAPI.rejectWithValue('Please Provide Uploader Username');
+            }
 
             let response;
 
@@ -98,6 +123,8 @@ const historicalRatesSlice = createSlice({
             state.totalCount = 0,
             state.status = 'idle';
             state.error = null;
+            state.source = '';   // Reset source
+            state.uploader = ''; // Reset uploader
         },
 
         setCurrencyCode: (state, action) => {
@@ -111,6 +138,15 @@ const historicalRatesSlice = createSlice({
 
         setEndDate: (state, action) => {
             state.endDate = action.payload;
+        },
+
+
+        setSource: (state, action) => {  // New action for source
+            state.source = action.payload;
+        },
+
+        setUploader: (state, action) => {  // New action for uploader
+            state.uploader = action.payload;
         }
     },
     extraReducers: (builder) => {
@@ -138,5 +174,5 @@ const historicalRatesSlice = createSlice({
     },
 });
 
-export const { resetHistoricalRates, setCurrencyCode, setStartDate, setEndDate } = historicalRatesSlice.actions;
+export const { resetHistoricalRates, setCurrencyCode, setStartDate, setEndDate, setSource, setUploader } = historicalRatesSlice.actions;
 export default historicalRatesSlice.reducer;

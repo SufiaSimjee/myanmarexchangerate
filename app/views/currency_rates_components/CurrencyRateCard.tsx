@@ -75,6 +75,9 @@ function renderRateChange(change?: string | number) {
     const iconName = isNegative ? 'arrow-down' : 'arrow-up';
     const iconColor = isNegative ? styles.negativeRateChange.color : styles.positiveRateChange.color;
 
+
+
+
     return (
         <View style={styles.changeContainer}>
             <MaterialCommunityIcons
@@ -98,6 +101,20 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     const data = currencyRate;
 
 
+
+    const handleNavigateToPastRates = React.useCallback(
+        (data: { currencyCode: string; source: string; uploadedBy: string }) => {
+            try {
+
+                router.push(
+                    `/(PastRateScreen)?currencyCode=${data.currencyCode}&source=${data.source}&uploader=${data.uploadedBy}`
+                );
+            } catch (error) {
+                console.error('Navigation failed:', error);
+            }
+        },
+        []
+    );
 
     const LeftContent = _ =>
         <Text variant={"displayMedium"}>
@@ -172,7 +189,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
             <Card.Actions>
                 <Button
                     mode="elevated"
-                    onPress={()=>router.push(`/(PastRateScreen)?currencyCode=${data.currencyCode}`)}
+                    onPress={() => handleNavigateToPastRates(data)}
                     buttonColor={styles.viewHistoryButton.buttonColor}
                     style={styles.viewHistoryButton}
                     textColor={styles.viewHistoryButton.textColor}

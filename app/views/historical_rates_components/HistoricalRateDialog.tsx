@@ -1,10 +1,11 @@
 // @ts-nocheck
 
-import React, {useState, useCallback, useEffect} from "react";
-import { Platform, StyleSheet, View} from "react-native";
+import React from "react";
+import {StyleSheet} from "react-native";
 
-import {Appbar, Button} from "react-native-paper";
-import { DatePickerModal } from "react-native-paper-dates";
+import {Appbar} from "react-native-paper";
+
+import {DatePicker} from "@/app/views/historical_rates_components/DatePicker";
 
 import {
     TabsProvider,
@@ -14,104 +15,28 @@ import {
 
 import { PastRatesTable } from "@/app/views/historical_rates_components/HistoricalRateList";
 
-import {
-    reformatDateAsString,
-    getOneMonthBeforeFromToday,
-    getTodayDate, fmtDate
-} from "@/app/helpers/formatData";
+
 
 import {router} from "expo-router";
 
 import { HistoricalGraph } from "./HistoricalGraph";
+import {setUploader} from "@/app/models/historicalRateSlice";
 
 
-
-interface DatePickerProps {
-    setStartDateString: (date: string) => void;
-    setEndDateString: (date: string) => void;
-}
 
 interface HistoricalRateDialogProps {
     currency: string;
+    uploader: string;
+    source: string;
     historicalRatesViewModel: any;
 }
 
 
 
-export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setEndDateString }) => {
-    const [range, setRange] = useState<{ startDate: Date; endDate: Date }>({
-        startDate: getOneMonthBeforeFromToday() as Date,
-        endDate: getTodayDate() as Date,
-    });
-    const [open, setOpen] = useState(false);
-
-    const onDismiss = useCallback(() => setOpen(false), []);
-
-    const onConfirm = useCallback(
-
-        ({ startDate, endDate }: { startDate?: Date; endDate?: Date }) => {
-            try{
-                setOpen(false);
-                if (startDate && endDate) {
-                    setRange({ startDate, endDate });
-                    setStartDateString(reformatDateAsString(startDate) as string);
-                    setEndDateString(reformatDateAsString(endDate) as string);
-                }
-            } catch (error: any){
-                console.log(error?.message)
-            }
-        },
-        [setStartDateString, setEndDateString]
-    );
-
-    useEffect(() => {
-        try{
-            setStartDateString(reformatDateAsString(range.startDate) as string);
-            setEndDateString(reformatDateAsString(range.endDate) as string);
-        } catch (error: any) {
-            console.log(error.message)
-        }
-    }, []);
-
-    // @ts-ignore
-    return (
-
-
-        <View style={styles.datePickerContainer}>
-            <Button
-                mode="contained-tonal"
-                onPress={() => setOpen(true)}
-                buttonColor="#2E6F40"
-                textColor="white"
-                icon="calendar"
-                style={styles.datePickerButton}
-            >
-                {fmtDate(range.startDate)} - {fmtDate(range.endDate)}
-            </Button>
-
-            <DatePickerModal
-                locale="en-GB"
-                mode="range"
-                visible={open}
-                onDismiss={onDismiss}
-                saveLabel={"Select Date"}
-                startDate={range.startDate}
-                endDate={range.endDate}
-                onConfirm={onConfirm}
-                validRange={{
-                    startDate: new Date(2025, 7, 27),
-                    endDate: new Date(),
-                    disabledDates: undefined,
-                }}
-
-            />
-        </View>
-    );
-};
 
 
 
-export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({currency, historicalRatesViewModel}) => {
+export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({currency, source, uploader, historicalRatesViewModel}) => {
     const {
         sliceStatus,
         sliceError,
@@ -120,6 +45,8 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
         setStartDateAsString,
         setEndDateAsString,
         historicalRateRecords,
+        setUploaderAsString,
+        setSourceAsString,
         refreshHistoricalRateRecords,
         resetHistoricalRatesViewModel
     } = historicalRatesViewModel;
@@ -127,11 +54,15 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
     // @ts-ignore
     const [refreshing, setRefreshing] = React.useState<boolean>(false);
 
+    const [viewType, setViewType] = React.useState<number>(0);
+
 
     const retrieveHistoricalRateRecords= React.useCallback(()=>{
         if (currency && startDateString && endDateString) {
             setRefreshing(true);
             resetHistoricalRatesViewModel();
+            setSourceAsString(source);
+            setUploaderAsString(uploader);
             refreshHistoricalRateRecords(currency, startDateString, endDateString, 0, 100);
             setRefreshing(false);
         }
@@ -156,62 +87,43 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
         } catch (error) {
             console.error(error);
         }
-    }, [currency, startDateString, endDateString]);
+    }, [currency, startDateString, endDateString, uploader, source]);
 
 
     return (
         <>
-                <Appbar.Header mode="small" style={styles.appBar}>
-                    <Appbar.BackAction color="white" size={28} onPress={()=> router.dismiss()}/>
-                    <Appbar.Content title={currency} color="white" />
-                </Appbar.Header>
+            <Appbar.Header mode="small" style={styles.appBar}>
+                <Appbar.BackAction color="white" size={28} onPress={()=> router.dismiss()}/>
+                <Appbar.Content title={currency} color="white" />
 
-            <TabsProvider
-                defaultIndex={0}
-            >
-                <Tabs
-                    disableSwipe={false}
-                >
-                    <TabScreen label="Table">
-                        <>
-                            <DatePicker
-                                setStartDateString={setStartDateAsString}
-                                setEndDateString={setEndDateAsString}
-                            />
-                            <PastRatesTable
-                                sliceError={sliceError}
-                                sliceStatus={sliceStatus}
-                                data={historicalRateRecords}
-                            />
-                        </>
+                <Appbar.Action icon={"chart-line"} color="white" size={28} onPress={()=> setViewType(1)}/>
+            </Appbar.Header>
 
-                    </TabScreen>
+            <DatePicker
+                setStartDateString={setStartDateAsString}
+                setEndDateString={setEndDateAsString}
+            />
 
-                    <TabScreen label="Graph">
-                        <>
-                            <DatePicker
-                                setStartDateString={setStartDateAsString}
-                                setEndDateString={setEndDateAsString}
-                            />
-                            <HistoricalGraph
-                                sliceError={sliceError}
-                                sliceStatus={sliceStatus}
-                                historicalRateRecords={historicalRateRecords}
-                            />
-                        </>
-                    </TabScreen>
-                </Tabs>
-            </TabsProvider>
+            {viewType === 0 && (
+                <PastRatesTable
+                    sliceError={sliceError}
+                    sliceStatus={sliceStatus}
+                    data={historicalRateRecords}
+                    refreshing={refreshing}
+                    handleRefresh={retrieveHistoricalRateRecords}
+                />
+            )}
 
+            {viewType === 1 && (
+                <HistoricalGraph
+                    sliceError={sliceError}
+                    sliceStatus={sliceStatus}
+                    historicalRateRecords={historicalRateRecords}
+                    refreshing={refreshing}
+                    handleRefresh={retrieveHistoricalRateRecords}
 
-
-
-
-
-
-
-
-
+                />
+            )}
         </>
 
 
@@ -221,61 +133,5 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 const styles = StyleSheet.create({
     appBar: {
         backgroundColor: "#2E6F40",
-    },
-
-    datePickerContainer: {
-        justifyContent: "center",
-        alignItems: "center",
-        marginLeft: 10,
-        marginTop: 6,
-        marginBottom: 0,
-        paddingBottom: 0
-    },
-    datePickerButton: {
-        borderRadius: 4,
-    },
-
-    // @ts-ignore
-    viewSelectionContainer: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'center',
-        ...Platform.select({
-            web: {
-                marginTop: '2vh',
-                minWidth: '20vw',
-                paddingLeft: '2vw',
-                paddingRight: '2vw',
-            },
-            android: {
-                marginTop: 12,
-                minWidth: 100,
-                paddingLeft: 10,
-                paddingRight: 10,
-            },
-        })
-
-
-    },
-
-    selectedButton: {
-        backgroundColor: '#147D6A',
-    },
-
-    unSelectedButton: {
-        color: 'white',
-    },
-
-    viewSelection: {
-        alignContent: 'center',
-        ...Platform.select({
-            web: {
-                minWidth: '100%',
-            },
-            android: {
-                minWidth: 100,
-            },
-        }),
-    },
+    }
 });

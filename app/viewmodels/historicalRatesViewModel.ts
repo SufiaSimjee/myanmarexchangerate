@@ -4,7 +4,7 @@ import {
     resetHistoricalRates,
     setCurrencyCode,
     setStartDate,
-    setEndDate,
+    setEndDate, setSource, setUploader,
 } from '@/app/models/historicalRateSlice';
 
 export const useHistoricalRatesViewModel = () => {
@@ -70,6 +70,27 @@ export const useHistoricalRatesViewModel = () => {
         }
     }
 
+    const setSourceAsString = (source: string): string | null => {
+        try {
+            historicalRatesDispatch(setSource(source));
+            return source;
+        } catch (error) {
+            console.error('Failed to set source', error);
+            return null;
+        }
+    };
+
+    const setUploaderAsString = (uploader: string): string | null => {
+        try {
+            historicalRatesDispatch(setUploader(uploader));
+            return uploader;
+        } catch (error) {
+            console.error('Failed to set uploader', error);
+            return null;
+        }
+    };
+
+
     const refreshHistoricalRateRecords = (currencyCode: string, startDate: string, endDate: string, skip: string, limit: string) => {
         try {
             const query = {
@@ -100,6 +121,8 @@ export const useHistoricalRatesViewModel = () => {
         selectCurrency,
         setStartDateAsString,
         setEndDateAsString,
+        setUploaderAsString,
+        setSourceAsString,
         historicalRatesDispatch,
         refreshHistoricalRateRecords,
         resetHistoricalRatesViewModel,
