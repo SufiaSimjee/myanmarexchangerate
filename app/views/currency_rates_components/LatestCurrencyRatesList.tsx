@@ -1,13 +1,17 @@
 // @ts-nocheck
 import React from "react";
-import {ScrollView, StyleSheet, View, Platform, RefreshControl} from "react-native";
-import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
-import {Appbar, SegmentedButtons, Snackbar, Portal, Searchbar} from "react-native-paper";
-import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
-import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
-import {FlashList} from "@shopify/flash-list";
+import {ScrollView, StyleSheet} from "react-native";
+import {Appbar} from "react-native-paper";
+
+import {
+    TabsProvider,
+    Tabs,
+    TabScreen,
+} from 'react-native-paper-tabs';
+
+import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
+
 import {AppContext} from "@/app/_layout";
-import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
 export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploaderListViewModel }) {
     // @ts-ignore
     const { netInfo } = React.useContext(AppContext);
@@ -22,13 +26,16 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
     const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
     const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
 
-    const scrollRef = React.useRef<ScrollView>(null);
-    const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
+    const onDismissSnackBar = React.useCallback(() => {
+        try {
+            setSnackBarMessage("");
+            setSnackBarVisibility(false);
+        } catch (error) {
+            console.error("Error dismissing Snackbar:", error);
+        }
+    }, []);
 
-    const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-        const offsetY = e.nativeEvent.contentOffset.y;
-        setScrollToTopVisibility(offsetY > 0);
-    };
+
 
     const {
         sliceStatus: currencySliceStatus,
@@ -36,7 +43,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
         latestCurrencyRateRecords,
         refreshCurrencyRateRecords,
         resetLatestCurrencyRateViewModel,
-        latestCurrencyRateDispatch,
     } = latestCurrencyRatesViewModel;
 
     // Refresh function
@@ -51,14 +57,31 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
         }
     }, []);
 
-    const setSelectedSource = (source: string) => {
+    const setSelectedSource = React.useCallback((source: string) => {
         try {
             uploaderListViewModel.setDefaultSource(source);
             refreshCurrencyRatesList();
         } catch (error) {
             console.error("Failed to set selected source:", error);
         }
+    }, []);
+
+    const handleChangeIndex = (tabIndex: number) => {
+        try {
+            if (tabIndex === 0) {
+                setSelectedSource("Myanmar Market Price");
+            } else if (tabIndex === 1) {
+                setSelectedSource("KBZ Bank");
+            } else if (tabIndex === 2) {
+                setSelectedSource("Central Bank of Myanmar");
+            } else {
+                throw new Error("Invalid tab index");
+            }
+        } catch (error) {
+            console.error("Error in handleChangeIndex:", error);
+        }
     };
+
 
     const filteredResults = React.useMemo(() => {
         try {
@@ -79,9 +102,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
     React.useEffect(() => {
         setSearchResult(filteredResults);
     }, [filteredResults]);
-
-
-
 
 
 
@@ -134,114 +154,72 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
         }
     }, []);
 
-    // @ts-ignore
-    function RenderCurrencyRateCard({ item }) {
-        return (
-            <>
-                <CurrencyRateCard key={item?._id} currencyRate={item} />
-            </>
-        );
-    }
+
 
 
     // @ts-ignore
     return (
         <>
-            <ScrollView
-                refreshControl={
-                    <RefreshControl refreshing={refreshing} onRefresh={refreshCurrencyRatesList} />
-                }
-                ref={scrollRef}
-                onScroll={handleScroll}
+            <Appbar.Header mode="small" style={styles.appBar}>
+                <Appbar.Content title="Latest Rates" color="white" />
+                <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
+            </Appbar.Header>
+            <TabsProvider
+                defaultIndex={0}
+                onChangeIndex={handleChangeIndex}
             >
-                <Appbar.Header mode="small" style={styles.appBar}>
-                    <Appbar.Content title="Latest Rates" color="white" />
-                    <Appbar.Action icon="refresh" onPress={refreshCurrencyRatesList} color="white" size={28} />
-                </Appbar.Header>
-
-                <View style={styles.sourceSelectionView}>
-                    <SegmentedButtons
-                        style={styles.sourceSelection}
-                        value={uploaderListViewModel.defaultSource}
-                        onValueChange={setSelectedSource}
-                        buttons={[
-                            {
-                                value: 'Myanmar Market Price',
-                                label: 'Market',
-                                checkedColor: "white",
-                                style: uploaderListViewModel.defaultSource === 'Myanmar Market Price' ? styles.selectedButton : {}
-                            },
-                            {
-                                value: 'KBZ Bank',
-                                label: 'Bank',
-                                checkedColor: "white",
-                                style: uploaderListViewModel.defaultSource === 'KBZ Bank' ? styles.selectedButton : {}
-
-                            },
-                            {
-                                value: 'Central Bank of Myanmar',
-                                label: 'CBM',
-                                checkedColor: "white",
-                                style: uploaderListViewModel.defaultSource === 'Central Bank of Myanmar' ? styles.selectedButton : {}
-
-                            }
-                        ]}
-                    />
-                </View>
-
-                {(currencySliceStatus === "idle" && (currencySliceError === undefined || currencySliceError === null)) && (
-                    <View style={styles.searchContainer}>
-                        <Searchbar
-                            iconColor="green"
-                            style={styles.searchBar}
-                            placeholder="Search"
-                            onChangeText={setSearchQuery}
-                            value={searchQuery}
-
+                <Tabs
+                    disableSwipe={false}
+                >
+                    <TabScreen label="Market">
+                        <CurrencyRateSearch
+                            currencySliceStatus={currencySliceStatus}
+                            currencySliceError={currencySliceError}
+                            searchQuery={searchQuery}
+                            setSearchQuery={setSearchQuery}
+                            searchResult={searchResult}
+                            refreshing ={refreshing}
+                            handleRefresh={refreshCurrencyRatesList}
+                            snackBarVisible={snackBarVisible}
+                            snackBarMessage={snackBarMessage}
+                            onDismissSnackBar={onDismissSnackBar}
                         />
-                    </View>
-                )}
+                    </TabScreen>
+
+                    <TabScreen label="KBZ Bank">
+                        <CurrencyRateSearch
+                            currencySliceStatus={currencySliceStatus}
+                            currencySliceError={currencySliceError}
+                            searchQuery={searchQuery}
+                            setSearchQuery={setSearchQuery}
+                            searchResult={searchResult}
+                            refreshing ={refreshing}
+                            handleRefresh={refreshCurrencyRatesList}
+                            snackBarVisible={snackBarVisible}
+                            snackBarMessage={snackBarMessage}
+                            onDismissSnackBar={onDismissSnackBar}
+                        />
+                    </TabScreen>
+
+                    <TabScreen label="CBM">
+                        <CurrencyRateSearch
+                            currencySliceStatus={currencySliceStatus}
+                            currencySliceError={currencySliceError}
+                            searchQuery={searchQuery}
+                            setSearchQuery={setSearchQuery}
+                            searchResult={searchResult}
+                            refreshing ={refreshing}
+                            handleRefresh={refreshCurrencyRatesList}
+                            snackBarVisible={snackBarVisible}
+                            snackBarMessage={snackBarMessage}
+                            onDismissSnackBar={onDismissSnackBar}
+                        />
+                    </TabScreen>
 
 
+                </Tabs>
 
-
-                {currencySliceStatus === "loading" && <RenderLoadingFallBack />}
-
-                {currencySliceError && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
-
-                {(searchResult?.length === 0 && currencySliceStatus === "idle") && (
-                    <RenderErrorFallBack ErrorMessage={"No results found! Please try another currency code or name."} />
-                )}
-
-                {(currencySliceStatus === "idle" && searchResult?.length > 0) && (
-                    <FlashList
-                        keyExtractor={(item) => item?._id}
-                        data={searchResult}
-                        estimatedItemSize={100}
-                        renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
-                        scrollEnabled={true}
-                    />
-                )}
-
-                <Portal>
-                    <Snackbar
-                        visible={snackBarVisible}
-                        onDismiss={()=>{
-                            console.log("Snack Bar Dismissed")
-                        }}
-                        action={{
-                            label: 'Dismiss',
-                            onPress: () => {
-                                setSnackBarMessage("");
-                                setSnackBarVisibility(false)
-                            },
-                        }}
-                    >
-                        {snackBarMessage}
-                    </Snackbar>
-                </Portal>
-            </ScrollView>
-            <ScrollToTopBtn scrollRef={scrollRef} visible={isScrollToTopVisible} />
+            </TabsProvider>
         </>
     );
 
@@ -252,64 +230,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, uploader
 const styles = StyleSheet.create({
     appBar: {
         backgroundColor: '#2E6F40',
-    },
-
-    searchContainer:{
-        width: '100%',
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingLeft: 8,
-        paddingRight: 8,
-    },
-
-    searchBar:{
-        width: '100%',
-        marginTop: 12,
-        marginBottom: 3,
-    },
-
-    sourceSelectionView: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'center',
-        ...Platform.select({
-            web: {
-                marginTop: '2vh',
-                minWidth: '20vw',
-                paddingLeft: '2vw',
-                paddingRight: '2vw',
-            },
-            android: {
-                marginTop: 12,
-                minWidth: 100,
-                paddingLeft: 10,
-                paddingRight: 10,
-            },
-        }),
-    },
-
-    sourceSelection: {
-        alignContent: 'center',
-        ...Platform.select({
-            web: {
-                minWidth: '100%',
-            },
-            android: {
-                minWidth: 100,
-            },
-        }),
-    },
-
-    selectedButton: {
-        backgroundColor: '#147D6A',
-    },
-
-    unSelectedButton: {
-        color: 'white',
-    },
+    }
 });
 
 export default LatestCurrencyRatesList

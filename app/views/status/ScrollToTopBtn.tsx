@@ -2,8 +2,8 @@ import React from 'react';
 import { IconButton } from 'react-native-paper';
 
 // @ts-ignore
-export function ScrollToTopBtn({ scrollRef, visible = true }) {
-    const scrollToTop = () => {
+export function ScrollToTopBtn({ scrollRef, visible = true, onPress = null }: ScrollView) {
+    const scrollToTop = onPress ? onPress : () => {
         scrollRef.current?.scrollTo({ y: 0 });
     };
 

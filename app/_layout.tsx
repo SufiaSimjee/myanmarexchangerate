@@ -6,7 +6,8 @@ import { Provider as PaperProvider, MD3LightTheme as DefaultTheme, } from 'react
 import React from "react";
 import {NetInfoState, useNetInfo} from "@react-native-community/netinfo";
 import {AppRegistry, Platform} from "react-native";
-import * as Device from 'expo-device';
+
+
 
 import Head from "expo-router/head";
 
@@ -31,6 +32,7 @@ const AppProvider = ({ children }) => {
     const contextValue = React.useMemo(() => ({
         netInfo,
     }), [netInfo]);
+
 
     return (
         <AppContext.Provider value={contextValue}>
@@ -67,6 +69,7 @@ export default function RootLayout() {
             console.error("Error in useEffect:", error);
         }
     }, []);
+
 
 
     return (

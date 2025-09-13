@@ -57,7 +57,7 @@
         }
       ],
       "react-native-background-fetch",
-
+      "expo-localization"
     ],
     "extra": {
       "router": {},

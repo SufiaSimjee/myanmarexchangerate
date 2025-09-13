@@ -112,6 +112,17 @@ export class CurrencyRateApi {
             this.createApiClient();
             return this.defaultSource;
         } catch (error: any){
+            console.log("Failed to set default source: ", error.message);
+            return null;
+        }
+    }
+
+    public setSource(source: string): string | null {
+        try{
+            this.defaultSource = source;
+            this.createApiClient();
+            return this.defaultSource;
+        } catch (error: any){
             console.log("Failed to set source: ", error.message);
             return null;
         }
@@ -129,6 +140,19 @@ export class CurrencyRateApi {
         }
 
     }
+
+    public setUploader(uploader: string): string | null {
+        try{
+            this.defaultUploader = uploader;
+            this.createApiClient();
+            return this.defaultUploader;
+        } catch (error: any){
+            console.log("Failed to set Uploader: ", error.message);
+            return null;
+        }
+
+    }
+
 
     private async retrieveCache<T>(requestURL: string): Promise<T | null> {
         try {

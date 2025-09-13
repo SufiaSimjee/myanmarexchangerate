@@ -14,8 +14,8 @@ export const performBackgroundSync = async () => {
         console.log('Background sync started!');
 
         const currencyApi = new CurrencyRateApi();
-        currencyApi.setDefaultSource("Myanmar Market Price");
-        currencyApi.setDefaultUploader("admin123");
+        currencyApi.setSource("Myanmar Market Price");
+        currencyApi.setUploader("admin123");
 
         const response = await currencyApi.getLatestCurrencyRates();
 
