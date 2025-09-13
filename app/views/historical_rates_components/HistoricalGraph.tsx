@@ -1,14 +1,13 @@
 // @ts-nocheck
 
 import React, { useState } from "react";
-import {reverseArray, reformatDateAsString} from "@/app/helpers/formatData";
+import { reformatDateAsString, pickSixElement} from "@/app/helpers/formatData";
 import {Dimensions, ScrollView, StyleSheet, View, RefreshControl} from "react-native";
 import {LineChart} from "react-native-chart-kit";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 
 import { Menu, Button } from "react-native-paper";
-import {FlashList} from "@shopify/flash-list";
 
 
 
@@ -71,31 +70,6 @@ const BuySellMenu = ({selected,setSelected }) => {
 export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError, refreshing, handleRefresh }) => {
     const data = historicalRateRecords
 
-    const flashListRef = React.useRef<FlashList>(null);
-    const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
-
-    const handleScroll = React.useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
-        try {
-            const offsetY = e.nativeEvent.contentOffset.y;
-            setScrollToTopVisibility(offsetY > 0); // Show the button when scrolled down
-        } catch (error) {
-            console.error("Error in handleScroll:", error);
-        }
-    }, []);
-
-    const scrollToTop = React.useCallback(() => {
-        try {
-            if (flashListRef.current) {
-                flashListRef.current.scrollToOffset({ offset: 0, animated: true });
-            } else {
-                console.error('FlashList ref is not set correctly!');
-            }
-        } catch (error) {
-            console.error('Error in scrollToTop:', error);
-        }
-    }, []);
-
-
 
     const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -104,7 +78,7 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
     const tableData = React.useMemo(() => {
         try{
             if (sliceStatus === "idle") {
-                return data ? reverseArray(data) : [];
+                return data ? pickSixElement(data as object[], true) : [];
             } else {
                 return [];
             }
@@ -112,7 +86,7 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
             console.error(error.message);
             return [];
         }
-    }, [data, sliceStatus, sliceError]);
+    }, [data, sliceStatus]);
 
 
 
@@ -141,7 +115,7 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
 
 
 
-    }, [tableData, selected]);
+    }, [data, selected]);
 
 
     const chartConfig = {

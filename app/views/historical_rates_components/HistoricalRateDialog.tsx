@@ -7,11 +7,6 @@ import {Appbar} from "react-native-paper";
 
 import {DatePicker} from "@/app/views/historical_rates_components/DatePicker";
 
-import {
-    TabsProvider,
-    Tabs,
-    TabScreen,
-} from 'react-native-paper-tabs';
 
 import { PastRatesTable } from "@/app/views/historical_rates_components/HistoricalRateList";
 
@@ -20,7 +15,6 @@ import { PastRatesTable } from "@/app/views/historical_rates_components/Historic
 import {router} from "expo-router";
 
 import { HistoricalGraph } from "./HistoricalGraph";
-import {setUploader} from "@/app/models/historicalRateSlice";
 
 
 
@@ -87,7 +81,21 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
         } catch (error) {
             console.error(error);
         }
-    }, [currency, startDateString, endDateString, uploader, source]);
+    }, [currency, startDateString, endDateString, uploader, source, retrieveHistoricalRateRecords]);
+
+
+    const changeViewType = React.useCallback(()=>{
+        try {
+            if(viewType === 0){
+                setViewType(1);
+            }
+            if (viewType === 1) {
+                setViewType(0);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }, [viewType]);
 
 
     return (
@@ -96,7 +104,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                 <Appbar.BackAction color="white" size={28} onPress={()=> router.dismiss()}/>
                 <Appbar.Content title={currency} color="white" />
 
-                <Appbar.Action icon={"chart-line"} color="white" size={28} onPress={()=> setViewType(1)}/>
+                <Appbar.Action icon={viewType === 0 ? "chart-line" : "table" } color="white" size={28} onPress={()=> changeViewType()}/>
             </Appbar.Header>
 
             <DatePicker

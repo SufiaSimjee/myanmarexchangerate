@@ -1,13 +1,6 @@
 // @ts-nocheck
 import React from "react";
-import {ScrollView, StyleSheet} from "react-native";
-import {Appbar} from "react-native-paper";
 
-import {
-    TabsProvider,
-    Tabs,
-    TabScreen,
-} from 'react-native-paper-tabs';
 
 import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
 
@@ -19,18 +12,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
     const [searchResult, setSearchResult] = React.useState();
 
 
-
-    const [snackBarVisible, setSnackBarVisibility] = React.useState<boolean>(false);
-    const [snackBarMessage, setSnackBarMessage] = React.useState<string>("");
-
-    const onDismissSnackBar = React.useCallback(() => {
-        try {
-            setSnackBarMessage("");
-            setSnackBarVisibility(false);
-        } catch (error) {
-            console.error("Error dismissing Snackbar:", error);
-        }
-    }, []);
 
 
     const {
@@ -74,9 +55,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel }) {
         }
     }, [searchQuery, latestCurrencyRateRecords]);
 
-    React.useEffect(() => {
-        setSearchResult(filteredResults);
-    }, [filteredResults]);
 
 
 

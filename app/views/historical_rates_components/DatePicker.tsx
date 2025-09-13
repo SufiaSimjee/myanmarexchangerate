@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useState} from "react";
 import {fmtDate, getOneMonthBeforeFromToday, getTodayDate, reformatDateAsString} from "@/app/helpers/formatData";
-import {Platform, StyleSheet, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {Button} from "react-native-paper";
 import {DatePickerModal} from "react-native-paper-dates";
 
@@ -42,7 +42,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
         } catch (error: any) {
             console.log(error.message)
         }
-    }, []);
+    }, [range.startDate, range.endDate, setEndDateString, setStartDateString]);
 
     // @ts-ignore
     return (

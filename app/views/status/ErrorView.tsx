@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 import {Dimensions, StyleSheet, View} from "react-native";
-import {Icon, MD3Colors, Text} from "react-native-paper";
+import {Icon, Text} from "react-native-paper";
 import React from "react";
 
 // @ts-ignore

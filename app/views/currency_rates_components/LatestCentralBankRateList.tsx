@@ -30,7 +30,7 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
         } catch (error) {
             console.error(error);
         }
-    }, []);
+    }, [refreshCurrencyRateRecords]);
 
 
 

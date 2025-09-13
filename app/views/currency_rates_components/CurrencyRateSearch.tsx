@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { View, StyleSheet, RefreshControl } from 'react-native';
-import { Searchbar, Snackbar, Portal } from 'react-native-paper';
+import { Searchbar} from 'react-native-paper';
 import { FlashList } from '@shopify/flash-list';
 
 import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
