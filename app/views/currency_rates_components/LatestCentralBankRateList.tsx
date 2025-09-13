@@ -12,6 +12,9 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
     const [searchResult, setSearchResult] = React.useState();
 
 
+
+
+
     const {
         sliceStatus: currencySliceStatus,
         sliceError: currencySliceError,
@@ -35,7 +38,6 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
 
 
 
-
     const filteredResults = React.useMemo(() => {
         try {
             if (searchQuery === "") {
@@ -53,11 +55,20 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
     }, [searchQuery, latestCurrencyRateRecords]);
 
 
-
+    // Initial load
+    React.useEffect(() => {
+        try {
+            refreshCurrencyRatesList();
+        } catch (error) {
+            console.error(error);
+        }
+    }, []);
 
     React.useEffect(() => {
         setSearchResult(filteredResults);
     }, [latestCurrencyRateRecords, searchQuery]);
+
+
 
     // @ts-ignore
     return (
