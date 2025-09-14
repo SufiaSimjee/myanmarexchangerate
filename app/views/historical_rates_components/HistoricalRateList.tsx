@@ -78,7 +78,7 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
                     <RenderLoadingFallBack/>
                 )}
 
-                {sliceError && (
+                {(sliceError !== null && sliceError !== "" && sliceError !== undefined) && (
                     <RenderErrorFallBack ErrorMessage={sliceError} />
                 )}
 

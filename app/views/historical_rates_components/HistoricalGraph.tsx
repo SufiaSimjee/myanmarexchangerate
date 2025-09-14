@@ -189,7 +189,7 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
                 <RenderLoadingFallBack/>
             )}
 
-            {sliceError && (
+            {(sliceError !== null && sliceError !== "" && sliceError !== undefined) && (
                 <RenderErrorFallBack ErrorMessage={sliceError} />
             )}
 
