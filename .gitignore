@@ -82,3 +82,5 @@ expo-env.d.ts
 # Local Netlify folder
 .netlify
 .vercel
+android/
+android/
