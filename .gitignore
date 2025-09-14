@@ -13,6 +13,7 @@ yarn.lock
 # Metro
 .cache/
 
+*.apk
 
 # Android
 /android/.gradle/
@@ -25,6 +26,8 @@ yarn.lock
 /android/.cxx/
 /android/app/debug/
 /android/app/release/
+
+/ios
 
 # iOS
 /ios/build/
@@ -74,3 +77,4 @@ expo-env.d.ts
 # Local Netlify folder
 .netlify
 .vercel
+

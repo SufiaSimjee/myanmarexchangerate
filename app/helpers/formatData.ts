@@ -16,7 +16,6 @@ export const fmtDate = (d: string | Date) => {
 };
 
 
-
 export const fmtDateTime = (d: string | Date) => {
     try{
         return new Date(d).toLocaleDateString("en-GB", { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',  hour12: true, timeZone: 'Asia/Yangon' })

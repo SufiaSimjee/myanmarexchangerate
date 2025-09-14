@@ -132,7 +132,6 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
             fontSize: 20,
         },
 
-
     };
 
 

@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import {router, Stack} from 'expo-router';
 import {StatusBar} from "expo-status-bar";
 import { Provider } from 'react-redux';
 import { store } from './store';
@@ -96,7 +96,6 @@ export default function RootLayout() {
                     <meta property="og:url" content="https://poutzay.netlify.app/"/>
                     <meta property="og:site_name" content="Pout Zay"/>
 
-                    <link rel="icon" href="/favicon.ico"/>
 
                     <meta name="mobile-web-app-capable" content="yes"/>
                     <meta name="mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -118,8 +117,9 @@ export default function RootLayout() {
                                     headerShown: false,
                                 }}
                             >
-                                <Stack.Screen name="(HomeScreen)"  options={{ headerShown: false }} />
+                                <Stack.Screen name="index" options={{ headerShown: false }}/>
                                 <Stack.Screen name="(PastRateScreen)"  options={{ headerShown: false }} />
+                                <Stack.Screen name="(AboutScreen)"  options={{ headerShown: false }} />
 
 
                             </Stack>

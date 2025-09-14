@@ -25,5 +25,4 @@ export function ScrollToTopBtn({ scrollRef, visible = true, onPress = null }: Sc
         />
     );
 }
-
 export default ScrollToTopBtn;

@@ -100,8 +100,6 @@ function renderRateChange(change?: string | number) {
 export default function CurrencyRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
     const data = currencyRate;
 
-
-
     const handleNavigateToPastRates = React.useCallback(
         (data: { currencyCode: string; source: string; uploadedBy: string }) => {
             try {

@@ -93,5 +93,4 @@ const styles = StyleSheet.create({
     datePickerButton: {
         borderRadius: 4,
     },
-
 });

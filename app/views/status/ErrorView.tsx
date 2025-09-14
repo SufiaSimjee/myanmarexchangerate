@@ -16,6 +16,7 @@ export function RenderErrorFallBack({ErrorMessage}){
 }
 
 const styles = StyleSheet.create({
+
     errorContainer: {
         flex: 1,
         alignItems: "center",
@@ -24,4 +25,5 @@ const styles = StyleSheet.create({
         minWidth: Dimensions.get('window').width,
         minHeight: Dimensions.get('window').height,
     }
+
 });

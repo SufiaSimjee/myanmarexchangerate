@@ -14,6 +14,7 @@ export default function PastRateScreen() {
             <HistoricalRateDialog currency={currencyCode as string}
                                   uploader={uploader as string}
                                   source={source as string}
-                                  historicalRatesViewModel={historicalRatesViewModel}/>
+                                  historicalRatesViewModel={historicalRatesViewModel}
+            />
     )
 }
