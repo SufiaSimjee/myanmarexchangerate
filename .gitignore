@@ -13,6 +13,10 @@ yarn.lock
 # Metro
 .cache/
 
+./ios
+
+
+
 
 # Android
 /android/.gradle/
@@ -48,6 +52,7 @@ yarn.lock
 # VSCode / JetBrains
 .vscode/
 /.idea/
+./vercel.json
 
 # Environment & Misc
 .env

@@ -33,6 +33,7 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
 
     const flashListRef = React.useRef<FlashList>(null);
+
     const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
 
 
