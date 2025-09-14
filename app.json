@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "poutzay",
+    "name": "Pout Zay",
     "experiments": {
       "typedRoutes": true
     },
-    "slug": "poutzay",
+    "slug": "Pout Zay",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -51,7 +51,7 @@
       [
         "expo-notifications",
         {
-          "icon": "./local/assets/notification_icon.png",
+          "icon": "./assets/notification_icon.png",
           "color": "#ffffff",
           "defaultChannel": "default",
           "enableBackgroundRemoteNotifications": true

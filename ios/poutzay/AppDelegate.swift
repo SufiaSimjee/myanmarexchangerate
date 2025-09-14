@@ -1,6 +1,9 @@
 import Expo
 import React
 import ReactAppDependencyProvider
+// @generated begin react-native-background-fetch-import - expo prebuild (DO NOT MODIFY) sync-155f1bdadb9170a23dc76767c76a372a649e0f4d
+import TSBackgroundFetch
+// @generated end react-native-background-fetch-import
 
 @UIApplicationMain
 public class AppDelegate: ExpoAppDelegate {
@@ -28,6 +31,9 @@ public class AppDelegate: ExpoAppDelegate {
       in: window,
       launchOptions: launchOptions)
 #endif
+// @generated begin react-native-background-fetch-didFinishLaunching - expo prebuild (DO NOT MODIFY) sync-de0b35a5cd3526deca6180a2e42acb760afcb929
+    TSBackgroundFetch.sharedInstance().didFinishLaunching();
+// @generated end react-native-background-fetch-didFinishLaunching
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
