@@ -15,7 +15,6 @@ yarn.lock
 
 ./ios
 
-
 /android/app/build/
 /android/build/
 /*.apk
