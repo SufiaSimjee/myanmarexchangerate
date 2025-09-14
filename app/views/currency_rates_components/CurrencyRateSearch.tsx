@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 import React from 'react';
-import { View, StyleSheet, RefreshControl } from 'react-native';
+import {View, StyleSheet, RefreshControl, ScrollView} from 'react-native';
 import { Searchbar} from 'react-native-paper';
 import { FlashList } from '@shopify/flash-list';
 
@@ -32,7 +32,7 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
 
 
-    const flashListRef = React.useRef<FlashList>(null);
+    const scrollViewRef = React.useRef<ScrollView>(null);
 
     const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
 
@@ -48,8 +48,8 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
     const scrollToTop = React.useCallback(() => {
         try {
-            if (flashListRef.current) {
-                flashListRef.current.scrollToOffset({ offset: 0, animated: true });
+            if (scrollViewRef.current) {
+                scrollViewRef.current?.scrollTo({ y: 0 });
             } else {
                 console.error('FlashList ref is not set correctly!');
             }
@@ -72,9 +72,21 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
     }, []);
 
     return (
-        <View style={styles.container}>
+        <>
+        <ScrollView
+            scrollEnabled={true}
+            horizontal={false}
+            ref={scrollViewRef}
+            onScroll={handleScroll}
+            refreshControl={
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={handleRefresh}
+                />
+            }
+        >
             {(currencySliceStatus === "idle" && (currencySliceError === undefined || currencySliceError === null)) && (
-                <View style={styles.searchContainer}>
+
                     <Searchbar
                         iconColor="green"
                         style={styles.searchBar}
@@ -82,7 +94,7 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
                         onChangeText={setSearchQuery}
                         value={searchQuery}
                     />
-                </View>
+
             )}
 
             {currencySliceStatus === "loading" && <RenderLoadingFallBack />}
@@ -94,48 +106,27 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
             )}
 
             {(currencySliceStatus === "idle" && searchResult?.length > 0) && (
-                <>
+
                     <FlashList
                         keyExtractor={(item) => item?._id}
                         data={searchResult}
                         estimatedItemSize={100}
                         renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
-                        scrollEnabled={true}
-                        ref={flashListRef}
-                        onScroll={handleScroll}
-                        refreshControl={
-                            <RefreshControl
-                                refreshing={refreshing}
-                                onRefresh={handleRefresh}
-                            />
-                        }
                     />
-                    <ScrollToTopBtn scrollRef={flashListRef} visible={isScrollToTopVisible} onPress={scrollToTop} />
-                </>
             )}
-        </View>
-    );
+        </ScrollView>
+    <ScrollToTopBtn scrollRef={scrollViewRef} visible={isScrollToTopVisible} onPress={scrollToTop} />
+        </>
+
+);
 };
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        padding: 0,
-    },
-    searchContainer:{
-        width: '100%',
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingLeft: 8,
-        paddingRight: 8,
-    },
-
     searchBar:{
-        width: '100%',
         marginTop: 12,
         marginBottom: 3,
+        marginLeft: 8,
+        marginRight: 8,
     },
 
 });
