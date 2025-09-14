@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+                  .register('/sw.js')
+                  .then(registration => {
+                    console.log('Service Worker registered with scope:', registration.scope);
+                  })
+                  .catch(error => {
+                    console.error('Service Worker registration failed:', error);
+                  });
+        });
+      }
+    </script>
+
+    <title>Pout Zay (Myanmar Currency Exchange Rates - USD, THB & More)</title>
+    <meta name="description"
+          content="Get the latest currency exchange rates in Myanmar. Updated USD, Thai Baht (THB), KBZ Bank, market, and other foreign currencies against Myanmar Kyat (MMK) daily."/>
+    <meta name="keywords"
+          content="Myanmar currency exchange, USD to MMK, THB to MMK, KBZ Bank exchange rate, market exchange rate, Central Bank of Myanmar rates, daily currency rates, foreign exchange Myanmar, currency converter MMK"/>
+    <meta name="author" content="Poutzay"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    <meta name="robots" content="index, follow"/>
+    <meta httpEquiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+
+    <meta property="og:title" content="Myanmar Currency Exchange Rates - USD, THB & More"/>
+    <meta property="og:description"
+          content="Up-to-date exchange rates for USD, Thai Baht, KBZ Bank, market, and other currencies in Myanmar Kyat. Track daily foreign exchange rates easily."/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:image" content="/favicon.ico"/>
+    <meta property="og:url" content="https://poutzay.netlify.app/"/>
+    <meta property="og:site_name" content="Pout Zay"/>
+
+    <link rel="icon" href="/favicon.ico"/>
+
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="mobile-web-app-title" content="Pout Zay"/>
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/favicon.ico" /></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/entry-b6328a0de703e3976f7c1df41372dd52.js" defer></script>
+</body>
+</html>
