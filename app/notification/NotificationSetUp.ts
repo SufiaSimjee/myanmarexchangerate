@@ -105,48 +105,13 @@ Uploaded: ${fmtDateTime(item.uploadedDate)}`;
 
 export const requestWebNotificationPermission = async () => {
     try {
-        const notificationPermission = await Notification.requestPermission();
+        const result = await Notification.requestPermission();
 
-        if (notificationPermission !== 'granted') {
-            console.warn("Notification permission not granted.");
-            return;
+        if (result === 'granted') {
+            console.log("notification permission granted!");
         }
-
-        console.log("✅ Notification permission granted!");
-
-        // ✅ Register the service worker (make sure it's the correct file!)
-        const registration = await navigator.serviceWorker.register('/notification.js'); // Use your actual SW file
-        console.log("✅ Service Worker registered");
-
-        // ✅ Wait for the Service Worker to be ready
-        const swReady = await navigator.serviceWorker.ready;
-
-        // ✅ Check if Periodic Background Sync is supported
-        if ('periodicSync' in swReady) {
-            try {
-                // Check permission AFTER service worker is ready
-                const periodicPermission = await navigator.permissions.query({
-                    name: 'periodic-background-sync'
-                });
-
-                if (periodicPermission.state === 'granted') {
-                    await swReady.periodicSync.register('get-latest-currency', {
-                        minInterval: 60 * 60 * 1000 // 1 hour
-                    });
-                    console.log("🔁 Periodic background sync registered!");
-                } else {
-                    console.warn("⚠️ Periodic background sync permission not granted.");
-                }
-
-            } catch (error) {
-                console.error("❌ Failed to register periodic sync:", error);
-            }
-        } else {
-            console.warn("❌ Periodic Background Sync not supported in this browser.");
-        }
-
     } catch (error) {
-        console.error("❌ Error during notification setup:", error);
+        console.error('Error requesting notification permission:', error);
     }
 };
 

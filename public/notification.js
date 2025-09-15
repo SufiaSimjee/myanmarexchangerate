@@ -18,12 +18,14 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
     console.log("Notification activated");
     event.waitUntil(self.clients.claim()); // take control immediately
+
+    event.waitUntil(fetchLatestCurrencyRate(API_URL_PREFIX));
 });
 
 self.addEventListener("periodicsync", (event) => {
     if (event.tag === "get-latest-currency") {
-        console.log("⏰ Periodic sync triggered");
-        event.waitUntil(fetchAndNotifyCurrencyRates());
+        console.log("Periodic sync triggered");
+        event.waitUntil(fetchLatestCurrencyRate(API_URL_PREFIX));
     }
 });
 
