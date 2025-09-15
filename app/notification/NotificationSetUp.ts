@@ -115,7 +115,7 @@ export const requestWebNotificationPermission = async () => {
         console.log("✅ Notification permission granted!");
 
         // ✅ Register the service worker (make sure it's the correct file!)
-        const registration = await navigator.serviceWorker.register('/sw.js'); // Use your actual SW file
+        const registration = await navigator.serviceWorker.register('/notification.js'); // Use your actual SW file
         console.log("✅ Service Worker registered");
 
         // ✅ Wait for the Service Worker to be ready
