@@ -110,30 +110,40 @@ export const requestWebNotificationPermission = async () => {
         if (result === 'granted') {
             console.log("notification permission granted!");
 
-            if ('serviceWorker' in navigator && 'PeriodicSyncManager' in window) {
-                try {
-                    const registration = await navigator.serviceWorker.register('/notification.js');
-                    console.log("✅ Service Worker registered");
+            const status = await navigator.permissions.query({
+                name: 'periodic-background-sync',
+            });
+            if (status.state === 'granted') {
+                console.log("Periodic background sync can be used!");
+                if ('serviceWorker' in navigator && 'PeriodicSyncManager' in window) {
+                    try {
+                        const registration = await navigator.serviceWorker.register('/notification.js');
+                        console.log("✅ Service Worker registered");
 
-                    const permission = await navigator.permissions.query({
-                        name: 'periodic-background-sync',
-                    });
-
-                    if (permission.state === 'granted') {
-                        await registration.periodicSync.register('get-latest-currency', {
-                            minInterval: 60 * 60 * 1000, // 1 hour in milliseconds
+                        const permission = await navigator.permissions.query({
+                            name: 'periodic-background-sync',
                         });
-                        console.log("🔁 Periodic Sync registered");
-                    } else {
-                        console.warn("⚠️ Periodic Sync permission not granted");
-                    }
 
-                } catch (err) {
-                    console.error("❌ Periodic Sync registration failed:", err);
+                        if (permission.state === 'granted') {
+                            await registration.periodicSync.register('get-latest-currency', {
+                                minInterval: 60 * 60 * 1000, // 1 hour in milliseconds
+                            });
+                            console.log("🔁 Periodic Sync registered");
+                        } else {
+                            console.warn("⚠️ Periodic Sync permission not granted");
+                        }
+
+                    } catch (err) {
+                        console.error("❌ Periodic Sync registration failed:", err);
+                    }
+                } else {
+                    console.warn("❌ Periodic Sync not supported in this browser");
                 }
             } else {
-                console.warn("❌ Periodic Sync not supported in this browser");
+                console.warn("Periodic background sync cannot be used!");
             }
+
+
         }
     } catch (error) {
         console.error('Error requesting notification permission:', error);
