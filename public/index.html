@@ -17,20 +17,7 @@
     </script>
 
 
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker
-                  .register('/notification.js')
-                  .then(registration => {
-                    console.log('Service Worker (notification) registered with scope:', registration.scope);
-                  })
-                  .catch(error => {
-                    console.error('Service Worker (notification) registration failed:', error);
-                  });
-        });
-      }
-    </script>
+
 
     <title>Pout Zay (Myanmar Currency Exchange Rates - USD, THB & More)</title>
     <meta name="description"

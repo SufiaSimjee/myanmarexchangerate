@@ -4,7 +4,7 @@
     "experiments": {
       "typedRoutes": true
     },
-    "slug": "Pout Zay",
+    "slug": "poutzay",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -65,6 +65,7 @@
       "eas": {
         "projectId": "a1060d39-3ce0-4ce4-921a-bbc9709d6963"
       }
-    }
+    },
+    "owner": "nkaung123"
   }
 }

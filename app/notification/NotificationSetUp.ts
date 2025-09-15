@@ -101,20 +101,5 @@ Uploaded: ${fmtDateTime(item.uploadedDate)}`;
 }
 
 
-//web
-
-export const requestWebNotificationPermission = async () => {
-    try {
-        const result = await Notification.requestPermission();
-
-        if (result === 'granted') {
-            console.log("notification permission granted!");
-        }
-
-
-    } catch (error) {
-        console.error('Error requesting notification permission:', error);
-    }
-};
 
 

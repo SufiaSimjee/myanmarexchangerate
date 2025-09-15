@@ -44,7 +44,7 @@ export const configureBackgroundSync = () => {
     try {
         return BackgroundFetch.configure(
             {
-                minimumFetchInterval: 60,
+                minimumFetchInterval: 45,
                 stopOnTerminate: false,
                 startOnBoot: true,
                 enableHeadless: true,

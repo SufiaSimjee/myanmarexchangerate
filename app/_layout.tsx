@@ -58,16 +58,10 @@ export default function RootLayout() {
     React.useEffect(() => {
         try {
             if(Platform.OS === 'android'){
-                console.log("Running on Android")
                 configureBackgroundSync();
                 registerForPushNotificationsAsync().catch((error) => {
                     console.error("Error registering for push notifications:", error);
                 });
-            }
-
-            if(Platform.OS === 'web'){
-                console.log("Running on Browser")
-                requestWebNotificationPermission();
             }
 
 
