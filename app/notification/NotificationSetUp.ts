@@ -110,6 +110,8 @@ export const requestWebNotificationPermission = async () => {
         if (result === 'granted') {
             console.log("notification permission granted!");
         }
+
+
     } catch (error) {
         console.error('Error requesting notification permission:', error);
     }
