@@ -16,6 +16,22 @@
       }
     </script>
 
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+                  .register('/notification.js')
+                  .then(registration => {
+                    console.log('Service Worker (notification) registered with scope:', registration.scope);
+                  })
+                  .catch(error => {
+                    console.error('Service Worker (notification) registration failed:', error);
+                  });
+        });
+      }
+    </script>
+
     <title>Pout Zay (Myanmar Currency Exchange Rates - USD, THB & More)</title>
     <meta name="description"
           content="Get the latest currency exchange rates in Myanmar. Updated USD, Thai Baht (THB), KBZ Bank, market, and other foreign currencies against Myanmar Kyat (MMK) daily."/>
@@ -68,6 +84,6 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-b6328a0de703e3976f7c1df41372dd52.js" defer></script>
+  <script src="/_expo/static/js/web/entry-b68442c550126226328546915b7cc7e4.js" defer></script>
 </body>
 </html>

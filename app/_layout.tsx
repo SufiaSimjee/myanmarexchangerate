@@ -1,4 +1,4 @@
-import {router, Stack} from 'expo-router';
+import {Stack, router} from 'expo-router';
 import {StatusBar} from "expo-status-bar";
 import { Provider } from 'react-redux';
 import { store } from './store';
@@ -13,7 +13,7 @@ import Head from "expo-router/head";
 
 
 import { enGB, registerTranslation } from 'react-native-paper-dates'
-import {registerForPushNotificationsAsync} from './notification/NotificationSetUp';
+import {registerForPushNotificationsAsync, requestWebNotificationPermission} from './notification/NotificationSetUp';
 import {configureBackgroundSync} from './notification/BackgroundTasks';
 
 registerTranslation('en-GB', enGB)
@@ -64,6 +64,12 @@ export default function RootLayout() {
                     console.error("Error registering for push notifications:", error);
                 });
             }
+
+            if(Platform.OS === 'web'){
+                console.log("Running on Browser")
+                requestWebNotificationPermission();
+            }
+
 
         } catch (error) {
             console.error("Error in useEffect:", error);

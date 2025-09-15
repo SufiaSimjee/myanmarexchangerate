@@ -2,7 +2,7 @@ import {Platform} from "react-native";
 import * as Notifications from "expo-notifications";
 import {SchedulableTriggerInputTypes} from "expo-notifications";
 import * as Device from "expo-device";
-import {fmtDate, fmtTime} from '../helpers/formatData'
+import {fmtDate, fmtDateTime, fmtTime} from '../helpers/formatData'
 
 export async function registerForPushNotificationsAsync() {
     let result = false;
@@ -72,7 +72,7 @@ export async function sendCurrencyNotifications(currencyData: any[]) {
                 const title = `${item.currencyIcon} ${item.currencyName} (${item.currencyCode})`;
                 const body = `Buy: ${item.buyRate}
 Sell: ${item.sellRate}
-Uploaded: ${fmtDate(item.uploadedDate)} ${fmtTime(item.uploadedDate)}`;
+Uploaded: ${fmtDateTime(item.uploadedDate)}`;
 
                 const trigger: Notifications.TimeIntervalTriggerInput = {
                     type: SchedulableTriggerInputTypes.TIME_INTERVAL,
@@ -99,4 +99,22 @@ Uploaded: ${fmtDate(item.uploadedDate)} ${fmtTime(item.uploadedDate)}`;
     }
 
 }
+
+
+//web
+
+export const requestWebNotificationPermission = async () => {
+    try {
+        const result = await Notification.requestPermission();
+
+        if (result === 'granted') {
+            new Notification('Thanks!', {
+                body: 'You have enabled notifications.',
+            });
+        }
+    } catch (error) {
+        console.error('Error requesting notification permission:', error);
+    }
+};
+
 
