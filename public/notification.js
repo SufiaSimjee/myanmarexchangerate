@@ -10,12 +10,24 @@ const fmtDateTime = (d) => {
 };
 self.addEventListener("install", (event) => {
     console.log("Notification Installed");
+    self.skipWaiting();
 
-
-    event.waitUntil(
-        fetchLatestCurrencyRate(API_URL_PREFIX)
-    );
 });
+
+
+self.addEventListener("activate", (event) => {
+    console.log("Notification activated");
+    event.waitUntil(self.clients.claim()); // take control immediately
+});
+
+self.addEventListener("periodicsync", (event) => {
+    if (event.tag === "get-latest-currency") {
+        console.log("⏰ Periodic sync triggered");
+        event.waitUntil(fetchAndNotifyCurrencyRates());
+    }
+});
+
+
 
 async function fetchLatestCurrencyRate(url) {
     try {
@@ -43,6 +55,7 @@ Uploaded: ${fmtDateTime(item.uploadedDate)}`;
 
             self.registration.showNotification(title, {
                 body: body,
+                tag: item.currencyCode
             });
         }
 

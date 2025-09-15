@@ -108,9 +108,32 @@ export const requestWebNotificationPermission = async () => {
         const result = await Notification.requestPermission();
 
         if (result === 'granted') {
-            new Notification('Thanks!', {
-                body: 'You have enabled notifications.',
-            });
+            console.log("notification permission granted!");
+
+            if ('serviceWorker' in navigator && 'PeriodicSyncManager' in window) {
+                try {
+                    const registration = await navigator.serviceWorker.register('/notification.js');
+                    console.log("✅ Service Worker registered");
+
+                    const permission = await navigator.permissions.query({
+                        name: 'periodic-background-sync',
+                    });
+
+                    if (permission.state === 'granted') {
+                        await registration.periodicSync.register('get-latest-currency', {
+                            minInterval: 60 * 60 * 1000, // 1 hour in milliseconds
+                        });
+                        console.log("🔁 Periodic Sync registered");
+                    } else {
+                        console.warn("⚠️ Periodic Sync permission not granted");
+                    }
+
+                } catch (err) {
+                    console.error("❌ Periodic Sync registration failed:", err);
+                }
+            } else {
+                console.warn("❌ Periodic Sync not supported in this browser");
+            }
         }
     } catch (error) {
         console.error('Error requesting notification permission:', error);
