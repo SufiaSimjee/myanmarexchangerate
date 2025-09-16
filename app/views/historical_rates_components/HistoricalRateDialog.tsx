@@ -142,3 +142,5 @@ const styles = StyleSheet.create({
         backgroundColor: "#2E6F40",
     }
 });
+
+export default HistoricalRateDialog;

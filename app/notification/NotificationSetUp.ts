@@ -2,7 +2,7 @@ import {Platform} from "react-native";
 import * as Notifications from "expo-notifications";
 import {SchedulableTriggerInputTypes} from "expo-notifications";
 import * as Device from "expo-device";
-import {fmtDate, fmtDateTime, fmtTime} from '../helpers/formatData'
+import {fmtDateTime} from '../helpers/formatData'
 
 export async function registerForPushNotificationsAsync() {
     let result = false;
