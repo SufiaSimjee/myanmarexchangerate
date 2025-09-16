@@ -99,9 +99,9 @@ export default function Index() {
                         <Appbar.Action icon="dots-vertical" color="white" onPress={openMenu} />
                     }
                 >
-                    <Menu.Item onPress={() => {handleRefresh()}} title="Refresh" />
+                    <Menu.Item onPress={() => {handleRefresh()}} leadingIcon="refresh"  title="Refresh" />
 
-                    <Menu.Item onPress={() => {handleNavigateToAbout()}} title="About" />
+                    <Menu.Item onPress={() => {handleNavigateToAbout()}}  leadingIcon="information-outline" title="About" />
 
                 </Menu>
             </Appbar.Header>
