@@ -1,9 +1,37 @@
 import React from "react";
-import { ScrollView, StyleSheet, Image } from "react-native";
-import { Appbar, Text, Card, Divider } from "react-native-paper";
+import {ScrollView, StyleSheet, Image, View, Linking} from "react-native";
+import {Appbar, Text, Card, Divider, Button} from "react-native-paper";
 import { router } from "expo-router";
 
 export default function AboutScreen() {
+
+    const fbLink = React.useRef<string>("https://www.facebook.com/share/14J9Zp4YHaT/");
+    const tiktokLink = React.useRef<string>("https://www.tiktok.com/@dollarpoutzay?_t=ZS-8zm7PpXEjgX&_r=1");
+
+    const openFbLink = React.useCallback(() => {
+        try {
+            if (fbLink.current) {
+                Linking.openURL(fbLink.current);
+            } else {
+                console.warn("Facebook link is not defined");
+            }
+        } catch (error) {
+            console.error("Failed to open Facebook link:", error);
+        }
+    }, []);
+
+    const openTikTokLink = React.useCallback(() => {
+        try {
+            if (tiktokLink.current) {
+                Linking.openURL(tiktokLink.current);
+            } else {
+                console.warn("TikTok link is not defined");
+            }
+        } catch (error) {
+            console.error("Failed to open TikTok link:", error);
+        }
+    }, []);
+
     return (
         <>
             <Appbar.Header mode="small" style={styles.appBar}>
@@ -38,6 +66,7 @@ export default function AboutScreen() {
                         </Text>
                     </Card.Content>
                 </Card>
+
                 <Divider style={styles.divider} />
 
                 {/* Privacy Policy */}
@@ -49,6 +78,27 @@ export default function AboutScreen() {
                             The only permission requested is for sending notifications, which are solely used to keep you informed about exchange rate updates or important changes.{"\n\n"}
                             Your privacy is fully respected.
                         </Text>
+
+                    </Card.Content>
+                </Card>
+
+                <Divider style={styles.divider} />
+                {/* Social Media */}
+                <Card style={styles.card}>
+                    <Card.Title title="Contact Info" />
+                    <Card.Content>
+                            <View style={styles.iconRow}>
+                                <Button icon="facebook" mode="contained-tonal" textColor="#FFFFFF" buttonColor={"#1877F2"} onPress={() => openFbLink()} compact={true} style={styles.socialMediaButton}>
+                                    {fbLink.current}
+                                </Button>
+                            </View>
+
+                            <View style={styles.iconRow}>
+                                <Button mode="contained-tonal" textColor="#FFFFFF" buttonColor={"#333333"} onPress={() => openTikTokLink()} compact={true} style={styles.socialMediaButton}>
+                                    {tiktokLink.current}
+                                </Button>
+                            </View>
+
 
                     </Card.Content>
                 </Card>
@@ -102,4 +152,18 @@ const styles = StyleSheet.create({
         marginTop: 20,
         color: "gray",
     },
+    iconRow: {
+        width: "100%",
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+        alignContent: "center",
+        marginTop: 8,
+        marginBottom: 8,
+    },
+
+    socialMediaButton: {
+        width: "100%",
+    }
+
 });
