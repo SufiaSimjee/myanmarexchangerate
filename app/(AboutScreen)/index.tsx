@@ -82,6 +82,7 @@ export default function AboutScreen() {
                     </Card.Content>
                 </Card>
 
+
                 <Divider style={styles.divider} />
                 {/* Social Media */}
                 <Card style={styles.card}>
