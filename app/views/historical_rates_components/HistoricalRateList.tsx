@@ -123,8 +123,8 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
                                 page={page}
                                 numberOfPages={totalPage}
                                 numberOfItemsPerPage={limit}
-                                numberOfItemsPerPageList={limit}
                                 onPageChange={page => handlePageChange(page)}
+                                label={`Currently on page ${page + 1} of ${totalPage}`}
                                 showFastPaginationControls
                             />
                         )}
