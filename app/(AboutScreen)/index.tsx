@@ -71,7 +71,7 @@ export default function AboutScreen() {
                     <Card.Title title="Note" />
                     <Card.Content>
                         <Text variant="bodyMedium">
-                            It offers a convenient way to check rates in one place. Rates are for informational purposes only and not guaranteed. The developer is not responsible for any inaccuracies or outcomes from using this data.
+                            It offers a convenient way to check exchange rates in one place. Exchange Rates are for informational purposes only and not guaranteed. The developer is not responsible for any inaccuracies or outcomes from using this data.
                         </Text>
                     </Card.Content>
                 </Card>
@@ -91,12 +91,17 @@ export default function AboutScreen() {
                     </Card.Content>
                 </Card>
 
-
                 <Divider style={styles.divider} />
+
+
                 {/* Social Media */}
                 <Card style={styles.card}>
                     <Card.Title title="Contact Info" />
                     <Card.Content>
+                        <Text variant="bodyMedium">
+                            Feel free to contact us on social media for any feedback, including feature requests, suggestions, or anything else you’d like to share.{"\n\n"}
+                        </Text>
+
                             <View style={styles.iconRow}>
                                 <Button icon="facebook" mode="contained-tonal" textColor="#FFFFFF" buttonColor={"#1877F2"} onPress={() => openFbLink()} compact={true} style={styles.socialMediaButton}>
                                     {fbLink.current}
