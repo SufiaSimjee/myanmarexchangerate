@@ -42,7 +42,8 @@ function RenderPastRate({ item }) {
 }
 
 
-export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatus, sliceError, refreshing, handleRefresh }) =>{
+export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatus, sliceError, refreshing, handleRefresh, totalPage, page, limit, handlePageChange }) =>{
+
 
     const flashListRef = React.useRef<FlashList>(null);
     const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);
@@ -117,6 +118,18 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
                             }
                         />
 
+                        {totalPage > 1 && (
+                            <DataTable.Pagination
+                                page={page}
+                                numberOfPages={totalPage}
+                                numberOfItemsPerPage={limit}
+                                numberOfItemsPerPageList={limit}
+                                onPageChange={page => handlePageChange(page)}
+                                showFastPaginationControls
+                            />
+                        )}
+
+
                     </DataTable>
                 )}
 
@@ -143,7 +156,7 @@ const styles = StyleSheet.create({
         flexGrow: 1,
         alignItems: "center",
         justifyContent: "center",
-        alignContent: "center",
+        alignContent: "flex-start",
         padding: 0,
         margin: 0
     },

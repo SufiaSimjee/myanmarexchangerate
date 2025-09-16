@@ -39,11 +39,48 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
         setStartDateAsString,
         setEndDateAsString,
         historicalRateRecords,
+        historicalRateRecordsCount,
         setUploaderAsString,
         setSourceAsString,
         refreshHistoricalRateRecords,
         resetHistoricalRatesViewModel
     } = historicalRatesViewModel;
+
+    const [skip, setSkip] = React.useState<number>(0);
+    const [limit, setLimit] = React.useState<number>(100);
+
+    const [currentPage, setCurrentPage] = React.useState<number>(0);
+    const [totalPage, setTotalPage] = React.useState<number>(1);
+
+    React.useEffect(() => {
+        try {
+            if (historicalRateRecordsCount > limit) {
+                setTotalPage(Math.ceil(historicalRateRecordsCount / limit));
+            } else {
+                setTotalPage(1);
+            }
+        } catch (error) {
+            console.error("Failed to update total page:", error);
+        }
+    }, [historicalRateRecordsCount, limit]);
+
+    const changePage = React.useCallback((pageNumber) => {
+        try {
+            setCurrentPage((prevPage) => {
+                if(pageNumber <= totalPage) {
+                    const itemToSkip = Math.ceil(pageNumber * limit);
+                    setSkip(itemToSkip);
+                    return pageNumber;
+                }
+                return prevPage;
+            });
+        } catch (error) {
+            console.error("Failed to change page:", error);
+        }
+    }, [limit, totalPage]);
+
+
+
 
     // @ts-ignore
     const [refreshing, setRefreshing] = React.useState<boolean>(false);
@@ -57,10 +94,10 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
             resetHistoricalRatesViewModel();
             setSourceAsString(source);
             setUploaderAsString(uploader);
-            refreshHistoricalRateRecords(currency, startDateString, endDateString, 0, 100);
+            refreshHistoricalRateRecords(currency, startDateString, endDateString, skip, limit);
             setRefreshing(false);
         }
-    }, [currency, startDateString, endDateString])
+    }, [currency, startDateString, endDateString, skip, limit]);
 
     React.useEffect(() => {
         if (currency && startDateString && endDateString) {
@@ -119,6 +156,11 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                     data={historicalRateRecords}
                     refreshing={refreshing}
                     handleRefresh={retrieveHistoricalRateRecords}
+                    skip={skip}
+                    limit={limit}
+                    page={currentPage}
+                    totalPage={totalPage}
+                    handlePageChange={changePage}
                 />
             )}
 
