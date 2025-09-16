@@ -27,9 +27,6 @@ interface HistoricalRateDialogProps {
 
 
 
-
-
-
 export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({currency, source, uploader, historicalRatesViewModel}) => {
     const {
         sliceStatus,
@@ -107,11 +104,6 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 
 
 
-
-
-
-
-
     React.useEffect(() => {
         try {
             retrieveHistoricalRateRecords();
@@ -135,10 +127,19 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
     }, [viewType]);
 
 
+    const goBack = React.useCallback(() => {
+        try {
+            router.dismiss();
+        } catch (error) {
+            console.error("Error dismissing the router:", error);
+        }
+    }, []);
+
+
     return (
         <>
             <Appbar.Header mode="small" style={styles.appBar}>
-                <Appbar.BackAction color="white" size={28} onPress={()=> router.dismiss()}/>
+                <Appbar.BackAction color="white" size={28} onPress={()=> goBack()}/>
                 <Appbar.Content title={currency} color="white" />
 
                 <Appbar.Action icon={viewType === 0 ? "chart-line" : "table" } color="white" size={28} onPress={()=> changeViewType()}/>

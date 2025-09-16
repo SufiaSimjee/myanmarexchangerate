@@ -32,10 +32,19 @@ export default function AboutScreen() {
         }
     }, []);
 
+    const goBack = React.useCallback(() => {
+        try {
+            router.dismiss();
+        } catch (error) {
+            console.error("Error dismissing the router:", error);
+        }
+    }, []);
+
+
     return (
         <>
             <Appbar.Header mode="small" style={styles.appBar}>
-                <Appbar.BackAction color="white" size={28} onPress={() => router.dismiss()} />
+                <Appbar.BackAction color="white" size={28} onPress={()=>{goBack()}} />
                 <Appbar.Content title="About" color="white" />
             </Appbar.Header>
 

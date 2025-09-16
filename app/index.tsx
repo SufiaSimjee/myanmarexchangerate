@@ -22,15 +22,24 @@ export default function Index() {
     const [bankRateRefreshing, setBankRateRefreshing] = React.useState<boolean>(false);
     const [cbmRateRefreshing, setCbmRateRefreshing] = React.useState<boolean>(false);
 
-
     const [visible, setVisible] = React.useState(false);
 
     const openMenu = React.useCallback(() => {
-        setVisible(true);
-    }, [])
-    const closeMenu = React.useCallback(() => {
-        setVisible(false);
+        try {
+            setVisible(true);
+        } catch (error) {
+            console.error("Error opening menu:", error);
+        }
     }, []);
+
+    const closeMenu = React.useCallback(() => {
+        try {
+            setVisible(false);
+        } catch (error) {
+            console.error("Error closing menu:", error);
+        }
+    }, []);
+
 
 
     const handleChangeIndex = React.useCallback((index: number) => {
@@ -86,6 +95,7 @@ export default function Index() {
         },
         []
     );
+
 
 
     return (
