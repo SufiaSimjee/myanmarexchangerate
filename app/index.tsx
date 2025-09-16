@@ -6,15 +6,22 @@ import {useLatestCentralBankRateViewModel} from "@/app/viewmodels/latestCentralB
 import {router} from "expo-router";
 import {Appbar, Menu} from "react-native-paper";
 import {Tabs, TabScreen, TabsProvider} from "react-native-paper-tabs";
-import LatestCurrencyRatesList from "@/app/views/currency_rates_components/LatestCurrencyRatesList";
-import LatestCentralBankRateList from "@/app/views/currency_rates_components/LatestCentralBankRateList";
-import LatestBankRateList from "@/app/views/currency_rates_components/LatestBankRateList";
+import {LatestCurrencyRatesList} from "@/app/views/currency_rates_components/LatestCurrencyRatesList";
+import {LatestCentralBankRateList} from "@/app/views/currency_rates_components/LatestCentralBankRateList";
+import {LatestBankRateList} from "@/app/views/currency_rates_components/LatestBankRateList";
 import {StyleSheet} from "react-native";
 
 export default function Index() {
+    const tabIndex = React.useRef<number>(0);
+
     const latestCurrencyRatesViewModel = useLatestCurrencyRatesViewModel();
     const latestBankRateViewModel = useLatestBankRateViewModel();
     const latestCentralBankRateViewModel = useLatestCentralBankRateViewModel();
+
+    const [marketRateRefreshing, setMarketRateRefreshing] = React.useState<boolean>(false);
+    const [bankRateRefreshing, setBankRateRefreshing] = React.useState<boolean>(false);
+    const [cbmRateRefreshing, setCbmRateRefreshing] = React.useState<boolean>(false);
+
 
     const [visible, setVisible] = React.useState(false);
 
@@ -26,10 +33,48 @@ export default function Index() {
     }, []);
 
 
-    const handleNavigateToSetting = React.useCallback(
+    const handleChangeIndex = React.useCallback((index: number) => {
+        try{
+            tabIndex.current = index;
+        } catch(error: any){
+            console.error(error?.message);
+        }
+    },[])
+
+    const handleRefresh = React.useCallback(
         () => {
             try {
 
+                switch (tabIndex.current) {
+                    case 0:
+                        console.log("refreshing Market Rate");
+                        setMarketRateRefreshing(true);
+                        break;
+                    case 1:
+                        console.log("refreshing Bank Rate");
+                        setBankRateRefreshing(true);
+                        break;
+                    case 2:
+                        console.log("refreshing CBM Rate");
+                        setCbmRateRefreshing(true);
+                        break;
+                    default:
+                        break;
+                }
+                closeMenu();
+
+
+            } catch (error) {
+                console.error('Navigation failed:', error);
+            }
+        },
+        []
+    );
+
+
+    const handleNavigateToAbout = React.useCallback(
+        () => {
+            try {
                 closeMenu();
                 router.push(
                     `/(AboutScreen)`
@@ -54,13 +99,16 @@ export default function Index() {
                         <Appbar.Action icon="dots-vertical" color="white" onPress={openMenu} />
                     }
                 >
-                    <Menu.Item onPress={() => {handleNavigateToSetting()}} title="About" />
+                    <Menu.Item onPress={() => {handleRefresh()}} title="Refresh" />
+
+                    <Menu.Item onPress={() => {handleNavigateToAbout()}} title="About" />
 
                 </Menu>
             </Appbar.Header>
 
             <TabsProvider
-                defaultIndex={0}
+                defaultIndex={tabIndex.current}
+                onChangeIndex={handleChangeIndex}
             >
                 <Tabs
                     disableSwipe={false}
@@ -68,18 +116,24 @@ export default function Index() {
                     <TabScreen label="Market">
                         <LatestCurrencyRatesList
                             latestCurrencyRatesViewModel={latestCurrencyRatesViewModel}
+                            refresh={marketRateRefreshing}
+                            setRefreshing={setMarketRateRefreshing}
                         />
                     </TabScreen>
 
                     <TabScreen label="KBZ Bank">
                         <LatestBankRateList
                             latestCurrencyRatesViewModel={latestBankRateViewModel}
+                            refresh={bankRateRefreshing}
+                            setRefreshing={setBankRateRefreshing}
                         />
                     </TabScreen>
 
                     <TabScreen label="CBM">
                         <LatestCentralBankRateList
                             latestCurrencyRatesViewModel={latestCentralBankRateViewModel}
+                            refresh={cbmRateRefreshing}
+                            setRefreshing={setCbmRateRefreshing}
                         />
                     </TabScreen>
 

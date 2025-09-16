@@ -4,15 +4,10 @@ import React from "react";
 
 import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
 
-export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
+export function LatestCentralBankRateList({ latestCurrencyRatesViewModel, refresh, setRefreshing }) {
     // @ts-ignore
-    const [refreshing, setRefreshing] = React.useState<boolean>(false);
-
-    const [searchQuery, setSearchQuery] = React.useState('');
-    const [searchResult, setSearchResult] = React.useState();
-
-
-
+    const [searchQuery, setSearchQuery] = React.useState<string>('');
+    const [searchResult, setSearchResult] = React.useState<any[]>();
 
 
     const {
@@ -62,7 +57,7 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
         } catch (error) {
             console.error(error);
         }
-    }, []);
+    }, [refresh]);
 
     React.useEffect(() => {
         setSearchResult(filteredResults);
@@ -78,7 +73,7 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel }) {
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
                 searchResult={searchResult}
-                refreshing ={refreshing}
+                refreshing ={refresh}
                 handleRefresh={refreshCurrencyRatesList}
             />
         </>
