@@ -74,7 +74,7 @@ export default function AboutScreen() {
                     <Card.Title title="Privacy Policy" />
                     <Card.Content>
                         <Text variant="bodyMedium">
-                            Pout Zay does not collect, store, or share any personal user data.{"\n\n"}
+                            Pout Zay does not collect, store, or share any personal data.{"\n\n"}
                             The only permission requested is for sending notifications, which are solely used to keep you informed about exchange rate updates or important changes.{"\n\n"}
                             Your privacy is fully respected.
                         </Text>
