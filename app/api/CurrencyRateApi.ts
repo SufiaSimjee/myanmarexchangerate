@@ -51,7 +51,7 @@ export class CurrencyRateApi {
         try {
             this.currencyRateApiClient = axios.create({
                 baseURL: this.baseUrl,
-                timeout: 60000,
+                timeout: 120000,
                 responseType: "json",
                 params: {
                     source: this.defaultSource,
