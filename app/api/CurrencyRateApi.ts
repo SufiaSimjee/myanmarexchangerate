@@ -23,7 +23,7 @@ export class CurrencyRateApi {
     private defaultUploader: string = localStorage.getString("defaultUploader") || 'admin123';
     private currencyRateApiClient: AxiosInstance = axios.create({
         baseURL: this.baseUrl,
-        timeout: 60000,
+        timeout: 120000,
         responseType: "json",
         params: {
             source: this.defaultSource,
