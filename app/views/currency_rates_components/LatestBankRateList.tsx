@@ -26,16 +26,6 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel, refresh, setR
             setRefreshing(true);
             resetLatestCurrencyRateViewModel();
             refreshCurrencyRateRecords();
-
-            try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
-            } catch (error: any) {
-                console.error(error?.message);
-            }
-
-
             setRefreshing(false)
         } catch (error) {
             console.error(error);
