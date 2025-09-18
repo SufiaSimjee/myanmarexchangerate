@@ -51,15 +51,6 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
 
     const handleScroll = React.useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
         try {
-
-            try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
-            } catch (error: any) {
-                console.error(error?.message);
-            }
-
             const offsetY = e.nativeEvent.contentOffset.y;
             setScrollToTopVisibility(offsetY > 0); // Show the button when scrolled down
         } catch (error) {
@@ -70,6 +61,15 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
     const scrollToTop = React.useCallback(() => {
         try {
             if (flashListRef.current) {
+
+                try{
+                    Haptics?.notificationAsync(
+                        Haptics?.NotificationFeedbackType?.Success
+                    )
+                } catch (error: any) {
+                    console.error(error?.message);
+                }
+
                 flashListRef.current.scrollToOffset({ offset: 0, animated: true });
             } else {
                 console.error('FlashList ref is not set correctly!');

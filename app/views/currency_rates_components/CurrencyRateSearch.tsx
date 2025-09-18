@@ -41,13 +41,6 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
     const handleScroll = React.useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
         try {
-            try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
-            } catch (error: any) {
-                console.error(error?.message);
-            }
             const offsetY = e.nativeEvent.contentOffset.y;
             setScrollToTopVisibility(offsetY > 0); // Show the button when scrolled down
         } catch (error) {
@@ -58,6 +51,15 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
     const scrollToTop = React.useCallback(() => {
         try {
             if (scrollViewRef.current) {
+
+                try{
+                    Haptics?.notificationAsync(
+                        Haptics?.NotificationFeedbackType?.Success
+                    )
+                } catch (error: any) {
+                    console.error(error?.message);
+                }
+
                 scrollViewRef.current?.scrollTo({ y: 0 });
             } else {
                 console.error('FlashList ref is not set correctly!');
