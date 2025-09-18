@@ -8,6 +8,7 @@ import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 
 import { Menu, Button } from "react-native-paper";
+import * as Haptics from "expo-haptics";
 
 
 
@@ -18,6 +19,14 @@ const BuySellMenu = ({selected,setSelected }) => {
 
     const openMenu = React.useCallback(() => {
         try {
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             setVisible(true);
         } catch (error) {
             console.error("Error opening menu:", error);
@@ -26,6 +35,14 @@ const BuySellMenu = ({selected,setSelected }) => {
 
     const closeMenu = React.useCallback(() => {
         try {
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             setVisible(false);
         } catch (error) {
             console.error("Error closing menu:", error);

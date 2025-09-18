@@ -20,7 +20,7 @@ export default function AboutScreen() {
                     console.error(error?.message);
                 }
 
-                Linking.openURL(fbLink.current);
+                Linking?.openURL(fbLink.current);
             } else {
                 console.warn("Facebook link is not defined");
             }
@@ -32,6 +32,7 @@ export default function AboutScreen() {
     const openTikTokLink = React.useCallback(() => {
         try {
             if (tiktokLink.current) {
+
                 try{
                     Haptics?.notificationAsync(
                         Haptics?.NotificationFeedbackType?.Success
@@ -40,7 +41,7 @@ export default function AboutScreen() {
                     console.error(error?.message);
                 }
 
-                Linking.openURL(tiktokLink.current);
+                Linking?.openURL(tiktokLink.current);
             } else {
                 console.warn("TikTok link is not defined");
             }
