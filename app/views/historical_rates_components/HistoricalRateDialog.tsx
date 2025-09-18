@@ -15,6 +15,7 @@ import { PastRatesTable } from "@/app/views/historical_rates_components/Historic
 import {router} from "expo-router";
 
 import { HistoricalGraph } from "./HistoricalGraph";
+import * as Haptics from "expo-haptics";
 
 
 
@@ -63,6 +64,15 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 
     const changePage = React.useCallback((pageNumber) => {
         try {
+
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             setCurrentPage((prevPage) => {
                 if(pageNumber <= totalPage) {
                     const itemToSkip = Math.ceil(pageNumber * limit);
@@ -92,6 +102,15 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
             setSourceAsString(source);
             setUploaderAsString(uploader);
             refreshHistoricalRateRecords(currency, startDateString, endDateString, skip, limit);
+
+            try{
+                Haptics.notificationAsync(
+                    Haptics.NotificationFeedbackType.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             setRefreshing(false);
         }
     }, [currency, startDateString, endDateString, skip, limit]);

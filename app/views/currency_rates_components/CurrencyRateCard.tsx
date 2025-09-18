@@ -9,6 +9,7 @@ import {fmtDateTime} from "@/app/helpers/formatData";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { router } from 'expo-router';
+import * as Haptics from "expo-haptics";
 
 
 function getFlagEmojiFromCurrencyCode(currencyCode: string): string {
@@ -103,6 +104,15 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
     const handleNavigateToPastRates = React.useCallback(
         (data: { currencyCode: string; source: string; uploadedBy: string }) => {
             try {
+
+                try{
+                    Haptics.notificationAsync(
+                        Haptics.NotificationFeedbackType.Success
+                    )
+                } catch (error: any) {
+                    console.error(error?.message);
+                }
+
 
                 router.push(
                     `/(PastRateScreen)?currencyCode=${data.currencyCode}&source=${data.source}&uploader=${data.uploadedBy}`

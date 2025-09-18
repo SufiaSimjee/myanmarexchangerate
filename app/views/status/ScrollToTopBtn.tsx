@@ -4,7 +4,12 @@ import { IconButton } from 'react-native-paper';
 // @ts-ignore
 export function ScrollToTopBtn({ scrollRef, visible = true, onPress = null }: ScrollView) {
     const scrollToTop = onPress ? onPress : () => {
-        scrollRef.current?.scrollTo({ y: 0 });
+        try {
+            scrollRef.current?.scrollTo({ y: 0 });
+        } catch (error) {
+            console.error("Failed to scroll to top:", error);
+        }
+
     };
 
     return (

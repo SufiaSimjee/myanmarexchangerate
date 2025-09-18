@@ -2,6 +2,7 @@ import React from "react";
 import {ScrollView, StyleSheet, Image, View, Linking} from "react-native";
 import {Appbar, Text, Card, Divider, Button} from "react-native-paper";
 import { router } from "expo-router";
+import * as Haptics from "expo-haptics";
 
 export default function AboutScreen() {
 
@@ -11,6 +12,14 @@ export default function AboutScreen() {
     const openFbLink = React.useCallback(() => {
         try {
             if (fbLink.current) {
+                try{
+                    Haptics?.notificationAsync(
+                        Haptics?.NotificationFeedbackType?.Success
+                    )
+                } catch (error: any) {
+                    console.error(error?.message);
+                }
+
                 Linking.openURL(fbLink.current);
             } else {
                 console.warn("Facebook link is not defined");
@@ -23,6 +32,14 @@ export default function AboutScreen() {
     const openTikTokLink = React.useCallback(() => {
         try {
             if (tiktokLink.current) {
+                try{
+                    Haptics?.notificationAsync(
+                        Haptics?.NotificationFeedbackType?.Success
+                    )
+                } catch (error: any) {
+                    console.error(error?.message);
+                }
+
                 Linking.openURL(tiktokLink.current);
             } else {
                 console.warn("TikTok link is not defined");

@@ -16,7 +16,16 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
     });
     const [open, setOpen] = useState(false);
 
-    const onDismiss = useCallback(() => setOpen(false), []);
+
+
+    const onDismiss = useCallback(() => {
+        try {
+            setOpen(false);
+        } catch (error) {
+            console.error("Failed to dismiss:", error);
+        }
+    }, []);
+
 
     const onConfirm = useCallback(
 
@@ -46,8 +55,6 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
 
     // @ts-ignore
     return (
-
-
         <View style={styles.datePickerContainer}>
             <Button
                 mode="contained-tonal"
