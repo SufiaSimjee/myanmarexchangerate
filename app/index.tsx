@@ -118,7 +118,7 @@ export default function Index() {
 
     React.useEffect(()=>{
         try{
-            LogRocket.init('ujjbtn/poutzay');
+            LogRocket?.init('ujjbtn/poutzay');
 
             try{
 
@@ -132,7 +132,7 @@ export default function Index() {
                     localStorage?.set('storedUserID', userID);
                 }
 
-                LogRocket.identify(userID);
+                LogRocket?.identify(userID);
             } catch (error:any){
                 console.error(error?.message);
             }
