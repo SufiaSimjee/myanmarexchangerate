@@ -27,7 +27,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, refresh,
     // Refresh function
     const refreshCurrencyRatesList = React.useCallback(() => {
         try {
-
             setRefreshing(true);
             resetLatestCurrencyRateViewModel();
             refreshCurrencyRateRecords();

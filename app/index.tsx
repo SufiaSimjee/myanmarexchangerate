@@ -27,15 +27,7 @@ export default function Index() {
 
     const openMenu = React.useCallback(() => {
         try {
-
-            try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
-            } catch (error: any) {
-                console.error(error?.message);
-            }
-
+            vibrateDevice();
             setVisible(true);
         } catch (error) {
             console.error("Error opening menu:", error);
@@ -44,22 +36,12 @@ export default function Index() {
 
     const closeMenu = React.useCallback(() => {
         try {
-
-            try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
-            } catch (error: any) {
-                console.error(error?.message);
-            }
-
+            vibrateDevice();
             setVisible(false);
         } catch (error) {
             console.error("Error closing menu:", error);
         }
     }, []);
-
-
 
     const handleChangeIndex = React.useCallback((index: number) => {
         try{
@@ -72,7 +54,6 @@ export default function Index() {
     const handleRefresh = React.useCallback(
         () => {
             try {
-
                 switch (tabIndex.current) {
                     case 0:
                         console.log("refreshing Market Rate");
@@ -90,7 +71,6 @@ export default function Index() {
                         break;
                 }
                 closeMenu();
-
 
             } catch (error) {
                 console.error('Navigation failed:', error);
@@ -115,6 +95,20 @@ export default function Index() {
         []
     );
 
+    const vibrateDevice = React.useCallback(() => {
+        try {
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
+        } catch (error: any) {
+            console.error(error?.message);
+        }
+    }, [])
 
 
     return (
@@ -142,7 +136,7 @@ export default function Index() {
                 <Tabs
                     disableSwipe={false}
                 >
-                    <TabScreen label="Market">
+                    <TabScreen label="Market" onPress={()=>{vibrateDevice()}}>
                         <LatestCurrencyRatesList
                             latestCurrencyRatesViewModel={latestCurrencyRatesViewModel}
                             refresh={marketRateRefreshing}
@@ -150,7 +144,7 @@ export default function Index() {
                         />
                     </TabScreen>
 
-                    <TabScreen label="KBZ Bank">
+                    <TabScreen label="KBZ Bank" onPress={()=>{vibrateDevice()}}>
                         <LatestBankRateList
                             latestCurrencyRatesViewModel={latestBankRateViewModel}
                             refresh={bankRateRefreshing}
@@ -158,7 +152,7 @@ export default function Index() {
                         />
                     </TabScreen>
 
-                    <TabScreen label="CBM">
+                    <TabScreen label="CBM" onPress={()=>{vibrateDevice()}}>
                         <LatestCentralBankRateList
                             latestCurrencyRatesViewModel={latestCentralBankRateViewModel}
                             refresh={cbmRateRefreshing}
