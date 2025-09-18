@@ -123,13 +123,13 @@ export default function Index() {
             try{
 
                 let userID;
-                const storedUserID = localStorage.getItem('storedUserID');
+                const storedUserID = localStorage?.getString('storedUserID');
 
                 if(storedUserID){
                     userID = storedUserID;
                 } else {
                     userID = Math.random().toString(36).substring(7);
-                    localStorage.setItem('storedUserID', userID);
+                    localStorage?.set('storedUserID', userID);
                 }
 
                 LogRocket.identify(userID);
