@@ -14,8 +14,6 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, refresh,
     const [searchResult, setSearchResult] = React.useState<any[]>();
 
 
-
-
     const {
         sliceStatus: currencySliceStatus,
         sliceError: currencySliceError,
@@ -23,6 +21,7 @@ export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, refresh,
         refreshCurrencyRateRecords,
         resetLatestCurrencyRateViewModel,
     } = latestCurrencyRatesViewModel;
+
 
     // Refresh function
     const refreshCurrencyRatesList = React.useCallback(() => {
