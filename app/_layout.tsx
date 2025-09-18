@@ -1,4 +1,4 @@
-import {Stack, router} from 'expo-router';
+import {Stack} from 'expo-router';
 import {StatusBar} from "expo-status-bar";
 import { Provider } from 'react-redux';
 import { store } from './store';
