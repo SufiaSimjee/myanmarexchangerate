@@ -12,7 +12,7 @@ import {LatestBankRateList} from "@/app/views/currency_rates_components/LatestBa
 import {StyleSheet} from "react-native";
 import * as Haptics from "expo-haptics";
 
-import LogRocket from 'logrocket';
+
 
 
 export default function Index() {
@@ -113,15 +113,6 @@ export default function Index() {
         }
     }, [])
 
-
-    React.useEffect(()=>{
-        try{
-            LogRocket.init('ujjbtn/poutzay');
-
-        } catch (error:any) {
-            console.error(error?.message);
-        }
-    }, [])
 
 
     return (
