@@ -8,11 +8,8 @@ import {CurrencyRateSearch} from "@/app/views/currency_rates_components/Currency
 
 export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, refresh, setRefreshing }) {
     // @ts-ignore
-
-
     const [searchQuery, setSearchQuery] = React.useState<string>('');
     const [searchResult, setSearchResult] = React.useState<any[]>();
-
 
     const {
         sliceStatus: currencySliceStatus,
