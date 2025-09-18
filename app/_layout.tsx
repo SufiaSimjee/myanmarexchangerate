@@ -13,7 +13,7 @@ import Head from "expo-router/head";
 
 
 import { enGB, registerTranslation } from 'react-native-paper-dates'
-import {registerForPushNotificationsAsync, requestWebNotificationPermission} from './notification/NotificationSetUp';
+import {registerForPushNotificationsAsync} from './notification/NotificationSetUp';
 import {configureBackgroundSync} from './notification/BackgroundTasks';
 
 registerTranslation('en-GB', enGB)
