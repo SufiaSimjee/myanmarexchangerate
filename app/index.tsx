@@ -14,6 +14,8 @@ import * as Haptics from "expo-haptics";
 
 import LogRocket from 'logrocket';
 
+import {localStorage} from '@/app/helpers/localStorage'
+
 
 export default function Index() {
     const tabIndex = React.useRef<number>(0);
@@ -117,6 +119,23 @@ export default function Index() {
     React.useEffect(()=>{
         try{
             LogRocket.init('ujjbtn/poutzay');
+
+            try{
+
+                let userID;
+                const storedUserID = localStorage.getItem('storedUserID');
+
+                if(storedUserID){
+                    userID = storedUserID;
+                } else {
+                    userID = Math.random().toString(36).substring(7);
+                    localStorage.setItem('storedUserID', userID);
+                }
+
+                LogRocket.identify(userID);
+            } catch (error:any){
+                console.error(error?.message);
+            }
 
         } catch (error:any) {
             console.error(error?.message);
