@@ -10,6 +10,7 @@ import {LatestCurrencyRatesList} from "@/app/views/currency_rates_components/Lat
 import {LatestCentralBankRateList} from "@/app/views/currency_rates_components/LatestCentralBankRateList";
 import {LatestBankRateList} from "@/app/views/currency_rates_components/LatestBankRateList";
 import {StyleSheet} from "react-native";
+import * as Haptics from "expo-haptics";
 
 export default function Index() {
     const tabIndex = React.useRef<number>(0);
@@ -26,6 +27,15 @@ export default function Index() {
 
     const openMenu = React.useCallback(() => {
         try {
+
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             setVisible(true);
         } catch (error) {
             console.error("Error opening menu:", error);
@@ -34,6 +44,15 @@ export default function Index() {
 
     const closeMenu = React.useCallback(() => {
         try {
+
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             setVisible(false);
         } catch (error) {
             console.error("Error closing menu:", error);

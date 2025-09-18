@@ -3,6 +3,7 @@ import {fmtDate, getOneMonthBeforeFromToday, getTodayDate, reformatDateAsString}
 import {StyleSheet, View} from "react-native";
 import {Button} from "react-native-paper";
 import {DatePickerModal} from "react-native-paper-dates";
+import * as Haptics from "expo-haptics";
 
 interface DatePickerProps {
     setStartDateString: (date: string) => void;
@@ -20,6 +21,14 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
 
     const onDismiss = useCallback(() => {
         try {
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             setOpen(false);
         } catch (error) {
             console.error("Failed to dismiss:", error);
@@ -34,6 +43,15 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
                 setOpen(false);
                 if (startDate && endDate) {
                     setRange({ startDate, endDate });
+
+                    try{
+                        Haptics?.notificationAsync(
+                            Haptics?.NotificationFeedbackType?.Success
+                        )
+                    } catch (error: any) {
+                        console.error(error?.message);
+                    }
+
                     setStartDateString(reformatDateAsString(startDate) as string);
                     setEndDateString(reformatDateAsString(endDate) as string);
                 }
