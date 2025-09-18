@@ -4,7 +4,7 @@ import * as Haptics from 'expo-haptics';
 
 
 
-import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
+import {CurrencyRateSearch} from "@/app/views/currency_rates_components/CurrencyRateSearch";
 
 export function LatestCurrencyRatesList({ latestCurrencyRatesViewModel, refresh, setRefreshing }) {
     // @ts-ignore

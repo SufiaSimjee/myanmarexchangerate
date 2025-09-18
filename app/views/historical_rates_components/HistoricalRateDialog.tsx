@@ -96,22 +96,26 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 
 
     const retrieveHistoricalRateRecords= React.useCallback(()=>{
-        if (currency && startDateString && endDateString) {
-            setRefreshing(true);
-            resetHistoricalRatesViewModel();
-            setSourceAsString(source);
-            setUploaderAsString(uploader);
-            refreshHistoricalRateRecords(currency, startDateString, endDateString, skip, limit);
+        try{
+            if (currency && startDateString && endDateString) {
+                setRefreshing(true);
+                resetHistoricalRatesViewModel();
+                setSourceAsString(source);
+                setUploaderAsString(uploader);
+                refreshHistoricalRateRecords(currency, startDateString, endDateString, skip, limit);
 
-            try{
-                Haptics.notificationAsync(
-                    Haptics.NotificationFeedbackType.Success
-                )
-            } catch (error: any) {
-                console.error(error?.message);
+                try{
+                    Haptics?.notificationAsync(
+                        Haptics?.NotificationFeedbackType?.Success
+                    )
+                } catch (error: any) {
+                    console.error(error?.message);
+                }
+
+                setRefreshing(false);
             }
-
-            setRefreshing(false);
+        } catch (error: any){
+            console.error("Failed to refresh historical records", error?.message);
         }
     }, [currency, startDateString, endDateString, skip, limit]);
 

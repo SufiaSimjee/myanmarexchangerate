@@ -2,7 +2,7 @@
 import React from "react";
 
 
-import CurrencyRateSearch from "@/app/views/currency_rates_components/CurrencyRateSearch";
+import {CurrencyRateSearch} from "@/app/views/currency_rates_components/CurrencyRateSearch";
 import * as Haptics from "expo-haptics";
 
 export function LatestBankRateList({ latestCurrencyRatesViewModel, refresh, setRefreshing }) {
