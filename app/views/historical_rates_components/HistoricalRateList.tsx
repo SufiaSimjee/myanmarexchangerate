@@ -13,6 +13,7 @@ import {RenderErrorFallBack} from '../../views/status/ErrorView'
 
 
 import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
+import * as Haptics from "expo-haptics";
 
 export interface PastRatesTableProps {
     data : object;
@@ -50,6 +51,15 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
 
     const handleScroll = React.useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
         try {
+
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             const offsetY = e.nativeEvent.contentOffset.y;
             setScrollToTopVisibility(offsetY > 0); // Show the button when scrolled down
         } catch (error) {

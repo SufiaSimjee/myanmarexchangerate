@@ -134,6 +134,14 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 
     const changeViewType = React.useCallback(()=>{
         try {
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             if(viewType === 0){
                 setViewType(1);
             }
@@ -148,6 +156,15 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
 
     const goBack = React.useCallback(() => {
         try {
+
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
+
             router.dismiss();
         } catch (error) {
             console.error("Error dismissing the router:", error);

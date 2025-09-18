@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 import React from 'react';
-import {View, StyleSheet, RefreshControl, ScrollView} from 'react-native';
+import {StyleSheet, RefreshControl, ScrollView} from 'react-native';
 import { Searchbar} from 'react-native-paper';
 import { FlashList } from '@shopify/flash-list';
 
@@ -10,6 +10,8 @@ import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
+
+import * as Haptics from "expo-haptics";
 interface CurrencyRateSearchProps {
     currencySliceStatus: 'idle' | 'loading' | 'error';
     currencySliceError: string | undefined | null;
@@ -39,6 +41,13 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
     const handleScroll = React.useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
         try {
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
             const offsetY = e.nativeEvent.contentOffset.y;
             setScrollToTopVisibility(offsetY > 0); // Show the button when scrolled down
         } catch (error) {

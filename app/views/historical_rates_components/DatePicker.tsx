@@ -71,12 +71,29 @@ export const DatePicker: React.FC<DatePickerProps> = ({ setStartDateString, setE
         }
     }, [range.startDate, range.endDate, setEndDateString, setStartDateString]);
 
+    const openDatePickerDialog = React.useCallback(()=>{
+       try{
+
+           try{
+               Haptics?.notificationAsync(
+                   Haptics?.NotificationFeedbackType?.Success
+               )
+           } catch (error: any) {
+               console.error(error?.message);
+           }
+
+           setOpen(true);
+       } catch (error:any){
+           console.log(error?.message);
+       }
+    }, [])
+
     // @ts-ignore
     return (
         <View style={styles.datePickerContainer}>
             <Button
                 mode="contained-tonal"
-                onPress={() => setOpen(true)}
+                onPress={() => openDatePickerDialog()}
                 buttonColor="#2E6F40"
                 textColor="white"
                 icon="calendar"

@@ -66,13 +66,18 @@ export function LatestBankRateList({ latestCurrencyRatesViewModel, refresh, setR
     React.useEffect(() => {
         try {
             refreshCurrencyRatesList();
-        } catch (error) {
-            console.error(error);
+        } catch (error:any) {
+            console.error(error?.message);
         }
     }, [refresh]);
 
     React.useEffect(() => {
-        setSearchResult(filteredResults);
+        try{
+            setSearchResult(filteredResults);
+        } catch (error:any){
+            console.error(error?.message);
+        }
+
     }, [latestCurrencyRateRecords, searchQuery]);
 
 

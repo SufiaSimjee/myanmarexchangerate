@@ -52,6 +52,13 @@ export default function AboutScreen() {
 
     const goBack = React.useCallback(() => {
         try {
+            try{
+                Haptics?.notificationAsync(
+                    Haptics?.NotificationFeedbackType?.Success
+                )
+            } catch (error: any) {
+                console.error(error?.message);
+            }
             router.dismiss();
         } catch (error) {
             console.error("Error dismissing the router:", error);
@@ -75,7 +82,7 @@ export default function AboutScreen() {
 
                 {/* App Name and Version */}
                 <Text variant="titleLarge" style={styles.title}>Pout Zay</Text>
-                <Text variant="bodyMedium" style={styles.version}>Version 1.0.0</Text>
+                <Text variant="bodyMedium" style={styles.version}>Version 1.0.1</Text>
 
 
                 {/* About This App */}

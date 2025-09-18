@@ -23,6 +23,7 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel, refres
     const refreshCurrencyRatesList = React.useCallback(() => {
         try {
             setRefreshing(true);
+
             resetLatestCurrencyRateViewModel();
             refreshCurrencyRateRecords();
 
@@ -71,7 +72,12 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel, refres
     }, [refresh]);
 
     React.useEffect(() => {
-        setSearchResult(filteredResults);
+        try{
+            setSearchResult(filteredResults);
+        } catch (error:any){
+            console.error(error?.message);
+        }
+
     }, [latestCurrencyRateRecords, searchQuery]);
 
 
