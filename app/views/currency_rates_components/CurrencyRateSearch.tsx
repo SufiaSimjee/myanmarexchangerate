@@ -111,7 +111,7 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
             {(currencySliceStatus === "failed" && currencySliceError) && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
 
-            {(searchResult?.length < 1 && currencySliceStatus === "idle") && (
+            {(searchResult?.length < 1 && currencySliceStatus === "idle" && searchQuery !== "") && (
                 <RenderErrorFallBack ErrorMessage={"No results found! Please try another currency code or name."} />
             )}
 
