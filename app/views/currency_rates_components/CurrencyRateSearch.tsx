@@ -95,7 +95,7 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
                 />
             }
         >
-            {(currencySliceStatus === "idle" && (currencySliceError === undefined || currencySliceError === null)) && (
+            {(currencySliceStatus === "idle") && (
 
                     <Searchbar
                         iconColor="green"
@@ -109,14 +109,13 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
             {currencySliceStatus === "loading" && <RenderLoadingFallBack />}
 
-            {(currencySliceError !== null && currencySliceError !== "" && currencySliceError !== undefined) && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
+            {(currencySliceStatus === "failed" && currencySliceError) && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
 
-            {(searchResult?.length === 0 && currencySliceStatus === "idle") && (
+            {(searchResult?.length < 1 && currencySliceStatus === "idle") && (
                 <RenderErrorFallBack ErrorMessage={"No results found! Please try another currency code or name."} />
             )}
 
             {(currencySliceStatus === "idle" && searchResult?.length > 0) && (
-
                     <FlashList
                         keyExtractor={(item) => item?._id}
                         data={searchResult}
