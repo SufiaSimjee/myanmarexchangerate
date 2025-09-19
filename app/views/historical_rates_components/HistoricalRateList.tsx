@@ -115,7 +115,7 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
                             data={data}
                             renderItem={RenderPastRate}
                             keyExtractor={(item) => item._id}
-                            estimatedItemSize={50}
+                            estimatedItemSize={250}
                             scrollEnabled={true}
                             ref={flashListRef}
                             onScroll={handleScroll}

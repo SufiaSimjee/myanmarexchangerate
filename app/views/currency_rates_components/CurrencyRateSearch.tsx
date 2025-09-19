@@ -119,7 +119,7 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
                     <FlashList
                         keyExtractor={(item) => item?._id}
                         data={searchResult}
-                        estimatedItemSize={100}
+                        estimatedItemSize={400}
                         renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
                     />
             )}
