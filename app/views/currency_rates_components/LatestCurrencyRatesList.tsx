@@ -1,8 +1,5 @@
 // @ts-nocheck
 import React from "react";
-import * as Haptics from 'expo-haptics';
-
-
 
 import {CurrencyRateSearch} from "@/app/views/currency_rates_components/CurrencyRateSearch";
 

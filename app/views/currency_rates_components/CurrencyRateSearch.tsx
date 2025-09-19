@@ -11,7 +11,8 @@ import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
 import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
 
-import * as Haptics from "expo-haptics";
+
+import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 interface CurrencyRateSearchProps {
     currencySliceStatus: 'idle' | 'loading' | 'error';
     currencySliceError: string | undefined | null;
@@ -53,9 +54,7 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
             if (scrollViewRef.current) {
 
                 try{
-                    Haptics?.notificationAsync(
-                        Haptics?.NotificationFeedbackType?.Success
-                    )
+                    vibrateOnSuccess();
                 } catch (error: any) {
                     console.error(error?.message);
                 }

@@ -15,7 +15,7 @@ import { PastRatesTable } from "@/app/views/historical_rates_components/Historic
 import {router} from "expo-router";
 
 import { HistoricalGraph } from "./HistoricalGraph";
-import * as Haptics from "expo-haptics";
+import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
 
 
@@ -66,9 +66,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
         try {
 
             try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
+                vibrateOnSuccess();
             } catch (error: any) {
                 console.error(error?.message);
             }
@@ -105,9 +103,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                 refreshHistoricalRateRecords(currency, startDateString, endDateString, skip, limit);
 
                 try{
-                    Haptics?.notificationAsync(
-                        Haptics?.NotificationFeedbackType?.Success
-                    )
+                    vibrateOnSuccess();
                 } catch (error: any) {
                     console.error(error?.message);
                 }
@@ -139,9 +135,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
     const changeViewType = React.useCallback(()=>{
         try {
             try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
+                vibrateOnSuccess();
             } catch (error: any) {
                 console.error(error?.message);
             }
@@ -162,9 +156,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
         try {
 
             try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
+                vibrateOnSuccess();
             } catch (error: any) {
                 console.error(error?.message);
             }

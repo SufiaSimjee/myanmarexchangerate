@@ -10,11 +10,12 @@ import {LatestCurrencyRatesList} from "@/app/views/currency_rates_components/Lat
 import {LatestCentralBankRateList} from "@/app/views/currency_rates_components/LatestCentralBankRateList";
 import {LatestBankRateList} from "@/app/views/currency_rates_components/LatestBankRateList";
 import {StyleSheet} from "react-native";
-import * as Haptics from "expo-haptics";
+
 
 import LogRocket from 'logrocket';
 
 import {localStorage} from '@/app/helpers/localStorage'
+import {vibrateOnSuccess} from '@/app/helpers/vibrate';
 
 
 export default function Index() {
@@ -103,9 +104,7 @@ export default function Index() {
     const vibrateDevice = React.useCallback(() => {
         try {
             try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
+                vibrateOnSuccess();
             } catch (error: any) {
                 console.error(error?.message);
             }
@@ -132,7 +131,14 @@ export default function Index() {
                     localStorage?.set('storedUserID', userID);
                 }
 
-                LogRocket?.identify(userID);
+                console.log("storedUserID", userID);
+
+                try{
+                    LogRocket?.identify(userID);
+                } catch (error:any){
+                    console.error(error?.message);
+                }
+
             } catch (error:any){
                 console.error(error?.message);
             }

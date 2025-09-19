@@ -13,7 +13,8 @@ import {RenderErrorFallBack} from '../../views/status/ErrorView'
 
 
 import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
-import * as Haptics from "expo-haptics";
+
+import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
 export interface PastRatesTableProps {
     data : object;
@@ -63,9 +64,7 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
             if (flashListRef.current) {
 
                 try{
-                    Haptics?.notificationAsync(
-                        Haptics?.NotificationFeedbackType?.Success
-                    )
+                    vibrateOnSuccess();
                 } catch (error: any) {
                     console.error(error?.message);
                 }

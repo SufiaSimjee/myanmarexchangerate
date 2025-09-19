@@ -9,7 +9,7 @@ import {fmtDateTime} from "@/app/helpers/formatData";
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { router } from 'expo-router';
-import * as Haptics from "expo-haptics";
+import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
 
 function getFlagEmojiFromCurrencyCode(currencyCode: string): string {
@@ -106,9 +106,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
             try {
 
                 try{
-                    Haptics.notificationAsync(
-                        Haptics.NotificationFeedbackType.Success
-                    )
+                    vibrateOnSuccess();
                 } catch (error: any) {
                     console.error(error?.message);
                 }
