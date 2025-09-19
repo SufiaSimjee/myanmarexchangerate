@@ -2,7 +2,7 @@ import React from "react";
 import {ScrollView, StyleSheet, Image, View, Linking} from "react-native";
 import {Appbar, Text, Card, Divider, Button} from "react-native-paper";
 import { router } from "expo-router";
-import * as Haptics from "expo-haptics";
+import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
 export default function AboutScreen() {
 
@@ -13,9 +13,7 @@ export default function AboutScreen() {
         try {
             if (fbLink.current) {
                 try{
-                    Haptics?.notificationAsync(
-                        Haptics?.NotificationFeedbackType?.Success
-                    )
+                    vibrateOnSuccess();
                 } catch (error: any) {
                     console.error(error?.message);
                 }
@@ -34,9 +32,7 @@ export default function AboutScreen() {
             if (tiktokLink.current) {
 
                 try{
-                    Haptics?.notificationAsync(
-                        Haptics?.NotificationFeedbackType?.Success
-                    )
+                    vibrateOnSuccess();
                 } catch (error: any) {
                     console.error(error?.message);
                 }
@@ -53,9 +49,7 @@ export default function AboutScreen() {
     const goBack = React.useCallback(() => {
         try {
             try{
-                Haptics?.notificationAsync(
-                    Haptics?.NotificationFeedbackType?.Success
-                )
+                vibrateOnSuccess();
             } catch (error: any) {
                 console.error(error?.message);
             }
@@ -82,7 +76,7 @@ export default function AboutScreen() {
 
                 {/* App Name and Version */}
                 <Text variant="titleLarge" style={styles.title}>Pout Zay</Text>
-                <Text variant="bodyMedium" style={styles.version}>Version 1.0.1</Text>
+                <Text variant="bodyMedium" style={styles.version}>Version 1.0.2</Text>
 
 
                 {/* About This App */}
