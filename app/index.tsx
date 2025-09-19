@@ -14,6 +14,7 @@ import {StyleSheet} from "react-native";
 
 import LogRocket from 'logrocket';
 
+
 import {localStorage} from '@/app/helpers/localStorage'
 import {vibrateOnSuccess} from '@/app/helpers/vibrate';
 
