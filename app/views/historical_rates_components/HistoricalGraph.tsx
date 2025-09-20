@@ -274,6 +274,7 @@ const styles = StyleSheet.create({
 
 
     legendContainer: {
+        width: "100%",
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "flex-start",
