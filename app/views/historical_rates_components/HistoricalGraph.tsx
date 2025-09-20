@@ -281,6 +281,7 @@ const styles = StyleSheet.create({
         padding: 0,
         marginBottom: 10,
         backgroundColor: "transparent",
+        alignSelf: "center"
     },
     legendText: {
         fontSize: 14,

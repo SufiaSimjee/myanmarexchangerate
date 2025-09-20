@@ -119,6 +119,7 @@ export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatu
                             scrollEnabled={true}
                             ref={flashListRef}
                             onScroll={handleScroll}
+                            showsHorizontalScrollIndicator={true}
                             refreshControl={
                                 <RefreshControl
                                     refreshing={refreshing}
@@ -181,7 +182,8 @@ const styles = StyleSheet.create({
         width: 130,
         textAlign: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        alignSelf: "center"
     },
     timeHeader: {
         color: "#333",
@@ -190,7 +192,8 @@ const styles = StyleSheet.create({
         width: 120,
         textAlign: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        alignSelf: "center"
     },
     buySellHeader: {
         color: "#333",
@@ -199,7 +202,8 @@ const styles = StyleSheet.create({
         width: 120,
         textAlign: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        alignSelf: "center"
     },
 
     // Row styles
@@ -213,7 +217,8 @@ const styles = StyleSheet.create({
         width: 130,
         textAlign: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        alignSelf: "center"
     },
     timeRow: {
         color: "#000",
@@ -221,7 +226,8 @@ const styles = StyleSheet.create({
         width: 120,
         textAlign: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        alignSelf: "center"
     },
     buySellRow: {
         color: "#000",
@@ -229,7 +235,8 @@ const styles = StyleSheet.create({
         width: 120,
         textAlign: "center",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        alignSelf: "center"
     },
 });
 

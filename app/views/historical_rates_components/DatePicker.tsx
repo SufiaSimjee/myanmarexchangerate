@@ -122,6 +122,7 @@ const styles = StyleSheet.create({
     datePickerContainer: {
         justifyContent: "center",
         alignItems: "center",
+        alignSelf: "center",
         marginLeft: 10,
         marginTop: 6,
         marginBottom: 0,

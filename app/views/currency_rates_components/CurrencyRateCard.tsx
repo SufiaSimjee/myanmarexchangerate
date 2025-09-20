@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 import React from "react";
-import { View, StyleSheet, Platform } from 'react-native';
+import {View, StyleSheet, Platform} from 'react-native';
 
 import {Text, Card, Divider, Button} from "react-native-paper";
 import { CurrencyRateResponseDTO } from "@/app/api/dto/CurrencyRateResponseDTO";
@@ -10,6 +10,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { router } from 'expo-router';
 import {vibrateOnSuccess} from "@/app/helpers/vibrate";
+
 
 
 function getFlagEmojiFromCurrencyCode(currencyCode: string): string {
@@ -99,7 +100,10 @@ function renderRateChange(change?: string | number) {
 }
 
 export default function CurrencyRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
+
     const data = currencyRate;
+
+
 
     const handleNavigateToPastRates = React.useCallback(
         (data: { currencyCode: string; source: string; uploadedBy: string }) => {
@@ -216,7 +220,10 @@ const styles = StyleSheet.create({
         paddingLeft: 2,
         paddingTop: 3,
         paddingBottom: 3,
-        margin: 10
+        marginTop: 6,
+        marginBottom: 6,
+        alignSelf: "center",
+        width: "96%"
     },
 
     negativeRateChange:{

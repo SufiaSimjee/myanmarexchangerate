@@ -13,6 +13,7 @@ import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRate
 
 
 import {vibrateOnSuccess} from "@/app/helpers/vibrate";
+
 interface CurrencyRateSearchProps {
     currencySliceStatus: 'idle' | 'loading' | 'error';
     currencySliceError: string | undefined | null;
@@ -133,9 +134,10 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 const styles = StyleSheet.create({
     searchBar:{
         marginTop: 12,
-        marginBottom: 3,
-        marginLeft: 8,
-        marginRight: 8,
+        marginBottom: 6,
+        alignSelf: "center",
+        width: "96%"
+
     },
 
 });
