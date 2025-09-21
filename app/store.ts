@@ -6,11 +6,13 @@ import currencyWatchListReducer from '@/app/models/currencyWatchListSlice'
 import uploaderListReducer from "@/app/models/uploaderListSlice";
 import notificationReducer from "@/app/models/notificationSlice";
 import historicalRatesReducer from "@/app/models/historicalRateSlice";
+import latestRemittanceRateReducer from "@/app/models/latestRemittanceRatesSlice";
 export const store = configureStore({
     reducer: {
         latestCurrencyRate: latestCurrencyRateReducer,
         latestBankRate: latestBankRateReducer,
         latestCentralBankRate: latestCentralBankRateReducer,
+        latestRemittanceRate:  latestRemittanceRateReducer,
         currencyWatchList: currencyWatchListReducer,
         historicalRates: historicalRatesReducer,
         uploaderList: uploaderListReducer,

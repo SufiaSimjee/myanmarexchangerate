@@ -81,7 +81,15 @@ const BuySellMenu = ({selected,setSelected }) => {
 
 // @ts-ignore
 export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError, refreshing, handleRefresh }) => {
-    const data = historicalRateRecords
+
+    const data = React.useMemo(() => {
+        try {
+            return historicalRateRecords ?? []; // fallback if null/undefined
+        } catch (error) {
+            console.error("Error while preparing historical data:", error);
+            return []; // safe fallback
+        }
+    }, [historicalRateRecords]);
 
 
     const { width: screenWidth, height: screenHeight } = Dimensions.get('window');

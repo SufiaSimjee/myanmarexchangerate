@@ -5,16 +5,16 @@ import {StyleSheet} from "react-native";
 
 import {Appbar} from "react-native-paper";
 
-import {DatePicker} from "@/app/views/historical_rates_components/DatePicker";
+import {DatePicker} from "@/app/views/historical_rates_components/sub_components/DatePicker";
 
 
-import { PastRatesTable } from "@/app/views/historical_rates_components/HistoricalRateList";
+import { PastRatesTable } from "@/app/views/historical_rates_components/sub_components/HistoricalRateList";
 
 
 
 import {router} from "expo-router";
 
-import { HistoricalGraph } from "./HistoricalGraph";
+import { HistoricalGraph } from "./sub_components/HistoricalGraph";
 import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
 
@@ -29,6 +29,7 @@ interface HistoricalRateDialogProps {
 
 
 export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({currency, source, uploader, historicalRatesViewModel}) => {
+
     const {
         sliceStatus,
         sliceError,
@@ -186,7 +187,7 @@ export const HistoricalRateDialog: React.FC<HistoricalRateDialogProps> = ({curre
                 <PastRatesTable
                     sliceError={sliceError}
                     sliceStatus={sliceStatus}
-                    data={historicalRateRecords}
+                    historicalRateRecords={historicalRateRecords}
                     refreshing={refreshing}
                     handleRefresh={retrieveHistoricalRateRecords}
                     skip={skip}

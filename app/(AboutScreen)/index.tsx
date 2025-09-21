@@ -76,7 +76,7 @@ export default function AboutScreen() {
 
                 {/* App Name and Version */}
                 <Text variant="titleLarge" style={styles.title}>Pout Zay</Text>
-                <Text variant="bodyMedium" style={styles.version}>Version 1.0.3</Text>
+                <Text variant="bodyMedium" style={styles.version}>Version 1.1.0</Text>
 
 
                 {/* About This App */}

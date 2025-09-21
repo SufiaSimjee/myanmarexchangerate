@@ -3,12 +3,14 @@ import React from "react";
 import {useLatestCurrencyRatesViewModel} from "@/app/viewmodels/latestCurrencyRatesViewModel";
 import {useLatestBankRateViewModel} from "@/app/viewmodels/latestBankRateViewModel";
 import {useLatestCentralBankRateViewModel} from "@/app/viewmodels/latestCentralBankRateViewModel";
+import {useLatestRemittanceRateViewModel} from "@/app/viewmodels/latestRemittanceRateViewModel";
 import {router} from "expo-router";
 import {Appbar, Menu} from "react-native-paper";
 import {Tabs, TabScreen, TabsProvider} from "react-native-paper-tabs";
 import {LatestCurrencyRatesList} from "@/app/views/currency_rates_components/LatestCurrencyRatesList";
 import {LatestCentralBankRateList} from "@/app/views/currency_rates_components/LatestCentralBankRateList";
 import {LatestBankRateList} from "@/app/views/currency_rates_components/LatestBankRateList";
+import {LatestRemittanceRateList} from "@/app/views/currency_rates_components/LatestRemittanceRateList";
 import {StyleSheet} from "react-native";
 
 
@@ -25,10 +27,13 @@ export default function Index() {
     const latestCurrencyRatesViewModel = useLatestCurrencyRatesViewModel();
     const latestBankRateViewModel = useLatestBankRateViewModel();
     const latestCentralBankRateViewModel = useLatestCentralBankRateViewModel();
+    const latestRemittanceRateViewModel = useLatestRemittanceRateViewModel();
 
     const [marketRateRefreshing, setMarketRateRefreshing] = React.useState<boolean>(false);
     const [bankRateRefreshing, setBankRateRefreshing] = React.useState<boolean>(false);
     const [cbmRateRefreshing, setCbmRateRefreshing] = React.useState<boolean>(false);
+    const [remittanceRateRefreshing, setRemittanceRateRefreshing] = React.useState<boolean>(false);
+
 
     const [visible, setVisible] = React.useState(false);
 
@@ -74,6 +79,10 @@ export default function Index() {
                         console.log("refreshing CBM Rate");
                         setCbmRateRefreshing(true);
                         break;
+                    case 3:
+                        console.log("refreshing Remittance Rate");
+                        setRemittanceRateRefreshing(true);
+                        break;
                     default:
                         break;
                 }
@@ -118,7 +127,7 @@ export default function Index() {
 
     React.useEffect(()=>{
         try{
-            LogRocket?.init('ujjbtn/poutzay');
+             LogRocket?.init('ujjbtn/poutzay');
 
             try{
 
@@ -135,7 +144,7 @@ export default function Index() {
                 console.log("storedUserID", userID);
 
                 try{
-                    LogRocket?.identify(userID);
+                     LogRocket?.identify(userID);
                 } catch (error:any){
                     console.error(error?.message);
                 }
@@ -174,7 +183,11 @@ export default function Index() {
             >
                 <Tabs
                     disableSwipe={false}
+                    showLeadingSpace={false}
+                    mode="scrollable"
+                    showTextLabel={true}
                 >
+
                     <TabScreen label="Market" onPress={()=>{vibrateDevice()}}>
                         <LatestCurrencyRatesList
                             latestCurrencyRatesViewModel={latestCurrencyRatesViewModel}
@@ -188,6 +201,15 @@ export default function Index() {
                             latestCurrencyRatesViewModel={latestBankRateViewModel}
                             refresh={bankRateRefreshing}
                             setRefreshing={setBankRateRefreshing}
+                        />
+                    </TabScreen>
+
+
+                    <TabScreen label="Worker Remittance" onPress={()=>{vibrateDevice()}}>
+                        <LatestRemittanceRateList
+                            latestCurrencyRatesViewModel={latestRemittanceRateViewModel}
+                            refresh={remittanceRateRefreshing}
+                            setRefreshing={setRemittanceRateRefreshing}
                         />
                     </TabScreen>
 

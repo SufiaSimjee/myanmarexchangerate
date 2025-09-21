@@ -9,8 +9,9 @@ import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
 
 import {RenderLoadingFallBack} from "@/app/views/status/LoadingView";
 import {RenderErrorFallBack} from "@/app/views/status/ErrorView";
-import CurrencyRateCard from "@/app/views/currency_rates_components/CurrencyRateCard";
+import CurrencyRateCard from "@/app/views/currency_rates_components/sub_components/CurrencyRateCard";
 
+import RemittanceRateCard from "@/app/views/currency_rates_components/sub_components/RemittanceRateCard";
 
 import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
@@ -25,6 +26,7 @@ interface CurrencyRateSearchProps {
 }
 
 export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
+                                                                   isRemittance,
                                                                    currencySliceStatus,
                                                                    currencySliceError,
                                                                    searchQuery,
@@ -71,16 +73,27 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
     const RenderCurrencyRateCard = React.useCallback(({ item }) => {
         try {
-            return (
-                <>
-                    <CurrencyRateCard key={item?._id} currencyRate={item} />
-                </>
-            );
+            if (!isRemittance){
+                return (
+                    <>
+                        <CurrencyRateCard key={item?._id} currencyRate={item} />
+                    </>
+                );
+            } else {
+
+                return (
+                    <>
+                        <RemittanceRateCard key={item?._id} currencyRate={item} />
+                    </>
+                )
+
+            }
+
         } catch (error) {
             console.error("Error rendering CurrencyRateCard:", error);
             return null; // Fallback UI if there's an error
         }
-    }, []);
+    }, [isRemittance]);
 
     return (
         <>

@@ -2,7 +2,7 @@
 import React from "react";
 
 
-import {CurrencyRateSearch} from "@/app/views/currency_rates_components/CurrencyRateSearch";
+import {CurrencyRateSearch} from "@/app/views/currency_rates_components/sub_components/CurrencyRateSearch";
 
 export function LatestCentralBankRateList({ latestCurrencyRatesViewModel, refresh, setRefreshing }) {
     // @ts-ignore
@@ -73,6 +73,7 @@ export function LatestCentralBankRateList({ latestCurrencyRatesViewModel, refres
     return (
         <>
             <CurrencyRateSearch
+                isRemittance = {false}
                 currencySliceStatus={currencySliceStatus}
                 currencySliceError={currencySliceError}
                 searchQuery={searchQuery}

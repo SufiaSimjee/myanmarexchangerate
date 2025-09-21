@@ -8,8 +8,8 @@ import {FlashList} from "@shopify/flash-list";
 import { fmtTime, reformatDateAsString} from '@/app/helpers/formatData';
 
 
-import {RenderLoadingFallBack} from '../../views/status/LoadingView'
-import {RenderErrorFallBack} from '../../views/status/ErrorView'
+import {RenderLoadingFallBack} from '../../status/LoadingView'
+import {RenderErrorFallBack} from '../../status/ErrorView'
 
 
 import {ScrollToTopBtn} from "@/app/views/status/ScrollToTopBtn";
@@ -44,8 +44,16 @@ function RenderPastRate({ item }) {
 }
 
 
-export const PastRatesTable: React.FC<PastRatesTableProps> = ({ data, sliceStatus, sliceError, refreshing, handleRefresh, totalPage, page, limit, handlePageChange }) =>{
+export const PastRatesTable: React.FC<PastRatesTableProps> = ({ historicalRateRecords, sliceStatus, sliceError, refreshing, handleRefresh, totalPage, page, limit, handlePageChange }) =>{
 
+    const data = React.useMemo(() => {
+        try {
+            return historicalRateRecords ?? []; // fallback if null/undefined
+        } catch (error) {
+            console.error("Error while preparing historical data:", error);
+            return []; // safe fallback
+        }
+    }, [historicalRateRecords]);
 
     const flashListRef = React.useRef<FlashList>(null);
     const [isScrollToTopVisible, setScrollToTopVisibility] = React.useState<boolean>(false);

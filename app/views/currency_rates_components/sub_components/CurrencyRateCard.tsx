@@ -11,98 +11,19 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
-
-
-function getFlagEmojiFromCurrencyCode(currencyCode: string): string {
-    try{
-        const map: Record<string, string> = {
-            // Regional mappings
-            NOK: 'NO', // Norway
-            KES: 'KE', // Kenya
-            NPR: 'NP', // Nepal
-            LKR: 'LK', // Sri Lanka
-            SAR: 'SA', // Saudi Arabia
-            CAD: 'CA', // Canada
-            PKR: 'PK', // Pakistan
-            KWD: 'KW', // Kuwait
-            KHR: 'KH', // Cambodia
-            HKD: 'HK', // Hong Kong
-            BDT: 'BD', // Bangladesh
-            CZK: 'CZ', // Czech Republic
-            PHP: 'PH', // Philippines
-            IDR: 'ID', // Indonesia
-            NZD: 'NZ', // New Zealand
-            RUB: 'RU', // Russia
-            LAK: 'LA', // Laos
-            MMK: 'MM', // Myanmar
-            USD: 'US',
-            EUR: 'EU',
-            GBP: 'GB',
-            JPY: 'JP',
-            INR: 'IN',
-            CNY: 'CN',
-            AUD: 'AU',
-            SEK: 'SE', // Swedish Krona 🇸🇪
-            RSD: 'RS', // Serbian Dinar 🇷🇸
-            EGP: 'EG', // Egyptian Pound 🇪🇬
-            CHF: 'CH', // Swiss Franc 🇨🇭
-            BRL: 'BR', // Brazilian Real 🇧🇷
-            DKK: 'DK', // Danish Krone 🇩🇰
-            BND: 'BN', // Brunei Dollar 🇧🇳
-            VND: 'VN', // Vietnamese Dong 🇻🇳
-            ZAR: 'ZA', // South African Rand 🇿🇦
-        };
-
-        const countryCode = map[currencyCode.toUpperCase()];
-        if (!countryCode) return '💱'; // Default emoji
-
-        // Convert country code to regional indicator symbols
-        const codePoints = [...countryCode.toUpperCase()]
-            .map(c => 0x1f1e6 + c.charCodeAt(0) - 65);
-        return String.fromCodePoint(...codePoints);
-    } catch (error) {
-        console.error(error);
-        return '💱';
-    }
-
-}
-
-
-function renderRateChange(change?: string | number) {
-    if (!change || change.toString() === "0" || change.toString() === "0.00" || change.toString() === "0.00%") {
-        return <Text variant="bodyLarge" style={styles.noRateChange}>(No Change)</Text>;
-    }
-
-    const isNegative = change.toString().includes("-");
-    const iconName = isNegative ? 'arrow-down' : 'arrow-up';
-    const iconColor = isNegative ? styles.negativeRateChange.color : styles.positiveRateChange.color;
-
-
-
-
-    return (
-        <View style={styles.changeContainer}>
-            <MaterialCommunityIcons
-                name={iconName}
-                size={16}
-                color={iconColor}
-                style={styles.icon}
-            />
-            <Text
-                variant="bodyLarge"
-                style={isNegative ? styles.negativeRateChange : styles.positiveRateChange}
-            >
-                {change}
-            </Text>
-        </View>
-
-    );
-}
+import {getFlagEmojiFromCurrencyCode} from '@/app/helpers/currencyFlag'
+import {renderRateChange} from '@/app/views/currency_rates_components/sub_components/RateChangeDisplay'
 
 export default function CurrencyRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
 
-    const data = currencyRate;
-
+    const data = React.useMemo(() => {
+        try {
+            return currencyRate ?? []; // fallback to empty array if undefined/null
+        } catch (error) {
+            console.error("Error while preparing data:", error);
+            return []; // safe fallback
+        }
+    }, [currencyRate]);
 
 
     const handleNavigateToPastRates = React.useCallback(
@@ -226,17 +147,7 @@ const styles = StyleSheet.create({
         width: "96%"
     },
 
-    negativeRateChange:{
-        color:"red",
-    },
 
-    positiveRateChange:{
-        color:"green",
-    },
-
-    noRateChange: {
-        color: "grey",
-    },
 
     content: {
         flexDirection: 'row',
@@ -269,12 +180,7 @@ const styles = StyleSheet.create({
         buttonColor: "green"
     },
 
-    changeContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: 4
-    },
+
     icon: {
         marginRight: 1,
     },
