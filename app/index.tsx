@@ -76,12 +76,12 @@ export default function Index() {
                         setBankRateRefreshing(true);
                         break;
                     case 2:
-                        console.log("refreshing CBM Rate");
-                        setCbmRateRefreshing(true);
-                        break;
-                    case 3:
                         console.log("refreshing Remittance Rate");
                         setRemittanceRateRefreshing(true);
+                        break;
+                    case 3:
+                        console.log("refreshing CBM Rate");
+                        setCbmRateRefreshing(true);
                         break;
                     default:
                         break;
