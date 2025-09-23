@@ -14,6 +14,7 @@ import CurrencyRateCard from "@/app/views/currency_rates_components/sub_componen
 import RemittanceRateCard from "@/app/views/currency_rates_components/sub_components/RemittanceRateCard";
 
 import {vibrateOnSuccess} from "@/app/helpers/vibrate";
+import {RevenueCpmAd} from "@/app/RevenueCpmAd";
 
 interface CurrencyRateSearchProps {
     currencySliceStatus: 'idle' | 'loading' | 'error';
@@ -121,6 +122,9 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
 
             )}
 
+
+
+
             {currencySliceStatus === "loading" && <RenderLoadingFallBack />}
 
             {(currencySliceStatus === "failed" && currencySliceError) && <RenderErrorFallBack ErrorMessage={currencySliceError} />}
@@ -136,6 +140,10 @@ export const CurrencyRateSearch: React.FC<CurrencyRateSearchProps> = ({
                         estimatedItemSize={400}
                         renderItem={({ item }) => <RenderCurrencyRateCard item={item} />}
                     />
+            )}
+
+            {(searchQuery === "" && currencySliceStatus === "idle") && (
+                <RevenueCpmAd/>
             )}
         </ScrollView>
     <ScrollToTopBtn scrollRef={scrollViewRef} visible={isScrollToTopVisible} onPress={scrollToTop} />
