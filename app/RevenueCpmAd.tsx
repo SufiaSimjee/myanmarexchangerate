@@ -40,7 +40,7 @@ export const RevenueCpmAd = () => {
             script.async = true;
             script.setAttribute("data-cfasync", "false");
             script.src =
-                "https://pl27707663.revenuecpmgate.com/31c7c44bad28f833c604af72b8e654ee/invoke.js";
+                "https://honestlyremarks.com/31c7c44bad28f833c604af72b8e654ee/invoke.js";
 
             if (containerRef.current) {
                 containerRef.current.appendChild(script);
@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
         width: "96%"
     },
     adContainer: {
+        backgroundColor: "#F7F2EE",
         alignItems: "center",
         justifyContent: "center",
         alignContent: "center",
