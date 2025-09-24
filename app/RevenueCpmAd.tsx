@@ -73,7 +73,7 @@ export const RevenueCpmAd = () => {
             </Card.Content>
 
             <Card.Actions>
-                <Button mode="contained" onPress={() => closeAdDialog()} style={styles.closeBtn}>
+                <Button buttonColor={styles.closeBtn.buttonColor} textColor={styles.closeBtn.textColor} mode="contained" onPress={() => closeAdDialog()} style={styles.closeBtn}>
                     Dismiss Ad
                 </Button>
             </Card.Actions>
