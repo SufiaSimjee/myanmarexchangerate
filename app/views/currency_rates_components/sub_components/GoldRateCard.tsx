@@ -11,6 +11,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import {vibrateOnSuccess} from "@/app/helpers/vibrate";
 
+import {getFlagEmojiFromCurrencyCode} from '@/app/helpers/currencyFlag'
 import {renderRateChange} from '@/app/views/currency_rates_components/sub_components/RateChangeDisplay'
 
 export default function GoldRateCard({ currencyRate }: { currencyRate?: CurrencyRateResponseDTO }) {
@@ -48,7 +49,7 @@ export default function GoldRateCard({ currencyRate }: { currencyRate?: Currency
 
     const LeftContent = _ =>
         <Text variant={"displayMedium"}>
-            🧈
+            {data.currencyIcon === "" ? getFlagEmojiFromCurrencyCode(data.currencyCode) : data.currencyIcon}
         </Text>;
 
     const sourceIconName = "chart-line";
