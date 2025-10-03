@@ -68,7 +68,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
                     <Text variant="headlineSmall">Buy</Text>
                     <View style={styles.centered}>
                         <View style={styles.rateContainer}>
-                            <Text variant="headlineMedium">{data.buyRate}</Text>
+                            <Text variant="headlineMedium">{data.buyRate?.toLocaleString('en-US')}</Text>
                             <Text variant="labelLarge" style={styles.currencyText}>MMK</Text>
                         </View>
 
@@ -81,7 +81,7 @@ export default function CurrencyRateCard({ currencyRate }: { currencyRate?: Curr
                     <Text variant="headlineSmall">Sell</Text>
                     <View style={styles.centered}>
                         <View style={styles.rateContainer}>
-                            <Text variant="headlineMedium">{data.sellRate}</Text>
+                            <Text variant="headlineMedium">{data.sellRate?.toLocaleString('en-US')}</Text>
                             <Text variant="labelLarge" style={styles.currencyText}>MMK</Text>
                         </View>
 

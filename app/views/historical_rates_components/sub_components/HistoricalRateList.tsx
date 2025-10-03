@@ -34,10 +34,10 @@ function RenderPastRate({ item }) {
                 {fmtTime(item?.uploadedDate)}
             </DataTable.Cell>
             <DataTable.Cell textStyle={styles.buySellRow} numeric>
-                {item?.buyRate}
+                {item?.buyRate?.toLocaleString('en-US')}
             </DataTable.Cell>
             <DataTable.Cell textStyle={styles.buySellRow} numeric>
-                {item?.sellRate}
+                {item?.sellRate?.toLocaleString('en-US')}
             </DataTable.Cell>
         </DataTable.Row>
     );
