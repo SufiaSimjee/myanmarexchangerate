@@ -114,6 +114,18 @@ export default function GoldRateCard({ currencyRate }: { currencyRate?: Currency
                 </View>
             </Card.Content>
 
+            <Card.Actions>
+                <Button
+                    mode="elevated"
+                    onPress={() => handleNavigateToPastRates(data)}
+                    buttonColor={styles.viewHistoryButton.buttonColor}
+                    style={styles.viewHistoryButton}
+                    textColor={styles.viewHistoryButton.textColor}
+                >
+                    View History
+                </Button>
+            </Card.Actions>
+
         </Card>
     );
 }

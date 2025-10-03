@@ -150,7 +150,7 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
         barPercentage: 0.5,
         useShadowColorFromDataset: false,
         propsForLabels: {
-            fontSize: 20,
+            fontSize: 16,
         },
 
     };
@@ -235,8 +235,9 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
                                 width={chartWidth}
                                 height={chartHeight}
                                 chartConfig={chartConfig}
-                                yLabelsOffset={8}
-                                xLabelsOffset={8}
+                                yLabelsOffset={1}
+                                xLabelsOffset={1}
+                                horizontalLabelRotation={0}
                                 segments={segments}
                                 fromZero={segments < 4}
                                 formatYLabel={(yValue) => {
