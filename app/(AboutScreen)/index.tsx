@@ -76,12 +76,12 @@ export default function AboutScreen() {
 
                 {/* App Name and Version */}
                 <Text variant="titleLarge" style={styles.title}>Pout Zay</Text>
-                <Text variant="bodyMedium" style={styles.version}>Version 1.1.0</Text>
+                <Text variant="bodyMedium" style={styles.version}>Version 1.5.0</Text>
 
 
                 {/* About This App */}
                 <Text variant="bodyMedium" style={styles.aboutText}>
-                    Pout Zay provides Myanmar currency exchange rates from multiple sources, including market rates, private banks, and the Central Bank.
+                    Pout Zay provides Myanmar currency exchange rates from multiple sources, including market rates, private banks, and the Central Bank. The app also shows the latest gold rates in the Myanmar market, making it easy for users to check both currency and gold prices in one place.
                 </Text>
                 <Divider style={styles.divider} />
 
