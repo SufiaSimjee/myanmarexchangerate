@@ -66,7 +66,7 @@ export default function RemittanceRateCard({ currencyRate }: { currencyRate?: Cu
 
                 {/* Buy Rate */}
                 <View style={styles.content}>
-                    <Text variant="headlineSmall" style={styles.centeredText}>Oversea Transfer</Text>
+                    <Text variant="headlineSmall" style={styles.centeredText}>Outward Remittance</Text>
 
                     <View style={styles.centered}>
                         <View style={styles.rateContainer}>

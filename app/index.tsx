@@ -5,6 +5,7 @@ import {useLatestBankRateViewModel} from "@/app/viewmodels/latestBankRateViewMod
 import {useLatestCentralBankRateViewModel} from "@/app/viewmodels/latestCentralBankRateViewModel";
 import {useLatestRemittanceRateViewModel} from "@/app/viewmodels/latestRemittanceRateViewModel";
 import {useLatestMyanmarGoldRateViewModel} from "@/app/viewmodels/latestMyanmarGoldRateViewModel";
+import {useLatestWorldGoldRateViewModel} from "@/app/viewmodels/latestWorldGoldRateViewModel";
 import {router} from "expo-router";
 import {Appbar, Menu} from "react-native-paper";
 import {Tabs, TabScreen, TabsProvider} from "react-native-paper-tabs";
@@ -13,6 +14,8 @@ import {LatestCentralBankRateList} from "@/app/views/currency_rates_components/L
 import {LatestBankRateList} from "@/app/views/currency_rates_components/LatestBankRateList";
 import {LatestMyanmarGoldRateList} from "@/app/views/currency_rates_components/LatestMyanmarGoldRateList";
 import {LatestRemittanceRateList} from "@/app/views/currency_rates_components/LatestRemittanceRateList";
+import {LatestWorldGoldRateList} from "@/app/views/currency_rates_components/LatestWorldGoldRateList";
+
 import {StyleSheet} from "react-native";
 
 
@@ -31,11 +34,14 @@ export default function Index() {
     const latestCentralBankRateViewModel = useLatestCentralBankRateViewModel();
     const latestRemittanceRateViewModel = useLatestRemittanceRateViewModel();
     const latestMyanmarGoldRateViewModel = useLatestMyanmarGoldRateViewModel();
+    //const latestWorldGoldRateViewModel = useLatestWorldGoldRateViewModel();
+
 
     const [marketRateRefreshing, setMarketRateRefreshing] = React.useState<boolean>(false);
     const [bankRateRefreshing, setBankRateRefreshing] = React.useState<boolean>(false);
     const [cbmRateRefreshing, setCbmRateRefreshing] = React.useState<boolean>(false);
     const [goldRateRefreshing, setGoldRateRefreshing] = React.useState<boolean>(false);
+    //const [worldGoldRateRefreshing, setWorldGoldRateRefreshing] = React.useState<boolean>(false);
     const [remittanceRateRefreshing, setRemittanceRateRefreshing] = React.useState<boolean>(false);
 
 
@@ -76,7 +82,7 @@ export default function Index() {
                         setMarketRateRefreshing(true);
                         break;
                     case 1:
-                        console.log("refreshing Gold Rate");
+                        console.log("refreshing Myanmar Gold Rate");
                         setGoldRateRefreshing(true);
                         break;
                     case 2:
@@ -135,7 +141,7 @@ export default function Index() {
 
     React.useEffect(()=>{
         try{
-             LogRocket?.init('ujjbtn/poutzay');
+             LogRocket?.init('yzbmyg/poutzay');
 
             try{
 
@@ -212,6 +218,8 @@ export default function Index() {
                             setRefreshing={setGoldRateRefreshing}
                         />
                     </TabScreen>
+
+
 
                     <TabScreen label="KBZ Bank" onPress={()=>{vibrateDevice()}}>
                         <LatestBankRateList

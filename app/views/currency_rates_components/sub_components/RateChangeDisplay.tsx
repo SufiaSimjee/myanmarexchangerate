@@ -27,7 +27,7 @@ export function renderRateChange(change?: string | number) {
                 variant="bodyLarge"
                 style={isNegative ? styles.negativeRateChange : styles.positiveRateChange}
             >
-                {change}
+                {change?.toLocaleString('en-US')}
             </Text>
         </View>
 

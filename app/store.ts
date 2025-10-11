@@ -8,6 +8,7 @@ import notificationReducer from "@/app/models/notificationSlice";
 import historicalRatesReducer from "@/app/models/historicalRateSlice";
 import latestRemittanceRateReducer from "@/app/models/latestRemittanceRatesSlice";
 import latestMyanmarGoldRateReducer from "@/app/models/latestMyanmarGoldRateSlice";
+import latestWorldGoldRateReducer from "@/app/models/latestWorldGoldRateSlice";
 export const store = configureStore({
     reducer: {
         latestCurrencyRate: latestCurrencyRateReducer,
@@ -15,6 +16,7 @@ export const store = configureStore({
         latestCentralBankRate: latestCentralBankRateReducer,
         latestRemittanceRate:  latestRemittanceRateReducer,
         latestMyanmarGoldRate: latestMyanmarGoldRateReducer,
+        latestWorldGoldRate: latestWorldGoldRateReducer,
         currencyWatchList: currencyWatchListReducer,
         historicalRates: historicalRatesReducer,
         uploaderList: uploaderListReducer,
