@@ -246,7 +246,7 @@ export const HistoricalGraph = ({ historicalRateRecords, sliceStatus, sliceError
                                             const num = Number(yValue);
                                             const currency = data?.[0]?.currencyCode ?? "";
 
-                                            const integerCurrencies = ["USD", "SGD", "EUR", "GBP", "CNY", "MYR", "NZD", "TWD", "MOP", "CAD", "HKD", "AUD", "AED"];
+                                            const integerCurrencies = ["USD", "SGD", "EUR", "GBP", "CNY", "MYR", "NZD", "TWD", "MOP", "CAD", "HKD", "AUD", "AED", "16PEYE", "15PEYE", "NEW16PEYE", "NEW15PEYE"];
 
                                             if (integerCurrencies.includes(currency)) {
                                                 return num.toFixed(0);

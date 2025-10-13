@@ -141,7 +141,8 @@ export default function Index() {
 
     React.useEffect(()=>{
         try{
-             LogRocket?.init('yzbmyg/poutzay');
+             //log rocket
+            LogRocket?.init('yzbmyg/poutzay');
 
             try{
 
