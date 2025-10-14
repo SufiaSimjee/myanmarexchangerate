@@ -18,7 +18,7 @@ import {localStorage} from '@/app/helpers/localStorage'
 
 
 export class CurrencyRateApi {
-    private baseUrl: string = "https://myanmarexchangerateapi.onrender.com/currency";
+    private baseUrl: string = "https://exchangerateapigateway.onrender.com/api/currency";
     private defaultSource: string = localStorage.getString("defaultSource") || 'Myanmar Market Price';
     private defaultUploader: string = localStorage.getString("defaultUploader") || 'admin123';
     private currencyRateApiClient: AxiosInstance = axios.create({
