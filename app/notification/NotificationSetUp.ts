@@ -1,17 +1,19 @@
 import {Platform} from "react-native";
-import * as Notifications from "expo-notifications";
+import * as ExpoNotifications from "expo-notifications";
 import {SchedulableTriggerInputTypes} from "expo-notifications";
 import * as Device from "expo-device";
 import {fmtDateTime} from '../helpers/formatData'
+
+
 
 export async function registerForPushNotificationsAsync() {
     let result = false;
 
     try {
         if (Platform.OS === "android") {
-            await Notifications.setNotificationChannelAsync("default", {
+            await ExpoNotifications.setNotificationChannelAsync("default", {
                 name: "default",
-                importance: Notifications.AndroidImportance.MAX,
+                importance: ExpoNotifications.AndroidImportance.MAX,
                 vibrationPattern: [0, 250, 250, 250],
                 lightColor: "#FF231F7C",
             });
@@ -22,11 +24,11 @@ export async function registerForPushNotificationsAsync() {
             return result;
         }
 
-        const { status: existingStatus } = await Notifications.getPermissionsAsync();
+        const { status: existingStatus } = await ExpoNotifications.getPermissionsAsync();
         let finalStatus = existingStatus;
 
         if (existingStatus !== "granted") {
-            const { status } = await Notifications.requestPermissionsAsync();
+            const { status } = await ExpoNotifications.requestPermissionsAsync();
             finalStatus = status;
             result = true;
         }
@@ -36,7 +38,7 @@ export async function registerForPushNotificationsAsync() {
             return result;
         }
 
-        Notifications.setNotificationHandler({
+        ExpoNotifications.setNotificationHandler({
             // @ts-ignore
             handleNotification: async () => ({
                 // @ts-ignore
@@ -74,13 +76,13 @@ export async function sendCurrencyNotifications(currencyData: any[]) {
 Sell: ${item.sellRate}
 Uploaded: ${fmtDateTime(item.uploadedDate)}`;
 
-                const trigger: Notifications.TimeIntervalTriggerInput = {
+                const trigger: ExpoNotifications.TimeIntervalTriggerInput = {
                     type: SchedulableTriggerInputTypes.TIME_INTERVAL,
                     seconds: 6 + i * 2,
                     repeats: false,
                 };
 
-                await Notifications.scheduleNotificationAsync({
+                await ExpoNotifications.scheduleNotificationAsync({
                     content: {
                         title: title,
                         body: body,

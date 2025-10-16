@@ -81,6 +81,24 @@ export const GoldRateSearch: React.FC<CurrencyRateSearchProps> = ({
         }
     }, []);
 
+    React.useEffect(() => {
+        try {
+            const interval = setInterval(()=>{
+                try {
+                    console.log("refreshing based on interval!")
+                    handleRefresh()
+                } catch (error) {
+                    console.error("Error calling handleRefresh based on interval:", error);
+                }
+            }, 10800000);
+
+            return () => clearInterval(interval);
+        } catch (error) {
+            console.error("Error refreshing based on interval:", error);
+            return null; // Fallback UI if there's an error
+        }
+    }, []);
+
     return (
         <>
             <ScrollView
